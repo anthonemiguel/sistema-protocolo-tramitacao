@@ -32,3 +32,4 @@ ca.pem
 
 # Documento de entrega (contém a senha do avaliador)
 entrega/*.docx
+entrega/*.md
