@@ -4,6 +4,7 @@
 !.env.exemplo
 *.pem
 *.key
+ca.pem
 
 # Python
 __pycache__/
@@ -22,14 +23,12 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Respostas brutas dos testadores (contêm nomes e e-mails de terceiros)
-testes/respostas/*
-!testes/respostas/.gitkeep
-
-# Arquivos temporários do Word
-~$*.docx
-ca.pem
+# Material da disciplina (uso local)
+referencia/
 
 # Documento de entrega (contém a senha do avaliador)
 entrega/*.docx
 entrega/*.md
+
+# Arquivos temporários do Word
+~$*.docx

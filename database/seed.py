@@ -107,7 +107,7 @@ def main():
     usuarios = {}
     for login, nome, senha, perfil, sigla in [
         ("avaliador", "Avaliador do Projeto", senha_avaliador, "administrador", "PROT"),
-        ("testador", "Usuário de Teste", senha_testador, "administrador", "PROT"),
+        ("testador", "Testador", senha_testador, "administrador", "PROT"),
         ("cmonteiro", "Clara Monteiro", senha_aleatoria(), "servidor", "PROT"),
         ("pnogueira", "Paulo Nogueira", senha_aleatoria(), "servidor", "SEMAD"),
         ("fbrandao", "Fernanda Brandão", senha_aleatoria(), "servidor", "SEFIN"),

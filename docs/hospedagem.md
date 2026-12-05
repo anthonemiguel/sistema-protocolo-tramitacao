@@ -36,7 +36,7 @@ O plano gratuito do PythonAnywhere não oferece mais MySQL e bloqueia conexão c
 | DB_SSL_CA | `/etc/secrets/ca.pem` |
 | SECRET_KEY | clique em **Generate** |
 | SENHA_AVALIADOR | senha que você escolher para o avaliador |
-| SENHA_TESTADOR | senha que você escolher para os testadores |
+| SENHA_TESTADOR | senha do usuário testador (usado nos testes de usuário) |
 
 6. Ainda nessa área, em **Secret Files**, clique em **Add Secret File**: em *Filename* digite `ca.pem`; em *Contents* cole todo o texto do `ca.pem` aberto no Bloco de Notas (incluindo as linhas `-----BEGIN CERTIFICATE-----` e `-----END CERTIFICATE-----`).
 7. Clique em **Deploy Web Service**.

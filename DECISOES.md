@@ -1,110 +1,71 @@
 # Decisões do projeto
 
-Registro das decisões do projeto. Trabalho da disciplina Projeto Integrador Transdisciplinar em Sistemas de Informação II (Cruzeiro do Sul Virtual). As decisões abaixo estão fechadas; não rediscutir. Impedimento técnico real: apontar e propor a alternativa mais próxima.
+Decisões tomadas no desenvolvimento do Sistema de Protocolo e Tramitação, trabalho da disciplina Projeto Integrador Transdisciplinar em Sistemas de Informação II (Universidade Cruzeiro do Sul Virtual).
 
-## Referências
+## Item 1. Sistema
 
-- `referencia/PITSInformacaoII.md`: roteiro da disciplina.
-- `referencia/PIT_atividade.docx`: template oficial de entrega (é o que será avaliado; preservar estrutura e formatação).
-- `referencia/pit1/`: documentação do PIT-I, se fornecida.
-
-## Forma de trabalho
-
-- Fases do item 9 (tabela abaixo). Ao fim de cada fase: parar, resumir com caminhos dos arquivos, aguardar "aprovado". Nunca avançar duas fases.
-- Ao fim de cada fase, informar o que do roteiro ou do template ficou sem atendimento.
-- Escopo enxuto: nada de funcionalidades, telas ou seções extras sem consulta.
-- Commits em português, curtos e descritivos, um por funcionalidade.
-
-## Integridade (inegociável)
-
-- Nunca inventar conteúdo de testes de terceiros. As cinco tabelas de testadores só são preenchidas com respostas reais em `testes/respostas/`. Sem resposta: marcação de pendência, nunca texto simulado.
-- Transcrição: pode padronizar ortografia e pontuação; não pode alterar, acrescentar nem omitir conteúdo.
-- Nunca gravar senhas, chaves ou dados de conexão no repositório. Usar variáveis de ambiente e `.env` (ignorado pelo Git). Modelo versionado: `.env.exemplo`.
-
-## Sistema
-
-Protocolo e tramitação de documentos de um órgão público fictício. Documento é protocolado, recebe número, circula entre setores, todo o caminho fica registrado.
-
-Banco MySQL, cinco tabelas:
+Protocolo e tramitação de documentos de um órgão público fictício, a Prefeitura Municipal de Vila Serena. O documento é protocolado, recebe número, circula entre setores e todo o caminho fica registrado.
 
 | Tabela | Conteúdo | Relacionamentos |
 |---|---|---|
-| setor | nome, sigla | tem vários usuários e documentos |
+| setor | nome, sigla, eh_protocolo | tem vários usuários e documentos |
 | usuario | nome, login, senha (hash), perfil | pertence a um setor |
 | interessado | nome, CPF ou CNPJ, telefone, e-mail | tem vários documentos |
-| documento | número de protocolo, tipo, assunto, data de protocolo, situação, setor atual | pertence a interessado, está em um setor |
-| tramitacao | setor origem, setor destino, data e hora, despacho, usuário responsável | liga documento, setores e usuário |
+| documento | número de protocolo, ano, sequencial, tipo, assunto, data de protocolo, situação, data de arquivamento, setor atual | pertence a um interessado e está em um setor |
+| tramitacao | setor de origem, setor de destino, data e hora, despacho, usuário responsável | liga documento, setores e usuário |
 
-Restrições expressam regras de negócio (NOT NULL, UNIQUE, CHECK, FK, DEFAULT). Ajustes de atributos permitidos na fase 2 se justificados.
+Atributos acrescentados ao modelo inicial: `eh_protocolo` (identifica o setor que recebe os documentos), `ano` e `sequencial` (numeração única por ano) e `data_arquivamento`.
 
-Regras de negócio (ficam na camada Model, não nas rotas nem no banco):
+## Item 2. Regras de negócio
 
-1. Protocolo automático `AAAA/NNNNN` (ex.: 2026/00001), reinicia a cada ano, sem duplicidade.
-2. Protocolar cria automaticamente a primeira tramitação (entrada no setor de protocolo).
-3. Só o setor onde o documento está pode tramitá-lo.
-4. Destino diferente da origem.
+Ficam na camada Model (`app/models`). O banco repete algumas como restrição (NOT NULL, UNIQUE, CHECK, chaves estrangeiras, valores padrão).
+
+1. Número de protocolo automático no formato `AAAA/NNNNN`, reiniciado a cada ano, sem duplicidade.
+2. O protocolo cria a primeira tramitação (entrada no setor de protocolo).
+3. Só o setor onde o documento está pode tramitá-lo ou arquivá-lo.
+4. O setor de destino é diferente do de origem.
 5. Documento arquivado não pode ser tramitado.
-6. Histórico de tramitação não pode ser editado nem excluído.
+6. O histórico de tramitação não pode ser editado nem excluído.
 7. CPF ou CNPJ do interessado validado e único.
 
-Telas: login; painel com documentos do setor do usuário; protocolar; detalhe com histórico e ações de tramitar e arquivar; consulta por protocolo ou interessado; cadastros de setores e interessados (CRUD com confirmação antes de excluir). Toda ação dá retorno em linguagem simples. Interface em pt-BR.
+Datas e horas no fuso America/Manaus.
 
-Dados de demonstração: 4 a 5 setores, 8 a 10 interessados, 15 a 20 documentos em situações variadas com históricos coerentes, nenhum dado real. Um usuário para o avaliador e outro para os testadores.
+## Item 3. Telas
 
-## Pilha e arquitetura
+Login; painel com os documentos do setor do usuário; protocolar; detalhe com histórico e ações de tramitar e arquivar; consulta por número ou interessado; cadastros de setores e interessados com confirmação antes de excluir. Toda ação mostra mensagem de sucesso ou de erro em linguagem simples. Interface em português do Brasil.
 
-Python + Flask; MySQL com PyMySQL; Bootstrap via CDN; pytest; Git e GitHub (público). Hospedagem: Render (aplicação) e Aiven (MySQL), gratuitos; o PythonAnywhere gratuito deixou de oferecer MySQL e bloqueia banco externo. Só bibliotecas necessárias, todas em `requirements.txt`.
+Dados de demonstração (`database/seed.py`): 5 setores, 9 interessados e 18 documentos fictícios. Usuários `avaliador` (avaliação do trabalho) e `testador` (testes de usuário), ambos administradores do Protocolo Geral; senhas definidas por variáveis de ambiente.
 
-MVC visível: `app/models` (banco e regras), `app/controllers` (rotas), `app/templates` (views), `app/static`; `database/schema.sql`, `database/seed.sql`; `tests/`; `docs/`; `README.md`. Rodar localmente com poucos comandos documentados no README; testes finais contra MySQL antes de publicar.
+## Item 4. Tecnologia e arquitetura
 
-## Redação (todos os textos)
+- Python com Flask; MySQL com PyMySQL; Bootstrap via CDN; pytest.
+- Padrão MVC: `app/models`, `app/controllers`, `app/templates`, `app/static`.
+- Hospedagem gratuita: Render (aplicação) e Aiven (MySQL). O plano gratuito do PythonAnywhere não oferece MySQL e bloqueia banco externo.
+- Senhas, chaves e dados de conexão apenas em variáveis de ambiente (`.env`, fora do Git).
+- Commits em português, curtos, um por funcionalidade.
 
-- Evitar: adjetivos vazios (robusto, intuitivo, eficiente, moderno, inovador); aberturas e fechamentos genéricos; travessões (usar vírgulas ou parênteses); trincas por hábito; negrito em excesso; conectivos em cadeia (além disso, dessa forma, nesse sentido); conclusões repetitivas; promessas que o sistema não cumpre.
-- Preferir: frases curtas; referências concretas ao sistema (tela, número de protocolo, setor); registro honesto de limitações; redação impessoal.
-- Cada seção: um a três parágrafos curtos. Volume nas tabelas, diagramas e capturas.
-- Numeração: algarismos arábicos com o rótulo "item" (item 5, item 5.2, item 5.2.3); nunca número solto nem romano. Instituições, cursos e períodos por extenso.
+## Item 5. Testes e laudo
 
-## Substituição dos vídeos
+- Testes automatizados com pytest, focados nas regras de negócio, contra banco de teste recriado a cada teste. Saída guardada em `docs/evidencia_pytest.txt`.
+- Testes de usuário em cinco rodadas automatizadas, cada uma com um perfil de usuário distinto, roteiro comum (`testes/perfis_e_roteiro.md`) e até duas tarefas próprias por perfil. As rodadas usam só o endereço do sistema, as credenciais do `testador`, o perfil e o roteiro, sem acesso ao código, e operam a interface pelo navegador. Executar contra o sistema publicado; se estiver fora do ar, usar a versão local e registrar isso.
+- Registro de cada rodada em `testes/rodadas/rodada_N/` (registro, capturas e log), com os campos: nome ("Rodada N, perfil: [descrição curta]"); data real da execução; o que testou e funcionou; o que testou e não funcionou e o que deve ser corrigido; funcionalidade não testada, com o motivo. Registrar também o que confundiria o perfil. Um PDF reúne as cinco rodadas.
+- Integridade: registros nunca atribuídos a pessoas, sem redação que sugira opinião humana; todo achado corresponde ao que ocorreu na execução; nenhum defeito introduzido de propósito; nenhuma falha omitida.
+- Laudo: número; descrição; origem ("Rodada N (perfil)" ou "teste interno"); gravidade (alta, média, baixa); correção; evidência (antes e depois, lado a lado); situação. Toda falha das rodadas entra no laudo, corrigida ou justificada. Após corrigir e publicar, as tarefas que falharam são reexecutadas com o mesmo perfil, e essas capturas são a evidência de "depois".
 
-Não haverá vídeos. O documento deve ser autossuficiente.
+## Item 6. Relatório
 
-- Guia de avaliação no início: tabela exigência do roteiro → onde está comprovada (documento ou repositório).
-- Seção "Demonstração da solução": um bloco por fluxo (objetivo em uma frase; passos numerados com uma captura por passo; resultado; regra evidenciada). Fluxos: acesso; protocolar; tramitar; consultar histórico; arquivar; tentativa bloqueada (tramitar arquivado). Ao final, link e credenciais do avaliador.
-- Campo do vídeo narrado: "Demonstração apresentada no item X deste documento". Campo do vídeo da solução atualizada: "Correções evidenciadas no Laudo de Qualidade, item Y". Nunca em branco.
-- Capturas com Playwright, dados de demonstração, resolução legível, em `docs/capturas/` com nome de fluxo e passo.
+- Substituição dos vídeos: a demonstração (um bloco por fluxo, com objetivo, passos com captura, resultado e regra evidenciada) substitui o vídeo narrado; o laudo substitui o vídeo da solução atualizada.
+- Guia de avaliação no início, ligando cada exigência ao ponto onde está comprovada.
+- Seção de testes: uma frase antes das cinco tabelas informa que os testes de usuário foram conduzidos por agente automatizado em cinco rodadas com perfis distintos, mesmo roteiro e sem acesso ao código. A menção ao método automatizado fica só nessa frase e no cabeçalho do PDF das rodadas.
+- Diagramas gerados por código: classes (Mermaid), conceitual em notação de Peter Chen (Graphviz) e lógico (Mermaid), coerentes com `database/schema.sql`.
 
-## Testes e laudo
+## Item 7. Padrão de redação
 
-- 5 a 10 testes pytest, foco nas regras de negócio; guardar a saída como evidência.
-- Kit do testador em `docs/testadores/`: texto de contexto (até uma página), perguntas do formulário (nome; data do teste; o que testou e funcionou; o que testou e não funcionou e o que deve ser corrigido; funcionalidade não testada), convite curto.
-- Nota: curso a distância sem turma fixa, testes feitos por usuários externos ao curso.
-- Laudo: número; descrição; origem (testador ou "teste interno"); gravidade (alta, média, baixa); correção; evidência (antes e depois lado a lado); situação. Toda falha de testador aparece, corrigida ou justificada.
+- Frases curtas, redação impessoal, referências concretas ao sistema (tela, número de protocolo, setor), registro honesto de limitações.
+- Evitar adjetivos vazios, aberturas e fechamentos genéricos, travessões, negrito em excesso, conectivos em cadeia e conclusões repetitivas.
+- Cada seção com um a três parágrafos curtos; o volume fica em tabelas, diagramas e capturas.
+- Numeração em algarismos arábicos com o rótulo "item" (item 5, item 5.2); instituições, cursos e períodos por extenso.
 
-## Documentação
+## Item 8. Manutenção
 
-Escopo da versão (dentro e fora); requisitos funcionais e não funcionais; regras de negócio; casos de uso; diagrama de classes; manual de uso. Com PIT-I: abrir com tabela de revisão e lições aprendidas. Sem PIT-I: "consolidada nesta versão", sem afirmar revisão.
-
-Diagramas por código, exportados como imagem, coerentes entre si e com `schema.sql`: classes (Mermaid), conceitual Peter Chen (Graphviz), lógico (Mermaid erDiagram).
-
-## Fases
-
-| Fase | Entregável |
-|---|---|
-| 0 | Perguntas iniciais, estrutura, DECISOES.md, .gitignore, Git local |
-| 1 | Documentação (exceto manual) |
-| 2 | Diagramas, schema.sql, dados de demonstração |
-| 3 | Aplicação completa, commits por funcionalidade, instruções locais (aprovação após teste do usuário) |
-| 4 | Testes próprios, correções, evidência |
-| 5 | README, envio ao GitHub |
-| 6 | Passo a passo PythonAnywhere |
-| 7 | Kit do testador com link e credenciais reais |
-| 8 | Capturas e seção de demonstração |
-| 9 | Transcrição, correções, nova publicação, laudo |
-| 10 | Template preenchido em `entrega/` |
-| 11 | Revisão de estilo e coerência; lista de conferência de links |
-
-## Alertas a fazer no momento certo
-
-- Validade dos planos gratuitos do Render e do Aiven e como reativar (fase 6).
-- Conferir se a instituição exige declaração de uso de IA (fase 10).
-- Reservar tempo para o aluno entender código e regras de negócio (fase 3 em diante).
+Os planos gratuitos do Render e do Aiven desligam serviços parados. Antes da avaliação, confirmar que o serviço do Aiven está em execução e abrir o sistema uma vez.
