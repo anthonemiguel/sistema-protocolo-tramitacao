@@ -1,0 +1,84 @@
+LOG DA REEXECUÇÃO - RODADA 3 (perfil: chefe de setor do Protocolo Geral)
+Data: 06/12/2026 - horários em America/Manaus
+Sistema: https://sistema-protocolo-tramitacao.onrender.com - conta servidor, senha [senha omitida]
+Navegador: Chromium (Playwright), viewport 1280x800, deviceScaleFactor 1
+
+=== RECONHECIMENTO (somente leitura de telas, sem capturas de saída) ===
+[06/12/2026, 03:01:30 a 03:01:34] Reconhecimento 1 (recon.js): abertura da tela de login, entrada no sistema e leitura do painel e dos links do menu (Painel, Protocolar, Enviados, Consulta, Sair). O servidor respondeu de imediato (não estava "dormindo"). Nenhum dado alterado.
+[06/12/2026, 03:01:45 a 03:02:07] Reconhecimento 2 (recon2.js): leitura das telas "Arquivados no setor", "Protocolar" (sem enviar o formulário), tela do documento 2026/00007 (sem tramitar nem arquivar) e "Enviados". Nenhum dado alterado. Caixas de diálogo: nenhuma.
+
+=== EXECUÇÃO (saida/execucao.js), 03:02:54 a 03:03:20, sem interrupções ===
+[06/12/2026, 03:02:55] Tarefa 1 | Ação: Abrir o endereço do sistema
+  Tela: Entre com seu usuário e senha para continuar. / Sistema de Protocolo / Prefeitura Municipal de Vila Serena / Usuário / Senha / Entrar
+  Captura: 01_tarefa1_tela_login.png
+
+[06/12/2026, 03:02:59] Tarefa 1 | Ação: Preencher Usuário "servidor" e Senha [senha omitida]; clicar em "Entrar"
+  Tela: URL https://sistema-protocolo-tramitacao.onrender.com/painel | Bem-vindo(a), Servidor. / Documentos em Protocolo Geral (PROT) / Protocolar documento / Em tramitação / Arquivados no setor / Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação / 2026/00022	Requerimento	Pedido de informação sobre inscrição municipal - R2	Interessado Teste - R2	05/12/2026	PROT	Em tramitação / 2026/00018	Requerimento	Pedido de parcelamento de débito - R1 lote 3	Ricardo Moura Sampaio	05/12/2026	PROT	Em tramitação / 2026/00017	Ofício	Solicitação de vistoria de obra - R1 lote 2	Construtora Rio Serena Ltda.	05/12/2026	PROT	Em tramitação / 2026/00016	Requerimento	Pedido de alvará de funcionamento - R1 lote 1	Marta Regina Albuquerque	05/12/2026	PROT	Em tramitação / 2026/00013	Requerimento	Inscrição em programa de regularização fundiária	Luciana Farias Teles	09/11/2026	PROT	Em tramitação / 2026/00011	Requerimento	Restituição de taxa paga em duplicidade	Ricardo Moura Sampaio	15/09/2026	PROT	Em tramitação / 2026/00007	Requerimento	Segunda via de guia de IPTU	Antônio Carlos Bezerra	07/04/2026	PROT	Em tramitação
+  Captura: 02_tarefa1_painel_em_tramitacao.png
+
+[06/12/2026, 03:02:59] Tarefa 1 | Ação: Verificar a coluna Situação da lista "Em tramitação"
+  Tela: Situações listadas: Em tramitação (7 linhas)
+  Captura: -
+
+[06/12/2026, 03:03:00] Tarefa 1 | Ação: Clicar em "Arquivados no setor"
+  Tela: URL https://sistema-protocolo-tramitacao.onrender.com/painel?arquivados=1 | Documentos em Protocolo Geral (PROT) / Protocolar documento / Em tramitação / Arquivados no setor / Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação / 2026/00029	Requerimento	Pedido de poda de árvore em via pública - R5	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado / 2026/00026	Requerimento	Pedido de vistoria em calçada - R4	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado / 2026/00024	Ofício	Encaminhamento de documentação complementar - R3	Luciana Farias Teles	05/12/2026	PROT	Arquivado / 2026/00021	Requerimento	Solicitação de segunda via de alvará - R2	Antônio Carlos Bezerra	05/12/2026	PROT	Arquivado / 2026/00015	Ofício	Solicitação de cópia de processo administrativo - R1	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado || Situações listadas: Arquivado (5 linhas)
+  Captura: 03_tarefa1_painel_arquivados_no_setor.png
+
+[06/12/2026, 03:03:03] Tarefa 2 | Ação: Clicar em "Protocolar" (menu); escolher Interessado "Helena Castro Viana (835.270.164-90)", Tipo "Requerimento", Assunto "Pedido de certidão negativa de débitos - R3 reexecução"
+  Tela: Protocolar documento / O número de protocolo é gerado automaticamente e o documento entra no setor de protocolo. / Interessado / Escolha... / Antônio Carlos Bezerra (946.318.205-51) / Associação de Moradores do Bairro Jardim das Flores (23.456.781/0001-29) / Construtora Rio Serena Ltda. (12.345.678/0001-95) / Helena Castro Viana (835.270.164-90) / Interessado Teste - R2 (285.163.947-19) / Joaquim Pereira Lobo (527.114.830-02) / Luciana Farias Teles (613.902.447-17) / Marta Regina Albuquerque (418.236.951-32) / Papelaria Ponto Certo ME (34.567.892/0001-29) / Ricardo Moura Sampaio (704.551.382-81) / Tipo / Escolha... / Requerimento / Ofício / Memorando / Denúncia / Outro / Assunto / Protocolar Cancelar
+  Captura: 04_tarefa2_formulario_preenchido.png
+
+[06/12/2026, 03:03:07] Tarefa 2 | Ação: Clicar no botão "Protocolar"
+  Tela: URL https://sistema-protocolo-tramitacao.onrender.com/documentos/34 | Documento protocolado com o número 2026/00030. / Documento 2026/00030 Em tramitação / Imprimir comprovante / Tipo / Requerimento / Assunto / Pedido de certidão negativa de débitos - R3 reexecução / Interessado / Helena Castro Viana (835.270.164-90) / Data do protocolo / 06/12/2026 03:03 / Setor atual / Protocolo Geral (PROT) / Tramitar para outro setor / Tramitar é enviar o documento a outro setor. Escolha o setor que vai recebê-lo e escreva o despacho. / Setor de destino / Escolha... / Procuradoria Jurídica (PROJUR) / Secretaria de Administração (SEMAD) / Secretaria de Finanças (SEFIN) / Secretaria de Obras e Urbanismo (SEOB) / Despacho / Orientação para o setor de destino. Exemplo: Para análise e parecer. / Tramitar / Arquivar / Encerra a tramitação do documento. / Arquivar documento / Histórico de tramitação / Data e hora	Origem	Destino	Despacho	Responsável / 06/12/2026 03:03:04	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Servidor / Voltar ao painel
+  Captura: 05_tarefa2_documento_protocolado.png
+
+[06/12/2026, 03:03:07] Tarefa 2 | Ação: Verificar o formato do número
+  Tela: Número exibido: 2026/00030; formato ano/sequencial (AAAA/NNNNN): sim
+  Captura: -
+
+[06/12/2026, 03:03:07] Tarefa 3 | Ação: Localizar na tela do documento a ação de envio a outro setor
+  Tela: Seção "Tramitar para outro setor": Tramitar é enviar o documento a outro setor. Escolha o setor que vai recebê-lo e escreva o despacho. | Texto de orientação do campo Despacho: null
+  Captura: 06_tarefa3_secao_tramitar.png
+
+[06/12/2026, 03:03:07] Tarefa 3 | Ação: Escolher Setor de destino "Secretaria de Finanças (SEFIN)" e escrever o Despacho "Para análise e emissão da certidão negativa de débitos."
+  Tela: Campos preenchidos
+  Captura: 07_tarefa3_tramitar_preenchido.png
+
+[06/12/2026, 03:03:11] Tarefa 3 | Ação: Clicar no botão "Tramitar"
+  Tela: Caixas de confirmação: nenhuma | URL https://sistema-protocolo-tramitacao.onrender.com/documentos/34 | Documento enviado ao setor de destino. / Documento 2026/00030 Em tramitação / Imprimir comprovante / Tipo / Requerimento / Assunto / Pedido de certidão negativa de débitos - R3 reexecução / Interessado / Helena Castro Viana (835.270.164-90) / Data do protocolo / 06/12/2026 03:03 / Setor atual / Secretaria de Finanças (SEFIN) / Este documento está em SEFIN. Só esse setor pode tramitá-lo ou arquivá-lo. / Histórico de tramitação / Data e hora	Origem	Destino	Despacho	Responsável / 06/12/2026 03:03:04	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Servidor / 06/12/2026 03:03:08	PROT	SEFIN	Para análise e emissão da certidão negativa de débitos.	Servidor / Voltar ao painel
+  Captura: 08_tarefa3_apos_tramitar_historico.png
+
+[06/12/2026, 03:03:11] Tarefa 3 | Ação: Ler o Histórico de tramitação
+  Tela: 06/12/2026 03:03:04 | Entrada no protocolo | PROT | Entrada do documento no setor de protocolo. | Servidor // 06/12/2026 03:03:08 | PROT | SEFIN | Para análise e emissão da certidão negativa de débitos. | Servidor
+  Captura: -
+
+[06/12/2026, 03:03:12] Tarefa 8 | Ação: Clicar em "Enviados" no menu
+  Tela: URL https://sistema-protocolo-tramitacao.onrender.com/enviados | Título e orientação: Documentos enviados por Protocolo Geral (PROT)  Documentos que este setor tramitou para outro setor, com a data do último envio e onde estão agora. | Colunas: Protocolo, Assunto, Interessado, Enviado em, Setor atual, Situação | Linhas com 2026/00030: 1 -> 2026/00030 | Pedido de certidão negativa de débitos - R3 reexecução | Helena Castro Viana | 06/12/2026 03:03 | SEFIN | Em tramitação
+  Captura: 09_tarefa8_tela_enviados.png
+
+[06/12/2026, 03:03:19] Tarefa 7 | Ação: Na tela Enviados, clicar em "2026/00030"; na tela do documento, clicar em "Imprimir comprovante"
+  Tela: Abriu na mesma aba | URL https://sistema-protocolo-tramitacao.onrender.com/documentos/34/comprovante | Imprimir / Voltar ao documento / Prefeitura Municipal de Vila Serena / Comprovante de protocolo 2026/00030 / Número de protocolo / 2026/00030 / Data do protocolo / 06/12/2026 03:03 / Tipo / Requerimento / Assunto / Pedido de certidão negativa de débitos - R3 reexecução / Interessado / Helena Castro Viana (835.270.164-90) / Situação / Em tramitação / Setor atual / Secretaria de Finanças (SEFIN) / Histórico de tramitação / Data e hora	Origem	Destino	Despacho	Responsável / 06/12/2026 03:03:04	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Servidor / 06/12/2026 03:03:08	PROT	SEFIN	Para análise e emissão da certidão negativa de débitos.	Servidor / Emitido em 06/12/2026 03:03:14 por Servidor (PROT). Consulte a situação pelo número de protocolo.
+  Captura: 10_tarefa7_comprovante.png
+
+[06/12/2026, 03:03:19] Tarefa 7 | Ação: Procurar botão de impressão
+  Tela: Botões/links na tela: Imprimir, Voltar ao documento
+  Captura: -
+
+[06/12/2026, 03:03:20] Tarefa 7 | Ação: Clicar no botão "Imprimir"
+  Tela: Chamadas a window.print registradas: 1 (o diálogo de impressão do navegador não é exibido em modo headless)
+  Captura: -
+
+Observação sobre o passo da tarefa 3 "Localizar na tela do documento a ação de envio": o valor "null" registrado para o texto de orientação refere-se ao atributo placeholder do campo Despacho, que não existe. A orientação aparece como texto visível logo abaixo do campo: "Orientação para o setor de destino. Exemplo: Para análise e parecer." (ver o texto da tela no passo "Clicar no botão Protocolar" e a captura 06_tarefa3_secao_tramitar.png).
+
+Resumo da execução: número gerado 2026/00030 (único nas listas exibidas; maior número existente antes da execução: 2026/00029). Caixas de confirmação do navegador durante toda a execução: nenhuma.
+
+=== COMANDOS DE SHELL EXECUTADOS ===
+1. mkdir -p [pasta de trabalho]/saida/capturas; cd [pasta de trabalho]; ls -la; TZ=America/Manaus date '+%d/%m/%Y %H:%M:%S'; node -e "require('playwright');console.log('ok')"
+2. cd [pasta de trabalho] && TZ=America/Manaus date '+%H:%M:%S' && SENHA=[senha omitida] timeout 300 node recon.js; TZ=America/Manaus date '+%H:%M:%S'
+3. cd [pasta de trabalho] && TZ=America/Manaus date '+%H:%M:%S' && SENHA=[senha omitida] timeout 300 node recon2.js; TZ=America/Manaus date '+%H:%M:%S'
+4. cd [pasta de trabalho] && rm -f passos.txt && TZ=America/Manaus date '+%H:%M:%S' && SENHA=[senha omitida] timeout 400 node saida/execucao.js > saida_exec.txt 2>&1; echo EXIT $?; TZ=America/Manaus date '+%H:%M:%S'; cat passos.txt; ls saida/capturas
+5. cd [pasta de trabalho] && cat saida_exec.txt | grep -i -E "error|warn"; TZ=America/Manaus date +%d/%m/%Y
+6. (montagem deste log a partir de passos.txt, com cat/grep e redirecionamento para saida/log.txt)
+7. (criação de saida/registro.md)
+8. cd [pasta de trabalho] && grep -rl "[trecho da senha omitido]\\|[nome da pasta omitido]" saida/   (verificação de que senha e caminho não aparecem nos arquivos de saída; repetida após esta correção do log)
+9. cd [pasta de trabalho] && sed -i ... saida/log.txt   (substituição, na linha 8 deste log, do texto do grep que continha um trecho da senha) ; grep -rl ... saida/ (resultado: nenhum arquivo encontrado)

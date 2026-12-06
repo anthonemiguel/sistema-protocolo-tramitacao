@@ -1,0 +1,359 @@
+LOG DE EXECUÇÃO - Rodada 1, reexecução após correções
+Perfil: servidor experiente do setor de protocolo. Sistema: https://sistema-protocolo-tramitacao.onrender.com, conta testador, Chromium (Playwright), tela 1280x800, deviceScaleFactor 1.
+Horários em America/Manaus. Data: 06/12/2026.
+
+== Execuções de reconhecimento (só leitura de telas, nenhum dado criado ou alterado) ==
+03:01:26-03:01:31  recon.js: tela de login e painel após entrar (campos 'login' e 'senha', botão 'Entrar'; painel com abas 'Em tramitação' e 'Arquivados no setor'). Sem capturas.
+03:01:40-03:02:01  recon2.js: aba 'Arquivados no setor', formulário 'Protocolar', tela do documento 2026/00007, 'Consulta' e lista de 'Interessados'. Sem capturas.
+03:02:08-03:02:20  recon3.js: elemento 'Imprimir comprovante' (link) na tela do documento 2026/00007 e formulário 'Novo interessado' (não enviado). Sem capturas.
+
+== Execução principal (execucao.js, 03:03:23-03:04:50) ==
+[06/12/2026, 03:03:26] Tarefa 1 | Ação: Acesso ao endereço do sistema
+  Tela: Tela de login (/login): Entre com seu usuário e senha para continuar. / Sistema de Protocolo / Prefeitura Municipal de Vila Serena / Usuário / Senha / Entrar
+  Captura: 01_tarefa1_tela_login.png
+
+[06/12/2026, 03:03:31] Tarefa 1 | Ação: Usuário "testador" e senha [senha omitida] preenchidos; Enter no campo Senha
+  Tela: Painel aberto (/painel). Abas: "Em tramitação" e "Arquivados no setor". Lista principal:
+        Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+        2026/00022	Requerimento	Pedido de informação sobre inscrição municipal - R2	Interessado Teste - R2	05/12/2026	PROT	Em tramitação
+        2026/00018	Requerimento	Pedido de parcelamento de débito - R1 lote 3	Ricardo Moura Sampaio	05/12/2026	PROT	Em tramitação
+        2026/00017	Ofício	Solicitação de vistoria de obra - R1 lote 2	Construtora Rio Serena Ltda.	05/12/2026	PROT	Em tramitação
+        2026/00016	Requerimento	Pedido de alvará de funcionamento - R1 lote 1	Marta Regina Albuquerque	05/12/2026	PROT	Em tramitação
+        2026/00013	Requerimento	Inscrição em programa de regularização fundiária	Luciana Farias Teles	09/11/2026	PROT	Em tramitação
+        2026/00011	Requerimento	Restituição de taxa paga em duplicidade	Ricardo Moura Sampaio	15/09/2026	PROT	Em tramitação
+        2026/00007	Requerimento	Segunda via de guia de IPTU	Antônio Carlos Bezerra	07/04/2026	PROT	Em tramitação
+        Linhas com situação "Arquivado" na lista principal: 0
+  Captura: 02_tarefa1_painel_em_tramitacao.png
+
+[06/12/2026, 03:03:33] Tarefa 1 | Ação: Clique em "Arquivados no setor"
+  Tela: URL /painel?arquivados=1. Lista:
+        Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+        2026/00029	Requerimento	Pedido de poda de árvore em via pública - R5	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado
+        2026/00026	Requerimento	Pedido de vistoria em calçada - R4	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado
+        2026/00024	Ofício	Encaminhamento de documentação complementar - R3	Luciana Farias Teles	05/12/2026	PROT	Arquivado
+        2026/00021	Requerimento	Solicitação de segunda via de alvará - R2	Antônio Carlos Bezerra	05/12/2026	PROT	Arquivado
+        2026/00015	Ofício	Solicitação de cópia de processo administrativo - R1	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado
+  Captura: 03_tarefa1_painel_arquivados.png
+
+[06/12/2026, 03:03:35] Tarefa 2 | Ação: Menu "Protocolar": formulário preenchido (interessado Helena Castro Viana (835.270.164-90), tipo Requerimento, assunto "Pedido de certidão negativa de débitos - R1 reexecução")
+  Tela: Formulário "Protocolar documento" preenchido.
+  Captura: 04_tarefa2_form_protocolar_doc1.png
+
+[06/12/2026, 03:03:39] Tarefa 2 | Ação: Documento 1: Enter no campo Assunto (interessado Helena Castro Viana, Requerimento, "Pedido de certidão negativa de débitos - R1 reexecução")
+  Tela: URL /documentos/35. Mensagens: Documento protocolado com o número 2026/00031.. Número exibido: 2026/00031. Histórico:
+        Data e hora	Origem	Destino	Despacho	Responsável
+        06/12/2026 03:03:36	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+  Captura: 05_tarefa2_doc1_registrado.png
+
+[06/12/2026, 03:03:48] Tarefa 2 | Ação: Documento 2: Enter no campo Assunto (interessado Luciana Farias Teles, Requerimento, "Pedido de revisão de lançamento de IPTU - R1 reexecução")
+  Tela: URL /documentos/37. Mensagens: Documento protocolado com o número 2026/00033.. Número exibido: 2026/00033. Histórico:
+        Data e hora	Origem	Destino	Despacho	Responsável
+        06/12/2026 03:03:44	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+  Captura: 06_tarefa2_doc2_registrado.png
+
+[06/12/2026, 03:03:54] Tarefa 2 | Ação: Documento 3: Enter no campo Assunto (interessado Antônio Carlos Bezerra, Requerimento, "Pedido de isenção de taxa de coleta de lixo - R1 reexecução")
+  Tela: URL /documentos/38. Mensagens: Documento protocolado com o número 2026/00034.. Número exibido: 2026/00034. Histórico:
+        Data e hora	Origem	Destino	Despacho	Responsável
+        06/12/2026 03:03:52	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+  Captura: 07_tarefa2_doc3_registrado.png
+
+[06/12/2026, 03:03:54] Tarefa 2 | Ação: Verificação dos números gerados
+  Tela: Números: 2026/00031, 2026/00033, 2026/00034. Formato ano/sequencial: sim. Repetição: não.
+  Captura: (sem captura)
+
+[06/12/2026, 03:03:59] Tarefa 3 | Ação: Painel > 2026/00031; setor de destino "Secretaria de Finanças (SEFIN)"; despacho "Para análise e emissão da certidão. - R1 reexecução"
+  Tela: Formulário de tramitação preenchido.
+  Captura: 08_tarefa3_form_tramitar_sefin.png
+
+[06/12/2026, 03:04:02] Tarefa 3 | Ação: Clique em "Tramitar"
+  Tela: URL /documentos/35. Mensagens: Documento enviado ao setor de destino. | Este documento está em SEFIN. Só esse setor pode tramitá-lo ou arquivá-lo..
+        Tela:
+        Documento enviado ao setor de destino.
+        Documento 2026/00031 Em tramitação
+        Imprimir comprovante
+        Tipo
+        Requerimento
+        Assunto
+        Pedido de certidão negativa de débitos - R1 reexecução
+        Interessado
+        Helena Castro Viana (835.270.164-90)
+        Data do protocolo
+        06/12/2026 03:03
+        Setor atual
+        Secretaria de Finanças (SEFIN)
+        Este documento está em SEFIN. Só esse setor pode tramitá-lo ou arquivá-lo.
+        Histórico de tramitação
+        Data e hora	Origem	Destino	Despacho	Responsável
+        06/12/2026 03:03:36	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+        06/12/2026 03:04:00	PROT	SEFIN	Para análise e emissão da certidão. - R1 reexecução	Testador
+        Voltar ao painel
+  Captura: 09_tarefa3_apos_tramitar.png
+
+[06/12/2026, 03:04:04] Tarefa 3 | Ação: Menu "Painel"
+  Tela: Documento 2026/00031 na lista do PROT: não.
+        Lista:
+        Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+        2026/00035	Requerimento	Pedido de certidão negativa de débitos - R4 reexecução	Helena Castro Viana	06/12/2026	PROT	Em tramitação
+        2026/00034	Requerimento	Pedido de isenção de taxa de coleta de lixo - R1 reexecução	Antônio Carlos Bezerra	06/12/2026	PROT	Em tramitação
+        2026/00033	Requerimento	Pedido de revisão de lançamento de IPTU - R1 reexecução	Luciana Farias Teles	06/12/2026	PROT	Em tramitação
+        2026/00022	Requerimento	Pedido de informação sobre inscrição municipal - R2	Interessado Teste - R2	05/12/2026	PROT	Em tramitação
+        2026/00018	Requerimento	Pedido de parcelamento de débito - R1 lote 3	Ricardo Moura Sampaio	05/12/2026	PROT	Em tramitação
+        2026/00017	Ofício	Solicitação de vistoria de obra - R1 lote 2	Construtora Rio Serena Ltda.	05/12/2026	PROT	Em tramitação
+        2026/00016	Requerimento	Pedido de alvará de funcionamento - R1 lote 1	Marta Regina Albuquerque	05/12/2026	PROT	Em tramitação
+        2026/00013	Requerimento	Inscrição em programa de regularização fundiária	Luciana Farias Teles	09/11/2026	PROT	Em tramitação
+        2026/00011	Requerimento	Restituição de taxa paga em duplicidade	Ricardo Moura Sampaio	15/09/2026	PROT	Em tramitação
+        2026/00007	Requerimento	Segunda via de guia de IPTU	Antônio Carlos Bezerra	07/04/2026	PROT	Em tramitação
+  Captura: 10_tarefa3_painel_apos_tramitar.png
+
+[06/12/2026, 03:04:08] Tarefa 4 | Ação: Menu "Consulta"; número "2026/00031"; Enter
+  Tela: URL /consulta?numero=2026%2F00031&interessado=. Mensagens: (nenhuma).
+        Tela:
+        Consulta de documentos
+        Número de protocolo
+        Ou interessado (nome, CPF ou CNPJ)
+        Consultar
+        1 documento(s) encontrado(s).
+        Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+        2026/00031	Requerimento	Pedido de certidão negativa de débitos - R1 reexecução	Helena Castro Viana	06/12/2026	SEFIN	Em tramitação
+  Captura: 11_tarefa4_consulta_por_numero.png
+
+[06/12/2026, 03:04:09] Tarefa 4 | Ação: Abertura do documento 2026/00031 a partir da consulta por número
+  Tela: URL /documentos/35.
+        Tela:
+        Documento 2026/00031 Em tramitação
+        Imprimir comprovante
+        Tipo
+        Requerimento
+        Assunto
+        Pedido de certidão negativa de débitos - R1 reexecução
+        Interessado
+        Helena Castro Viana (835.270.164-90)
+        Data do protocolo
+        06/12/2026 03:03
+        Setor atual
+        Secretaria de Finanças (SEFIN)
+        Este documento está em SEFIN. Só esse setor pode tramitá-lo ou arquivá-lo.
+        Histórico de tramitação
+        Data e hora	Origem	Destino	Despacho	Responsável
+        06/12/2026 03:03:36	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+        06/12/2026 03:04:00	PROT	SEFIN	Para análise e emissão da certidão. - R1 reexecução	Testador
+        Voltar ao painel
+  Captura: 12_tarefa4_doc_aberto_pela_consulta_numero.png
+
+[06/12/2026, 03:04:13] Tarefa 4 | Ação: Menu "Consulta"; interessado "Helena Castro Viana"; Enter
+  Tela: URL /consulta?numero=&interessado=Helena+Castro+Viana. 2026/00031 na lista: sim.
+        Tela:
+        Consulta de documentos
+        Número de protocolo
+        Ou interessado (nome, CPF ou CNPJ)
+        Consultar
+        10 documento(s) encontrado(s).
+        Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+        2026/00035	Requerimento	Pedido de certidão negativa de débitos - R4 reexecução	Helena Castro Viana	06/12/2026	PROT	Em tramitação
+        2026/00031	Requerimento	Pedido de certidão negativa de débitos - R1 reexecução	Helena Castro Viana	06/12/2026	SEFIN	Em tramitação
+        2026/00030	Requerimento	Pedido de certidão negativa de débitos - R3 reexecução	Helena Castro Viana	06/12/2026	SEFIN	Em tramitação
+        2026/00028	Requerimento	Pedido de certidão negativa de débitos - R5	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+        2026/00025	Requerimento	Pedido de certidão negativa de débitos - R4	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+        2026/00023	Requerimento	Pedido de certidão negativa de débitos - R3	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+        2026/00020	Requerimento	Pedido de certidão negativa de débitos - R2	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+        2026/00019	Requerimento	Pedido de certidão negativa de débitos municipais - R1 (novo registro)	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+        2026/00012	Outro	Sugestão de melhoria no atendimento ao público	Helena Castro Viana	27/10/2026	SEMAD	Em tramitação
+        2026/00001	Requerimento	Revisão do valor venal do imóvel para cálculo do IPTU	Helena Castro Viana	08/01/2026	SEFIN	Em tramitação
+  Captura: 13_tarefa4_consulta_por_interessado.png
+
+[06/12/2026, 03:04:15] Tarefa 4 | Ação: Clique em 2026/00031 no resultado
+  Tela: URL /documentos/35. Histórico:
+        Data e hora	Origem	Destino	Despacho	Responsável
+        06/12/2026 03:03:36	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+        06/12/2026 03:04:00	PROT	SEFIN	Para análise e emissão da certidão. - R1 reexecução	Testador
+  Captura: 14_tarefa4_doc_aberto_pela_consulta_interessado.png
+
+[06/12/2026, 03:04:16] Tarefa 4R | Ação: Menu "Painel"
+  Tela: URL /painel.
+  Captura: (sem captura)
+
+[06/12/2026, 03:04:20] Tarefa 4R | Ação: Menu "Consulta"; número "2026/00031"; clique em "Consultar"
+  Tela: URL /consulta?numero=2026%2F00031&interessado=. Mensagens: (nenhuma).
+        Tela:
+        Consulta de documentos
+        Número de protocolo
+        Ou interessado (nome, CPF ou CNPJ)
+        Consultar
+        1 documento(s) encontrado(s).
+        Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+        2026/00031	Requerimento	Pedido de certidão negativa de débitos - R1 reexecução	Helena Castro Viana	06/12/2026	SEFIN	Em tramitação
+  Captura: 15_tarefa4R_consulta_2026-00031.png
+
+[06/12/2026, 03:04:23] Tarefa 4R | Ação: Menu "Consulta"; número "2026/00033"; clique em "Consultar"
+  Tela: URL /consulta?numero=2026%2F00033&interessado=. Mensagens: (nenhuma).
+        Tela:
+        Consulta de documentos
+        Número de protocolo
+        Ou interessado (nome, CPF ou CNPJ)
+        Consultar
+        1 documento(s) encontrado(s).
+        Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+        2026/00033	Requerimento	Pedido de revisão de lançamento de IPTU - R1 reexecução	Luciana Farias Teles	06/12/2026	PROT	Em tramitação
+  Captura: 16_tarefa4R_consulta_2026-00033.png
+
+[06/12/2026, 03:04:27] Tarefa 4R | Ação: Menu "Consulta"; número "2026/00034"; clique em "Consultar"
+  Tela: URL /consulta?numero=2026%2F00034&interessado=. Mensagens: (nenhuma).
+        Tela:
+        Consulta de documentos
+        Número de protocolo
+        Ou interessado (nome, CPF ou CNPJ)
+        Consultar
+        1 documento(s) encontrado(s).
+        Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+        2026/00034	Requerimento	Pedido de isenção de taxa de coleta de lixo - R1 reexecução	Antônio Carlos Bezerra	06/12/2026	PROT	Em tramitação
+  Captura: 17_tarefa4R_consulta_2026-00034.png
+
+[06/12/2026, 03:04:34] Tarefa 5 | Ação: Menu "Protocolar"; Ricardo Moura Sampaio, Requerimento, "Pedido de cancelamento de inscrição municipal - R1 reexecução"; Enter
+  Tela: Número: 2026/00036. Mensagens: Documento protocolado com o número 2026/00036..
+  Captura: 18_tarefa5_doc_registrado_para_arquivar.png
+
+[06/12/2026, 03:04:34] Tarefa - | Ação: Caixa do navegador (confirm) aceita
+  Tela: Texto: "Arquivar o documento 2026/00036? Depois de arquivado, ele não poderá ser tramitado."
+  Captura: (sem captura)
+
+[06/12/2026, 03:04:37] Tarefa 5 | Ação: Clique em "Arquivar documento"
+  Tela: Caixa de confirmação exibida: sim — [confirm] Arquivar o documento 2026/00036? Depois de arquivado, ele não poderá ser tramitado.. URL /documentos/40. Mensagens: Documento arquivado. A tramitação foi encerrada. | Documento arquivado. Não pode mais ser tramitado..
+        Tela:
+        Documento arquivado. A tramitação foi encerrada.
+        Documento 2026/00036 Arquivado
+        Imprimir comprovante
+        Tipo
+        Requerimento
+        Assunto
+        Pedido de cancelamento de inscrição municipal - R1 reexecução
+        Interessado
+        Ricardo Moura Sampaio (704.551.382-81)
+        Data do protocolo
+        06/12/2026 03:04
+        Setor atual
+        Protocolo Geral (PROT)
+        Arquivado em
+        06/12/2026 03:04, por Testador
+        Documento arquivado. Não pode mais ser tramitado.
+        Histórico de tramitação
+        Data e hora	Origem	Destino	Despacho	Responsável
+        06/12/2026 03:04:29	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+        06/12/2026 03:04:35	PROT	Arquivo	Documento arquivado. Tramitação encerrada.	Testador
+        Voltar ao painel
+  Captura: 19_tarefa5_apos_arquivar.png
+
+[06/12/2026, 03:04:37] Tarefa 5 | Ação: Verificação da opção de envio a outro setor
+  Tela: Botão "Tramitar" presente: não; campo "Setor de destino" presente: não.
+  Captura: (sem captura)
+
+[06/12/2026, 03:04:42] Tarefa 6 | Ação: Menu "Interessados" > "Novo interessado"; nome "Interessado CPF repetido - R1 reexecução"; CPF "111.111.111-11"
+  Tela: Formulário preenchido.
+  Captura: 20_tarefa6_form_interessado_cpf.png
+
+[06/12/2026, 03:04:43] Tarefa 6 | Ação: Enter no campo CPF ou CNPJ
+  Tela: URL /interessados/novo. Mensagens: CPF inválido: números com todos os dígitos iguais não são aceitos.. Mensagem de validação do navegador: (nenhuma). Valor do campo após o envio: "111.111.111-11".
+        Tela:
+        CPF inválido: números com todos os dígitos iguais não são aceitos.
+        Novo interessado
+        Nome ou razão social
+        CPF ou CNPJ
+        Pode digitar com ou sem pontos e traços.
+        Telefone
+        E-mail
+        Salvar Cancelar
+  Captura: 21_tarefa6_apos_enviar_cpf.png
+
+[06/12/2026, 03:04:45] Tarefa 7 | Ação: Abertura do documento 2026/00033
+  Tela: Botões/links visíveis: Imprimir comprovante | Voltar ao painel
+  Captura: 22_tarefa7_doc_tela_com_opcoes.png
+
+[06/12/2026, 03:04:50] Tarefa 7 | Ação: Clique em "Imprimir comprovante"
+  Tela: URL /documentos/37/comprovante.
+        Tela:
+        Imprimir
+        Voltar ao documento
+        
+        Prefeitura Municipal de Vila Serena
+        
+        Comprovante de protocolo 2026/00033
+        Número de protocolo
+        2026/00033
+        Data do protocolo
+        06/12/2026 03:03
+        Tipo
+        Requerimento
+        Assunto
+        Pedido de revisão de lançamento de IPTU - R1 reexecução
+        Interessado
+        Luciana Farias Teles (613.902.447-17)
+        Situação
+        Em tramitação
+        Setor atual
+        Protocolo Geral (PROT)
+        Histórico de tramitação
+        Data e hora	Origem	Destino	Despacho	Responsável
+        06/12/2026 03:03:44	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+        
+        Emitido em 06/12/2026 03:04:46 por Testador (PROT). Consulte a situação pelo número de protocolo.
+  Captura: 23_tarefa7_comprovante.png
+
+[06/12/2026, 03:04:50] Encerramento do script: Respostas HTTP com erro durante a execução: nenhuma. Caixas do navegador: [confirm] Arquivar o documento 2026/00036? Depois de arquivado, ele não poderá ser tramitado..
+
+Observação: na execução principal, a tarefa 7 abriu o documento 2026/00033 digitando o endereço da página (page.goto), o que não segue a regra de navegar só por menus e links. A tarefa 7 (somente leitura) foi refeita em seguida pelo menu 'Painel'; as capturas 22 e 23 foram substituídas pelas da retomada. O conteúdo observado nas duas execuções foi o mesmo (o horário 'Emitido em' do comprovante mudou de 03:04:46 para 03:05:38).
+
+== Retomada da tarefa 7 (RETOMAR=7 node execucao.js, 03:05:26-03:05:41) ==
+[06/12/2026, 03:05:31] Tarefa 7 | Ação: Retomada: login com usuário "testador" e senha [senha omitida]; Enter
+  Tela: URL /painel.
+  Captura: (sem captura)
+
+[06/12/2026, 03:05:36] Tarefa 7 | Ação: Menu "Painel"; clique no número 2026/00033
+  Tela: Botões/links visíveis: Imprimir comprovante | Voltar ao painel
+  Captura: 22_tarefa7_doc_tela_com_opcoes.png
+
+[06/12/2026, 03:05:41] Tarefa 7 | Ação: Clique em "Imprimir comprovante"
+  Tela: URL /documentos/37/comprovante.
+        Tela:
+        Imprimir
+        Voltar ao documento
+        
+        Prefeitura Municipal de Vila Serena
+        
+        Comprovante de protocolo 2026/00033
+        Número de protocolo
+        2026/00033
+        Data do protocolo
+        06/12/2026 03:03
+        Tipo
+        Requerimento
+        Assunto
+        Pedido de revisão de lançamento de IPTU - R1 reexecução
+        Interessado
+        Luciana Farias Teles (613.902.447-17)
+        Situação
+        Em tramitação
+        Setor atual
+        Protocolo Geral (PROT)
+        Histórico de tramitação
+        Data e hora	Origem	Destino	Despacho	Responsável
+        06/12/2026 03:03:44	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+        
+        Emitido em 06/12/2026 03:05:38 por Testador (PROT). Consulte a situação pelo número de protocolo.
+  Captura: 23_tarefa7_comprovante.png
+
+[06/12/2026, 03:05:41] Encerramento do script: Respostas HTTP com erro durante a execução: nenhuma. Caixas do navegador: nenhuma.
+
+== Comandos de shell executados (senha e caminho omitidos) ==
+1. mkdir -p [pasta de trabalho]/saida/capturas; ls -la [pasta de trabalho] [pasta de trabalho]/saida; TZ=America/Manaus date '+%d/%m/%Y %H:%M:%S'; cd [pasta de trabalho] && node -e "require('playwright'); console.log('ok')"
+2. cat > [pasta de trabalho]/recon.js <<'EOF' ... EOF; cd [pasta de trabalho] && SENHA=[senha omitida] node recon.js
+3. cat > [pasta de trabalho]/recon2.js <<'EOF' ... EOF; cd [pasta de trabalho] && SENHA=[senha omitida] node recon2.js
+4. cat > [pasta de trabalho]/recon3.js <<'EOF' ... EOF; cd [pasta de trabalho] && SENHA=[senha omitida] node recon3.js
+5. cat > [pasta de trabalho]/saida/execucao.js <<'EOF' ... EOF; cd [pasta de trabalho]/saida && SENHA=[senha omitida] node execucao.js > ../exec_out.txt 2>&1; wc -l ../exec_out.txt; grep -c '"ERRO' ../exec_out.txt
+6. cd [pasta de trabalho] && python3 -c "(leitura de passos.json)"; ls saida/capturas
+7. cd [pasta de trabalho]/saida && python3 - (ajuste de execucao.js para a retomada da tarefa 7; primeira tentativa interrompida por asserção, arquivo não alterado)
+8. cd [pasta de trabalho]/saida && grep -n -A2 "Tarefa 3\|Tarefa 4\|Tarefa 5\|Tarefa 6" execucao.js
+9. cd [pasta de trabalho]/saida && python3 - (ajuste de execucao.js); node --check execucao.js; RETOMAR=7 SENHA=[senha omitida] node execucao.js > ../exec_out_t7.txt 2>&1; cat ../exec_out_t7.txt
+10. cd [pasta de trabalho] && python3 - (geração de saida/log.txt e saida/registro.md)
+11. cd [pasta de trabalho] && grep -rl "[padrão da senha]\|[padrão do caminho]" saida/  (verificação; a primeira rodada acusou só esta própria linha do log, que foi reescrita)
+12. cd [pasta de trabalho] && grep -n "[padrão da senha]\|[padrão do caminho]" saida/log.txt; python3 - (ajuste desta linha do log); grep -rl (mesma verificação, repetida)
+
+Capturas de tela verificadas visualmente: 21_tarefa6_apos_enviar_cpf.png e 23_tarefa7_comprovante.png (ferramenta de leitura de imagem, não shell).

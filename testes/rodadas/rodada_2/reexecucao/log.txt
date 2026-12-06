@@ -1,0 +1,128 @@
+LOG DA REEXECUÇÃO DA RODADA 2 (perfil: atendente recém-contratado)
+Horários em America/Manaus. Sistema: https://sistema-protocolo-tramitacao.onrender.com. Conta: testador, senha [senha omitida].
+Navegador: Chromium (Playwright), tela 1280x800, deviceScaleFactor 1.
+
+EXECUÇÕES DE RECONHECIMENTO (somente leitura de telas, sem gravar dados):
+- 06/12/2026 03:01:19: abertura da tela de entrada (o servidor respondeu sem demora perceptível).
+- 06/12/2026 03:01:32: entrada no sistema e leitura do painel.
+- 06/12/2026 03:01:47: leitura da lista de interessados e da tela "Novo interessado" (sem salvar).
+- 06/12/2026 03:02:15: leitura da tela "Protocolar documento" (sem enviar) e da tela do documento 2026/00022 (sem alterar).
+
+EXECUÇÃO PRINCIPAL (execucao.js), iniciada em 06/12/2026 03:03:10, concluída sem interrupção:
+
+[06/12/2026, 03:03:14] Tarefa 1
+  Ação: Abrir o endereço do sistema
+  Tela: Tela de entrada (/login): Entre com seu usuário e senha para continuar. Sistema de Protocolo Prefeitura Municipal de Vila Serena Usuário Senha Entrar
+  Captura: 01_tarefa1_tela_entrada.png
+
+[06/12/2026, 03:03:18] Tarefa 1
+  Ação: Preencher Usuário "testador" e Senha [senha omitida]; clicar em "Entrar"
+  Tela: Painel (/painel): Bem-vindo(a), Testador. / Documentos em Protocolo Geral (PROT) / Protocolar documento / Em tramitação / Arquivados no setor / Protocolo | Tipo | Assunto | Interessado | Data | Setor atual | Situação / 2026/00022 | Requerimento | Pedido de informação sobre inscrição municipal - R2 | Interessado Teste - R2 | 05/12/2026 | PROT | Em tramitação / 2026/00018 | Requerimento | Pedido de parcelamento de débito - R1 lote 3 | Ricardo Moura Sampaio | 05/12/2026 | PROT | Em tramitação / 2026/00017 | Ofício | Solicitação de vistoria de obra - R1 lote 2 | Construtora Rio Serena Ltda. | 05/12/2026 | PROT | Em tramitação / 2026/00016 | Requerimento | Pedido de alvará de funcionamento - R1 lote 1 | Marta Regina Albuquerque | 05/12/2026 | PROT | Em tramitação / 2026/00013 | Requerimento | Inscrição em programa de regularização fundiária | Luciana Farias Teles | 09/11/2026 | PROT | Em tramitação / 2026/00011 | Requerimento | Restituição de taxa paga em duplicidade | Ricardo Moura Sampaio | 15/09/2026 | PROT | Em tramitação / 2026/00007 | Requerimento | Segunda via de guia de IPTU | Antônio Carlos Bezerra | 07/04/2026 | PROT | Em tramitação
+  Captura: 02_tarefa1_painel_em_tramitacao.png
+
+[06/12/2026, 03:03:19] Tarefa 1
+  Ação: Clicar na aba "Arquivados no setor" do painel
+  Tela: (/painel?arquivados=1): Documentos em Protocolo Geral (PROT) / Protocolar documento / Em tramitação / Arquivados no setor / Protocolo | Tipo | Assunto | Interessado | Data | Setor atual | Situação / 2026/00029 | Requerimento | Pedido de poda de árvore em via pública - R5 | Joaquim Pereira Lobo | 05/12/2026 | PROT | Arquivado / 2026/00026 | Requerimento | Pedido de vistoria em calçada - R4 | Joaquim Pereira Lobo | 05/12/2026 | PROT | Arquivado / 2026/00024 | Ofício | Encaminhamento de documentação complementar - R3 | Luciana Farias Teles | 05/12/2026 | PROT | Arquivado / 2026/00021 | Requerimento | Solicitação de segunda via de alvará - R2 | Antônio Carlos Bezerra | 05/12/2026 | PROT | Arquivado / 2026/00015 | Ofício | Solicitação de cópia de processo administrativo - R1 | Joaquim Pereira Lobo | 05/12/2026 | PROT | Arquivado
+  Captura: 03_tarefa1_painel_arquivados.png
+
+[06/12/2026, 03:03:21] Tarefa 1
+  Ação: Clicar na aba "Em tramitação" para voltar
+  Tela: (/painel): primeiras linhas: Documentos em Protocolo Geral (PROT) / Protocolar documento / Em tramitação / Arquivados no setor / Protocolo | Tipo | Assunto | Interessado | Data | Setor atual | Situação / 2026/00022 | Requerimento | Pedido de informação sobre inscrição municipal - R2 | Interessado Teste - R2 | 05/12/2026 | PROT | Em tramitação / 2026/00018 | Requerimento | Pedido de parcelamento de débito - R1 lote 3 | Ricardo Moura Sampaio | 05/12/2026 | PROT | Em tramitaç
+  Captura: (sem captura neste passo)
+
+[06/12/2026, 03:03:24] Tarefa 6
+  Ação: Menu "Interessados" > "Novo interessado"
+  Tela: (/interessados/novo): Novo interessado / Nome ou razão social / CPF ou CNPJ / Pode digitar com ou sem pontos e traços. / Telefone / E-mail / Salvar Cancelar
+  Captura: (sem captura neste passo)
+
+[06/12/2026, 03:03:25] Tarefa 6
+  Ação: Preencher Nome "Atendimento Balcão - R2 reexecução", digitar no campo CPF ou CNPJ "111.111.111-11" tecla a tecla, Telefone "(92) 90000-1111"
+  Tela: Valor no campo CPF ou CNPJ antes de salvar: "111.111.111-11"
+  Captura: 04_tarefa6_cpf_repetido_preenchido.png
+
+[06/12/2026, 03:03:28] Tarefa 6
+  Ação: Clicar em "Salvar"
+  Tela: (/interessados/novo) Mensagens: ["CPF inválido: números com todos os dígitos iguais não são aceitos.","Pode digitar com ou sem pontos e traços."] | Valor no campo CPF ou CNPJ após o retorno: "111.111.111-11" | Texto da tela: CPF inválido: números com todos os dígitos iguais não são aceitos. / Novo interessado / Nome ou razão social / CPF ou CNPJ / Pode digitar com ou sem pontos e traços. / Telefone / E-mail / Salvar Cancelar
+  Captura: 05_tarefa6_cpf_repetido_apos_salvar.png
+
+[06/12/2026, 03:03:33] Tarefa 2B
+  Ação: Menu "Interessados" > "Novo interessado"
+  Tela: (/interessados/novo): Novo interessado / Nome ou razão social / CPF ou CNPJ / Pode digitar com ou sem pontos e traços. / Telefone / E-mail / Salvar Cancelar
+  Captura: (sem captura neste passo)
+
+[06/12/2026, 03:03:34] Tarefa 2B
+  Ação: Preencher Nome "Interessado Duplicado - R2 reexecução", digitar no campo CPF ou CNPJ "285.163.947-19" tecla a tecla, Telefone "(92) 90000-2222"
+  Tela: Valor no campo CPF ou CNPJ antes de salvar: "285.163.947-19"
+  Captura: 06_tarefa2B_cpf_ja_cadastrado_preenchido.png
+
+[06/12/2026, 03:03:37] Tarefa 2B
+  Ação: Clicar em "Salvar"
+  Tela: (/interessados/novo) Mensagens: ["Já existe um interessado cadastrado com esse CPF ou CNPJ.","Pode digitar com ou sem pontos e traços."] | Valor no campo CPF ou CNPJ após o retorno: "285.163.947-19" | Texto da tela: Já existe um interessado cadastrado com esse CPF ou CNPJ. / Novo interessado / Nome ou razão social / CPF ou CNPJ / Pode digitar com ou sem pontos e traços. / Telefone / E-mail / Salvar Cancelar
+  Captura: 07_tarefa2B_cpf_ja_cadastrado_apos_salvar.png
+
+[06/12/2026, 03:03:39] Tarefa 2
+  Ação: Menu "Protocolar"
+  Tela: (/documentos/novo): Protocolar documento /  / O número de protocolo é gerado automaticamente e o documento entra no setor de protocolo. /  / Interessado / Escolha... ; Antônio Carlos Bezerra (946.318.205-51) ; Associação de Moradores do Bairro Jardim das Flores (23.456.781/0001-29) ; Construtora Rio Serena Ltda. (12.345.678/0001-95) ; Helena Castro Viana (835.270.164-90) ; Interessado Teste - R2 (285.163.947-19) ; Joaquim Pereira Lobo (527.114.830-02) ; Luciana Farias Teles (613.902.447-17) ; Marta Regina Albuquerque (418.236.951-32) ; Papelaria Ponto Certo ME (34.567.892/0001-29) ; Ricardo Moura Sampaio (704.551.382-81) / Interessado não está na lista? Cadastre-o primeiro. / Tipo / Escolha... / Requerimento / Ofício / Memorando / Denúncia / Outro / Assunto / Protocolar Cancelar
+  Captura: (sem captura neste passo)
+
+[06/12/2026, 03:03:39] Tarefa 2
+  Ação: Selecionar Interessado "Interessado Teste - R2 (285.163.947-19)", Tipo "Requerimento", Assunto "Pedido de certidão negativa de débitos - R2 reexecução"
+  Tela: Formulário preenchido
+  Captura: 08_tarefa2_formulario_protocolar.png
+
+[06/12/2026, 03:03:45] Tarefa 2
+  Ação: Clicar em "Protocolar"
+  Tela: (/documentos/36): Documento protocolado com o número 2026/00032. / Documento 2026/00032 Em tramitação / Imprimir comprovante / Tipo / Requerimento / Assunto / Pedido de certidão negativa de débitos - R2 reexecução / Interessado / Interessado Teste - R2 (285.163.947-19) / Data do protocolo / 06/12/2026 03:03 / Setor atual / Protocolo Geral (PROT) / Tramitar para outro setor /  / Tramitar é enviar o documento a outro setor. Escolha o setor que vai recebê-lo e escreva o despacho. /  / Setor de destino / Escolha... / Procuradoria Jurídica (PROJUR) / Secretaria de Administração (SEMAD) / Secretaria de Finanças (SEFIN) / Secretaria de Obras e Urbanismo (SEOB) / Despacho / Orientação para o setor de destino. Exemplo: Para análise e parecer. / Tramitar / Arquivar /  / Encerra a tramitação do documento. /  / Arquivar documento / Histórico de tramitação / Data e hora | Origem | Destino | Despacho | Responsável / 06/12/2026 03:03:42 | Entrada no protocolo | PROT | Entrada do documento no setor de protocolo. | Testador / Voltar ao painel
+  Captura: 09_tarefa2_documento_protocolado.png
+
+[06/12/2026, 03:03:46] Tarefa 3
+  Ação: Em "Tramitar para outro setor": Setor de destino "Secretaria de Finanças (SEFIN)", Despacho "Para análise e emissão da certidão negativa de débitos solicitada pelo interessado."
+  Tela: Formulário de tramitação preenchido
+  Captura: 10_tarefa3_tramitar_preenchido.png
+
+[06/12/2026, 03:03:50] Tarefa 3
+  Ação: Clicar em "Tramitar"
+  Tela: (/documentos/36): Documento enviado ao setor de destino. / Documento 2026/00032 Em tramitação / Imprimir comprovante / Tipo / Requerimento / Assunto / Pedido de certidão negativa de débitos - R2 reexecução / Interessado / Interessado Teste - R2 (285.163.947-19) / Data do protocolo / 06/12/2026 03:03 / Setor atual / Secretaria de Finanças (SEFIN) / Este documento está em SEFIN. Só esse setor pode tramitá-lo ou arquivá-lo. / Histórico de tramitação / Data e hora | Origem | Destino | Despacho | Responsável / 06/12/2026 03:03:42 | Entrada no protocolo | PROT | Entrada do documento no setor de protocolo. | Testador / 06/12/2026 03:03:47 | PROT | SEFIN | Para análise e emissão da certidão negativa de débitos solicitada pelo interessado. | Testador / Voltar ao painel
+  Captura: 11_tarefa3_apos_tramitar.png
+
+[06/12/2026, 03:03:50] Tarefa 7
+  Ação: Procurar na tela do documento uma opção de comprovante
+  Tela: Links "Imprimir comprovante" encontrados: 1; target="null"
+  Captura: (sem captura neste passo)
+
+[06/12/2026, 03:03:58] Tarefa 7
+  Ação: Clicar em "Imprimir comprovante"
+  Tela: Abriu na mesma aba (/documentos/36/comprovante): Imprimir / Voltar ao documento /  / Prefeitura Municipal de Vila Serena /  / Comprovante de protocolo 2026/00032 / Número de protocolo / 2026/00032 / Data do protocolo / 06/12/2026 03:03 / Tipo / Requerimento / Assunto / Pedido de certidão negativa de débitos - R2 reexecução / Interessado / Interessado Teste - R2 (285.163.947-19) / Situação / Em tramitação / Setor atual / Secretaria de Finanças (SEFIN) / Histórico de tramitação / Data e hora | Origem | Destino | Despacho | Responsável / 06/12/2026 03:03:42 | Entrada no protocolo | PROT | Entrada do documento no setor de protocolo. | Testador / 06/12/2026 03:03:47 | PROT | SEFIN | Para análise e emissão da certidão negativa de débitos solicitada pelo interessado. | Testador /  / Emitido em 06/12/2026 03:03:51 por Testador (PROT). Consulte a situação pelo número de protocolo.
+  Captura: 12_tarefa7_comprovante.png
+
+[06/12/2026, 03:03:58] Tarefa 7
+  Ação: Listar botões e links da tela do comprovante
+  Tela: ["Imprimir","Voltar ao documento"]
+  Captura: (sem captura neste passo)
+
+[06/12/2026, 03:03:58] Tarefa 7
+  Ação: Clicar no botão "Imprimir"
+  Tela: Função de impressão do navegador acionada: sim (a janela de impressão foi interceptada, pois o Chromium sem interface não a exibe)
+  Captura: (sem captura neste passo)
+
+[06/12/2026, 03:03:58] Tarefa -
+  Ação: Fim da execução
+  Tela: Caixas de diálogo registradas: []
+  Captura: (sem captura neste passo)
+
+Caixas de confirmação do navegador: nenhuma apareceu durante a execução.
+
+COMANDOS DE SHELL EXECUTADOS (em ordem):
+1. mkdir -p [pasta de trabalho]/saida/capturas; cd [pasta de trabalho]; ls -la; TZ=America/Manaus date '+%d/%m/%Y %H:%M:%S'; node -e "require('playwright');console.log('ok')"
+2. cat > [pasta de trabalho]/recon.js <<'EOF' ... EOF; cd [pasta de trabalho] && node recon.js
+3. TZ=America/Manaus date '+%H:%M:%S'; cat > [pasta de trabalho]/recon2.js <<'EOF' ... EOF; cd [pasta de trabalho] && SENHA=[senha omitida] node recon2.js
+4. TZ=America/Manaus date '+%H:%M:%S'; cat > [pasta de trabalho]/recon3.js <<'EOF' ... EOF; cd [pasta de trabalho] && SENHA=[senha omitida] node recon3.js
+5. TZ=America/Manaus date '+%H:%M:%S'; cat > [pasta de trabalho]/recon4.js <<'EOF' ... EOF; cd [pasta de trabalho] && SENHA=[senha omitida] node recon4.js
+6. cat > [pasta de trabalho]/saida/execucao.js <<'EOF' ... EOF; cd [pasta de trabalho]/saida && TZ=America/Manaus date '+%H:%M:%S' && SENHA=[senha omitida] node execucao.js 2>&1 | cut -c1-3000
+7. cat > [pasta de trabalho]/gera_log.js <<'EOF' ... EOF; cd [pasta de trabalho] && node gera_log.js; TZ=America/Manaus date +%d/%m/%Y
+8. cat > [pasta de trabalho]/saida/registro.md <<'EOF' ... EOF
+9. cd [pasta de trabalho] && grep -rl "[trecho da senha omitido]\|[trecho do caminho omitido]" saida/  (verificação de que a senha e o caminho não aparecem na saída; executada duas vezes)
+10. cd [pasta de trabalho] && grep -n "[trecho da senha omitido]\|[trecho do caminho omitido]" saida/log.txt  (localizou a própria linha do comando grep na lista de comandos)
+11. cd [pasta de trabalho] && sed -i ... gera_log.js && node gera_log.js  (tentativa de mascarar essa linha; a substituição não teve efeito)
+12. cd [pasta de trabalho] && python3 - (edição de gera_log.js para mascarar a linha) && node gera_log.js && grep -rl "[trecho da senha omitido]\|[trecho do caminho omitido]" saida/  (nenhum arquivo encontrado)
+13. cd [pasta de trabalho] && python3 - (inclusão destes comandos em gera_log.js) && node gera_log.js && grep -rl "[trecho da senha omitido]\|[trecho do caminho omitido]" saida/
