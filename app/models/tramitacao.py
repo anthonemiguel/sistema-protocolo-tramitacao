@@ -1,6 +1,6 @@
 """Histórico de tramitação.
 
-Regra 6: o histórico não pode ser editado nem excluído. Por isso este módulo
+RN06: o histórico não pode ser editado nem excluído. Por isso este módulo
 oferece apenas inclusão e consulta; não existe função de alteração ou exclusão,
 e nenhuma rota do sistema altera a tabela tramitacao.
 """

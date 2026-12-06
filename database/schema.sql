@@ -14,7 +14,7 @@ CREATE TABLE setor (
     id_setor     INT          NOT NULL AUTO_INCREMENT,
     nome         VARCHAR(80)  NOT NULL,
     sigla        VARCHAR(10)  NOT NULL,
-    -- Indica o setor que recebe os documentos protocolados (regra 2).
+    -- Indica o setor que recebe os documentos protocolados (RN02).
     eh_protocolo TINYINT(1)   NOT NULL DEFAULT 0,
     CONSTRAINT pk_setor PRIMARY KEY (id_setor),
     CONSTRAINT uq_setor_nome UNIQUE (nome),
@@ -38,7 +38,7 @@ CREATE TABLE usuario (
 CREATE TABLE interessado (
     id_interessado INT          NOT NULL AUTO_INCREMENT,
     nome           VARCHAR(120) NOT NULL,
-    -- Somente dígitos: 11 para CPF, 14 para CNPJ (regra 7).
+    -- Somente dígitos: 11 para CPF, 14 para CNPJ (RN07).
     cpf_cnpj       VARCHAR(14)  NOT NULL,
     telefone       VARCHAR(20)  NULL,
     email          VARCHAR(120) NULL,
@@ -49,7 +49,7 @@ CREATE TABLE interessado (
 
 CREATE TABLE documento (
     id_documento      INT          NOT NULL AUTO_INCREMENT,
-    -- Formato AAAA/NNNNN (regra 1). Ano e sequencial ficam separados para
+    -- Formato AAAA/NNNNN (RN01). Ano e sequencial ficam separados para
     -- garantir a unicidade por ano e facilitar o cálculo do próximo número.
     numero_protocolo  CHAR(10)     NOT NULL,
     ano               SMALLINT     NOT NULL,
@@ -82,7 +82,7 @@ CREATE TABLE documento (
 CREATE TABLE tramitacao (
     id_tramitacao   INT          NOT NULL AUTO_INCREMENT,
     id_documento    INT          NOT NULL,
-    -- Nulo apenas no registro de entrada criado pelo protocolo (regra 2).
+    -- Nulo apenas no registro de entrada criado pelo protocolo (RN02).
     id_setor_origem INT          NULL,
     id_setor_destino INT         NOT NULL,
     data_hora       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,

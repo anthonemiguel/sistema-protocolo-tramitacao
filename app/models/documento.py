@@ -37,7 +37,7 @@ def formatar_numero(ano, sequencial):
 
 
 def proximo_sequencial(cur, ano):
-    """Regra 1: o sequencial reinicia a cada ano.
+    """RN01: o sequencial reinicia a cada ano.
 
     O SELECT ... FOR UPDATE bloqueia as linhas do ano dentro da transação, para
     que dois protocolos simultâneos não recebam o mesmo número.
@@ -50,7 +50,7 @@ def proximo_sequencial(cur, ano):
 
 
 def protocolar(db, tipo, assunto, id_interessado, usuario, data_hora=None):
-    """Cria o documento com número automático e a primeira tramitação (regras 1 e 2)."""
+    """Cria o documento com número automático e a primeira tramitação (RN01 e RN02)."""
     assunto = (assunto or "").strip()
     if tipo not in TIPOS:
         raise RegraNegocioError("Escolha um tipo de documento válido.")
@@ -154,7 +154,7 @@ def _verificar_setor_atual(documento, usuario):
 
 
 def tramitar(db, id_documento, id_setor_destino, despacho, usuario, data_hora=None):
-    """Envia o documento a outro setor (regras 3, 4 e 5)."""
+    """Envia o documento a outro setor (RN03, RN04 e RN05)."""
     documento = buscar(db, id_documento)
     _verificar_setor_atual(documento, usuario)
     despacho = (despacho or "").strip()

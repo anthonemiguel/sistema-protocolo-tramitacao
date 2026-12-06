@@ -18,7 +18,7 @@ Atributos acrescentados ao modelo inicial: `eh_protocolo` (identifica o setor qu
 
 ## Item 2. Regras de negócio
 
-Ficam na camada Model (`app/models`). O banco repete algumas como restrição (NOT NULL, UNIQUE, CHECK, chaves estrangeiras, valores padrão).
+Numeradas como RN01 a RN07 no relatório e nos comentários do código. Ficam na camada Model (`app/models`). O banco repete algumas como restrição (NOT NULL, UNIQUE, CHECK, chaves estrangeiras, valores padrão).
 
 1. Número de protocolo automático no formato `AAAA/NNNNN`, reiniciado a cada ano, sem duplicidade.
 2. O protocolo cria a primeira tramitação (entrada no setor de protocolo).

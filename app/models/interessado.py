@@ -45,7 +45,7 @@ def formatar_cpf_cnpj(valor):
 
 
 def validar_cpf_cnpj(valor):
-    """Regra 7: CPF ou CNPJ válido. Devolve apenas os dígitos."""
+    """RN07: CPF ou CNPJ válido. Devolve apenas os dígitos."""
     digitos = somente_digitos(valor)
     if len(digitos) in (11, 14) and digitos == digitos[0] * len(digitos):
         tipo = "CPF" if len(digitos) == 11 else "CNPJ"
