@@ -50,7 +50,7 @@ Formato: [hora] Tarefa | Ação | O que a tela mostrou | Captura
 - Dados criados nesta rodada e mantidos no sistema: 2026/00015 (Ofício, Joaquim Pereira Lobo, Arquivado), 2026/00016, 2026/00017, 2026/00018 (em PROT), 2026/00019 (em SEFIN). O documento original 2026/00015 (Requerimento, Helena Castro Viana, enviado a SEFIN) não existe mais na consulta. O setor TMPR1 foi criado, alterado e excluído. Nenhum interessado foi criado (cadastro recusado). Nenhum dado pré-existente foi alterado ou excluído.
 
 == Comandos de shell executados (senha substituída por [senha omitida]) ==
-- mkdir -p /tmp/claude-0/-home-user/0aed2e6d-ee33-5070-987a-3ede5668f318/scratchpad/rodadas/rodada_1 /home/user/testes/rodadas/rodada_1/capturas && TZ=America/Manaus date '+%d/%m/%Y %H:%M:%S'
+- mkdir -p [pasta de trabalho]/rodadas/rodada_1 /home/user/testes/rodadas/rodada_1/capturas && TZ=America/Manaus date '+%d/%m/%Y %H:%M:%S'
 - cd <pasta de trabalho> && cat > explora.js <<'EOF' ... EOF && node explora.js | head -150
 - cd <pasta de trabalho> && cat > explora2.js <<'EOF' ... EOF && SENHA='[senha omitida]' node explora2.js | head -150
 - cd <pasta de trabalho> && cat > explora3.js <<'EOF' ... EOF && SENHA='[senha omitida]' node explora3.js | head -400
@@ -66,4 +66,4 @@ Formato: [hora] Tarefa | Ação | O que a tela mostrou | Captura
 - python3 - <<'EOF' (inclusão da parte complementar INICIO=C) EOF && node --check execucao.js && mkdir -p exec2 && cp registros.json saida_execucao2.txt tela_*.txt exec2/ && rm tela_*.txt && INICIO=C NUM_INICIAL=22 TRABALHO=$PWD SENHA='[senha omitida]' node execucao.js | tee saida_execucao3.txt
 - cat > gera_log.py <<'EOF' ... EOF && python3 gera_log.py
 - grep -rl "<trecho da senha>" na pasta de saída (verificação de ausência da senha nos arquivos); sed -i (ajustes de redação no registro.md e no log)
-(<pasta de trabalho> = /tmp/claude-0/-home-user/0aed2e6d-ee33-5070-987a-3ede5668f318/scratchpad/rodadas/rodada_1; os comandos com execucao.js foram executados nessa pasta, com o arquivo em /home/user/testes/rodadas/rodada_1/execucao.js)
+(<pasta de trabalho> = [pasta de trabalho]/rodadas/rodada_1; os comandos com execucao.js foram executados nessa pasta, com o arquivo em /home/user/testes/rodadas/rodada_1/execucao.js)

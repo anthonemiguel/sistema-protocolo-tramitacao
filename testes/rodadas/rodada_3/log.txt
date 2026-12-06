@@ -292,7 +292,7 @@ OBSERVAÇÕES SOBRE A EXECUÇÃO
 - Documentos criados nesta rodada: 2026/00023 (tramitado para SEFIN) e 2026/00024 (arquivado). Nenhum dado preexistente foi alterado.
 
 COMANDOS DE SHELL EXECUTADOS (senha omitida)
-1. D=/tmp/claude-0/-home-user/0aed2e6d-ee33-5070-987a-3ede5668f318/scratchpad/rodadas/rodada_3; mkdir -p $D/saida/capturas && cd $D && node -e "require('playwright'); console.log('ok')" && TZ=America/Manaus date '+%d/%m/%Y %H:%M:%S'
+1. D=[pasta de trabalho]/rodadas/rodada_3; mkdir -p $D/saida/capturas && cd $D && node -e "require('playwright'); console.log('ok')" && TZ=America/Manaus date '+%d/%m/%Y %H:%M:%S'
 2. cat > $D/recon1.js <<'EOF' ... EOF; cd $D && SENHA='[senha omitida]' node recon1.js 2>&1 | head -300; TZ=America/Manaus date '+%H:%M:%S'
 3. cat > $D/recon2.js <<'EOF' ... EOF; cd $D && SENHA="$(printf '[senha omitida]')" node recon2.js 2>&1 | head -300; TZ=America/Manaus date '+%H:%M:%S'
 4. cat > $D/saida/execucao.js <<'EOF' ... EOF; cp $D/saida/execucao.js $D/execucao.js; rm -f $D/saida/log.txt; cd $D && SENHA='[senha omitida]' node execucao.js 2>&1 | tail -250

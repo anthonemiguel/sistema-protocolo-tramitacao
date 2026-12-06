@@ -242,7 +242,7 @@ Nenhum setor, interessado ou documento preexistente foi alterado ou excluído.
 ====================================================================
 COMANDOS DE SHELL EXECUTADOS (senha substituída por [senha omitida])
 ====================================================================
-Pasta: /tmp/claude-0/-home-user/0aed2e6d-ee33-5070-987a-3ede5668f318/scratchpad/rodadas/rodada_2 (abreviada abaixo como $R)
+Pasta: [pasta de trabalho]/rodadas/rodada_2 (abreviada abaixo como $R)
 1. mkdir -p $R/saida/capturas && cd $R && node -e "require('playwright'); console.log('ok')" && TZ=America/Manaus date +%d/%m/%Y
 2. cd $R && cat > explora1.js <<'EOF' ... EOF && node explora1.js
 3. cd $R && cat > explora2.js <<'EOF' ... EOF && SENHA="[senha omitida]" node explora2.js   -> bloqueado pela verificação de segurança do ambiente; não executado
