@@ -8,7 +8,7 @@ graph Chen {
 
     node [shape=diamond, style=filled, fillcolor="#fde9c9"];
     lota [label="lota"]; apresenta [label="apresenta"]; esta_em [label="está em"];
-    possui [label="possui"]; origem [label="origem"]; destino [label="destino"]; registra [label="registra"];
+    possui [label="possui"]; origem [label="origem"]; destino [label="destino"]; registra [label="registra"]; arquiva [label="arquiva"];
 
     node [shape=ellipse, style=solid];
     s_id [label=<<u>id_setor</u>>]; s_nome [label="nome"]; s_sigla [label="sigla"]; s_prot [label="eh_protocolo"];
@@ -31,4 +31,5 @@ graph Chen {
     SETOR -- origem [label="0..1"]; origem -- TRAMITACAO [label="N"];
     SETOR -- destino [label="1"]; destino -- TRAMITACAO [label="N"];
     USUARIO -- registra [label="1"]; registra -- TRAMITACAO [label="N"];
+    USUARIO -- arquiva [label="0..1"]; arquiva -- DOCUMENTO [label="N"];
 }

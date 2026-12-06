@@ -6,6 +6,7 @@ erDiagram
     SETOR |o--o{ TRAMITACAO : "origem"
     SETOR ||--o{ TRAMITACAO : "destino"
     USUARIO ||--o{ TRAMITACAO : "registra"
+    USUARIO |o--o{ DOCUMENTO : "arquiva"
     SETOR {
         INT id_setor PK
         VARCHAR nome UK
@@ -37,6 +38,7 @@ erDiagram
         DATETIME data_protocolo
         VARCHAR situacao
         DATETIME data_arquivamento
+        INT id_usuario_arquivamento FK
         INT id_interessado FK
         INT id_setor_atual FK
     }

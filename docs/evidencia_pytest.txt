@@ -1,3 +1,4 @@
+Execução: 06/12/2026 02:59 (horário de Manaus)
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/.venv/bin/python
 cachedir: .pytest_cache
@@ -17,4 +18,4 @@ tests/test_regras.py::test_regra7_cpf_cnpj_validado_e_unico PASSED       [ 80%]
 tests/test_regras.py::test_tela_tramitar_arquivado_mostra_mensagem_de_bloqueio PASSED [ 90%]
 tests/test_regras.py::test_painel_exige_login PASSED                     [100%]
 
-============================== 10 passed in 2.37s ==============================
+============================== 10 passed in 2.33s ==============================

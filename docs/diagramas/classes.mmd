@@ -44,6 +44,8 @@ classDiagram
         +tramitar(destino, despacho, usuario)
         +arquivar(usuario)
         +consultar(numero, interessado)
+        +listar_do_setor(setor, situacao)
+        +listar_enviados(setor)
     }
     class Tramitacao {
         +int id_tramitacao
@@ -59,3 +61,4 @@ classDiagram
     Setor "0..1" -- "0..*" Tramitacao : origem
     Setor "1" -- "0..*" Tramitacao : destino
     Usuario "1" -- "0..*" Tramitacao : responsável
+    Usuario "0..1" -- "0..*" Documento : arquiva

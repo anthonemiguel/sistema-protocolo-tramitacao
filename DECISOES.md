@@ -11,10 +11,10 @@ Protocolo e tramitação de documentos de um órgão público fictício, a Prefe
 | setor | nome, sigla, eh_protocolo | tem vários usuários e documentos |
 | usuario | nome, login, senha (hash), perfil | pertence a um setor |
 | interessado | nome, CPF ou CNPJ, telefone, e-mail | tem vários documentos |
-| documento | número de protocolo, ano, sequencial, tipo, assunto, data de protocolo, situação, data de arquivamento, setor atual | pertence a um interessado e está em um setor |
+| documento | número de protocolo, ano, sequencial, tipo, assunto, data de protocolo, situação, data de arquivamento, responsável pelo arquivamento, setor atual | pertence a um interessado e está em um setor; o arquivamento registra o usuário |
 | tramitacao | setor de origem, setor de destino, data e hora, despacho, usuário responsável | liga documento, setores e usuário |
 
-Atributos acrescentados ao modelo inicial: `eh_protocolo` (identifica o setor que recebe os documentos), `ano` e `sequencial` (numeração única por ano) e `data_arquivamento`.
+Atributos acrescentados ao modelo inicial: `eh_protocolo` (identifica o setor que recebe os documentos), `ano` e `sequencial` (numeração única por ano), `data_arquivamento` e `id_usuario_arquivamento` (incluído após os testes de usuário, para o arquivamento aparecer no histórico com o responsável). Em banco já carregado, `database/seed.py` acrescenta a coluna sem apagar registros; arquivamentos anteriores ficam com o responsável "Não registrado".
 
 ## Item 2. Regras de negócio
 
@@ -32,7 +32,7 @@ Datas e horas no fuso America/Manaus.
 
 ## Item 3. Telas
 
-Login; painel com os documentos do setor do usuário; protocolar; detalhe com histórico e ações de tramitar e arquivar; consulta por número ou interessado; cadastros de setores e interessados com confirmação antes de excluir. Toda ação mostra mensagem de sucesso ou de erro em linguagem simples. Interface em português do Brasil.
+Login; painel com os documentos do setor do usuário (abas "Em tramitação" e "Arquivados no setor"); protocolar; detalhe com histórico (arquivamento como último registro, hora com segundos) e ações de tramitar e arquivar; comprovante de protocolo para impressão; documentos enviados pelo setor; consulta por número ou interessado; cadastros de setores e interessados com confirmação antes de excluir. No celular, tabelas mostram as colunas principais e o histórico aparece em blocos. Toda ação mostra mensagem de sucesso ou de erro em linguagem simples. Interface em português do Brasil.
 
 Dados de demonstração (`database/seed.py`): 5 setores, 9 interessados e 18 documentos fictícios. Usuários do Protocolo Geral: `avaliador` (avaliação do trabalho) e `testador` (testes de usuário), administradores; `servidor` (testes de usuário), perfil servidor, sem acesso aos cadastros. Senhas definidas por variáveis de ambiente.
 
@@ -50,6 +50,7 @@ Dados de demonstração (`database/seed.py`): 5 setores, 9 interessados e 18 doc
 - Testes de usuário em cinco rodadas automatizadas, cada uma com um perfil de usuário distinto, roteiro comum (`testes/perfis_e_roteiro.md`) e até duas tarefas próprias por perfil. As rodadas usam só o endereço do sistema, as credenciais do `testador` (rodadas 1, 2 e 5) ou do `servidor` (rodadas 3 e 4), o perfil e o roteiro, sem acesso ao código, e operam a interface pelo navegador. Executar contra o sistema publicado; se estiver fora do ar, usar a versão local e registrar isso.
 - Registro de cada rodada em `testes/rodadas/rodada_N/` (registro, capturas e log), com os campos: nome ("Rodada N, perfil: [descrição curta]"); data real da execução; o que testou e funcionou; o que testou e não funcionou e o que deve ser corrigido; funcionalidade não testada, com o motivo. Registrar também o que confundiria o perfil. Um PDF reúne as cinco rodadas.
 - Integridade: registros nunca atribuídos a pessoas, sem redação que sugira opinião humana; todo achado corresponde ao que ocorreu na execução; nenhum defeito introduzido de propósito; nenhuma falha omitida.
+- Ajustes após as rodadas: falhas corrigidas (campo CPF após recusa, título do topo no celular, arquivamento fora do histórico) e melhorias apontadas pelos perfis (painel por situação, hora com segundos, texto de ajuda no envio, usuário mantido após senha errada, mensagem de CPF com dígitos iguais, comprovante, tabelas no celular, tela de enviados). Descartados: envio do despacho com Enter, abertura direta do documento na consulta e recuperação de senha.
 - Laudo: número; descrição; origem ("Rodada N (perfil)" ou "teste interno"); gravidade (alta, média, baixa); correção; evidência (antes e depois, lado a lado); situação. Toda falha das rodadas entra no laudo, corrigida ou justificada. Após corrigir e publicar, as tarefas que falharam são reexecutadas com o mesmo perfil, e essas capturas são a evidência de "depois".
 
 ## Item 6. Relatório
