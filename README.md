@@ -45,7 +45,7 @@ notepad .env
 3. No `.env`, preencha `DB_PASSWORD`, `SECRET_KEY`, `SENHA_AVALIADOR`, `SENHA_TESTADOR` e `SENHA_SERVIDOR`. Depois:
 
 ```powershell
-python database/seed.py
+python database/seed.py --recriar
 flask --app wsgi run
 ```
 

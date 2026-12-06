@@ -1,8 +1,9 @@
 """Recria o banco e carrega os dados de demonstração (todos fictícios).
 
-Uso: python database/seed.py            (apaga e recria tudo)
-     python database/seed.py --se-vazio (só carrega se o banco ainda não tiver tabelas;
-                                         usado na publicação para não apagar dados de teste)
+Uso: python database/seed.py            (só carrega se o banco ainda não tiver tabelas)
+     python database/seed.py --recriar  (apaga e recria tudo; só com pedido explícito)
+
+A opção --se-vazio continua aceita e tem o mesmo efeito do uso sem opção.
 
 Lê a conexão do arquivo .env. As senhas dos usuários de demonstração vêm das
 variáveis SENHA_AVALIADOR, SENHA_TESTADOR e SENHA_SERVIDOR, para não ficarem gravadas no
@@ -86,7 +87,7 @@ def main():
         sys.exit("Defina SENHA_AVALIADOR, SENHA_TESTADOR e SENHA_SERVIDOR no arquivo .env antes de rodar o seed.")
 
     db = conectar(config_do_ambiente())
-    if "--se-vazio" in sys.argv:
+    if "--recriar" not in sys.argv:
         with db.cursor() as cur:
             cur.execute("SHOW TABLES LIKE 'documento'")
             if cur.fetchone():

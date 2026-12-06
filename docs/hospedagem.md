@@ -50,7 +50,7 @@ Se a publicação falhar, copie as últimas 20 linhas do log e envie.
 
 Cada envio ao GitHub na branch `main` dispara uma nova publicação automática. A carga de dados não se repete: o comando `seed.py --se-vazio` só carrega quando o banco está vazio, então os registros feitos depois da publicação são mantidos.
 
-Para recriar os dados de demonstração do zero (apaga tudo), troque temporariamente o Build Command para `pip install -r requirements.txt && python database/seed.py` e clique em **Manual Deploy**. Depois volte o comando ao original.
+Para recriar os dados de demonstração do zero (apaga tudo), troque temporariamente o Build Command para `pip install -r requirements.txt && python database/seed.py --recriar` e clique em **Manual Deploy**. Depois volte o comando ao original. Sem a opção `--recriar`, o script nunca apaga dados.
 
 ## Item 4. Limitações do plano gratuito
 
