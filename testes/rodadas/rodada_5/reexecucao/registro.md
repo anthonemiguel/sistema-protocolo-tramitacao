@@ -17,7 +17,7 @@
 Nenhuma falha observada nas tarefas reexecutadas.
 
 ## Funcionalidade não testada
-- Janela de impressão do navegador: o Chromium automatizado não exibe a caixa de diálogo de impressão. O clique em "Imprimir" foi verificado pela chamada à função de impressão do navegador (interceptada e contada) e o layout impresso foi verificado pela emulação de mídia de impressão (captura 14); a impressão em papel ou PDF pelo diálogo do navegador não foi verificada.
+- Janela de impressão do navegador: o Chromium sem interface não exibe a caixa de diálogo de impressão. O clique em "Imprimir" foi verificado pela chamada à função de impressão do navegador (interceptada e contada) e o layout impresso foi verificado pela emulação de mídia de impressão (captura 14); a impressão em papel ou PDF pelo diálogo do navegador não foi verificada.
 - Menu de contexto (botão direito) nas linhas do histórico: não testado, por estar excluído pela própria tarefa 5B.
 
 ## Pontos que confundiriam este perfil

@@ -1,0 +1,488 @@
+LOG - Rodada 5, segunda reexecução após correções (perfil: conferente de histórico)
+Data: 06/12/2026. Horários em America/Manaus (UTC-4), formato [DD/MM/AAAA, HH:MM:SS].
+Sistema: https://sistema-protocolo-tramitacao.onrender.com - conta testador, senha [senha omitida].
+Navegador: Chromium (Playwright, chromium.launch() sem opções), viewport 1280x800, deviceScaleFactor 1.
+Pasta de trabalho: [pasta de trabalho]. Capturas em saida/capturas/ (página inteira).
+
+======================================================================
+1. EXECUÇÕES DE RECONHECIMENTO (somente leitura de telas, sem capturas)
+======================================================================
+[06/12/2026, 03:11:12 a 03:11:17] recon1.js - abertura da tela de login (/login: "Entre com seu usuário e senha para continuar.", campos Usuário e Senha, botão "Entrar"); login; leitura do Painel ("Bem-vindo(a), Testador.", "Documentos em Protocolo Geral (PROT)", menu Painel, Protocolar, Enviados, Consulta, Setores, Interessados, "Testador (PROT)", Sair). O servidor respondeu em cerca de 1 s (não estava dormindo).
+[06/12/2026, 03:11:25 a 03:11:33] recon2.js - leitura das telas "Consulta de documentos" (campos "Número de protocolo" e "Ou interessado (nome, CPF ou CNPJ)", botão "Consultar") e "Protocolar documento" (listas Interessado e Tipo, campo Assunto, botões "Protocolar" e "Cancelar").
+[06/12/2026, 03:11:41 a 03:11:51] recon3.js - consulta do número 2025/00003 e leitura da tela do documento (/documentos/3).
+[06/12/2026, 03:11:56 a 03:12:03] recon4.js - leitura da tela do documento 2026/00007 (em tramitação, já existente) para identificar os formulários "Tramitar para outro setor" e "Arquivar" (botão "Arquivar documento"). Nenhum botão foi acionado.
+
+======================================================================
+2. PRIMEIRA EXECUÇÃO DO SCRIPT (execucao.js) - interrompida na tarefa 5
+======================================================================
+[06/12/2026, 03:13:15] [5A] Acesso a https://sistema-protocolo-tramitacao.onrender.com (primeira navegação, timeout 120 s)
+[06/12/2026, 03:13:17] [5A] Tela carregada: https://sistema-protocolo-tramitacao.onrender.com/login
+[06/12/2026, 03:13:17] [5A] Captura: 01_tarefa5A_tela_login.png
+[06/12/2026, 03:13:17] [5A] Preenchidos Usuário "testador" e Senha [senha omitida]; clique em "Entrar".
+[06/12/2026, 03:13:21] [5A] Após login: https://sistema-protocolo-tramitacao.onrender.com/painel. Texto: Protocolo / Prefeitura Municipal de Vila Serena / Painel / Protocolar / Enviados / Consulta / Setores / Interessados / Testador (PROT) / Sair / Bem-vindo(a), Testador. / Documentos em Protocolo Geral (PROT)
+[06/12/2026, 03:13:21] [5A] Captura: 02_tarefa5A_painel.png
+[06/12/2026, 03:13:21] [5A] Nome da conta exibido no menu: Testador
+[06/12/2026, 03:13:24] [5A] Consulta pelo número 2025/00003. Tela: Consulta de documentos / Número de protocolo / Ou interessado (nome, CPF ou CNPJ) / Consultar / 1 documento(s) encontrado(s). / Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação / 2025/00003	Requerimento	Pedido de alvará de construção residencial	Ricardo Moura Sampaio	02/12/2025	SEOB	Arquivado
+[06/12/2026, 03:13:24] [5A] Captura: 03_tarefa5A_consulta_2025_00003.png
+[06/12/2026, 03:13:26] [5A] Documento aberto: https://sistema-protocolo-tramitacao.onrender.com/documentos/3
+[06/12/2026, 03:13:26] [5A] Texto da tela do documento:
+Documento 2025/00003 Arquivado
+Imprimir comprovante
+Tipo
+Requerimento
+Assunto
+Pedido de alvará de construção residencial
+Interessado
+Ricardo Moura Sampaio (704.551.382-81)
+Data do protocolo
+02/12/2025 10:05:00
+Setor atual
+Secretaria de Obras e Urbanismo (SEOB)
+Arquivado em
+07/12/2025 16:05:00, responsável não registrado (arquivado antes de o sistema gravar essa informação)
+Documento arquivado. Não pode mais ser tramitado.
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+02/12/2025 10:05:00	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Clara Monteiro
+03/12/2025 12:05:00	PROT	SEOB	Para análise do projeto.	Clara Monteiro
+04/12/2025 14:05:00	SEOB	PROJUR	Solicito parecer sobre recuo frontal.	Rogério Tavares
+05/12/2025 16:05:00	PROJUR	SEOB	Parecer favorável anexado.	Isabela Soares
+07/12/2025 16:05:00	SEOB	Arquivo	Documento arquivado. Tramitação encerrada.	Não registrado*
+
+* Documento arquivado antes de o sistema passar a gravar o responsável pelo arquivamento.
+
+Voltar ao painel
+[06/12/2026, 03:13:26] [5A] Campo "Data do protocolo": 02/12/2025 10:05:00
+[06/12/2026, 03:13:26] [5A] Campo "Arquivado em": 07/12/2025 16:05:00, responsável não registrado (arquivado antes de o sistema gravar essa informação)
+[06/12/2026, 03:13:26] [5A] Conferência: "Data do protocolo" com segundos: sim
+[06/12/2026, 03:13:26] [5A] Conferência: "Arquivado em" com segundos: sim
+[06/12/2026, 03:13:26] [5A] Cabeçalho do histórico: Data e hora | Origem | Destino | Despacho | Responsável
+[06/12/2026, 03:13:26] [5A] Histórico linha 1: 02/12/2025 10:05:00 | Entrada no protocolo | PROT | Entrada do documento no setor de protocolo. | Clara Monteiro
+[06/12/2026, 03:13:26] [5A] Histórico linha 2: 03/12/2025 12:05:00 | PROT | SEOB | Para análise do projeto. | Clara Monteiro
+[06/12/2026, 03:13:26] [5A] Histórico linha 3: 04/12/2025 14:05:00 | SEOB | PROJUR | Solicito parecer sobre recuo frontal. | Rogério Tavares
+[06/12/2026, 03:13:26] [5A] Histórico linha 4: 05/12/2025 16:05:00 | PROJUR | SEOB | Parecer favorável anexado. | Isabela Soares
+[06/12/2026, 03:13:26] [5A] Histórico linha 5: 07/12/2025 16:05:00 | SEOB | Arquivo | Documento arquivado. Tramitação encerrada. | Não registrado*
+[06/12/2026, 03:13:26] [5A] Conferência: datas em ordem crescente: sim
+[06/12/2026, 03:13:26] [5A] Conferência: todas as linhas com segundos: sim
+[06/12/2026, 03:13:26] [5A] Conferência: destino da linha 1 (PROT) x origem da linha 2 (PROT): coincidem
+[06/12/2026, 03:13:26] [5A] Conferência: destino da linha 2 (SEOB) x origem da linha 3 (SEOB): coincidem
+[06/12/2026, 03:13:26] [5A] Conferência: destino da linha 3 (PROJUR) x origem da linha 4 (PROJUR): coincidem
+[06/12/2026, 03:13:26] [5A] Conferência: destino da linha 4 (SEOB) x origem da linha 5 (SEOB): coincidem
+[06/12/2026, 03:13:26] [5A] Conferência: "Data do protocolo" (02/12/2025 10:05:00) x 1ª linha do histórico (02/12/2025 10:05:00): iguais
+[06/12/2026, 03:13:26] [5A] Conferência: "Arquivado em" (07/12/2025 16:05:00) x última linha do histórico (07/12/2025 16:05:00, destino Arquivo, responsável Não registrado*): iguais
+[06/12/2026, 03:13:26] [5A] Conferência: "Arquivado em" informa que o responsável não foi registrado: sim
+[06/12/2026, 03:13:26] [5A] Captura: 04_tarefa5A_documento_2025_00003.png
+[06/12/2026, 03:13:28] [5] Tela "Protocolar documento". Interessado escolhido na lista: undefined
+[06/12/2026, 03:13:28] [5] Preenchidos: Tipo "Requerimento"; Assunto "Pedido de certidão negativa de débitos - R5 reexecução 2".
+[06/12/2026, 03:13:28] [5] Captura: 05_tarefa5_formulario_preenchido.png
+[06/12/2026, 03:13:28] [5] Após clicar em "Protocolar": https://sistema-protocolo-tramitacao.onrender.com/documentos/novo
+Protocolar documento
+
+O número de protocolo é gerado automaticamente e o documento entra no setor de protocolo.
+
+Interessado
+Escolha...
+Antônio Carlos Bezerra (946.318.205-51)
+Associação de Moradores do Bairro Jardim das Flores (23.456.781/0001-29)
+Construtora Rio Serena Ltda. (12.345.678/0001-95)
+Helena Castro Viana (835.270.164-90)
+Interessado Teste - R2 (285.163.947-19)
+Joaquim Pereira Lobo (527.114.830-02)
+Luciana Farias Teles (613.902.447-17)
+Marta Regina Albuquerque (418.236.951-32)
+Papelaria Ponto Certo ME (34.567.892/0001-29)
+Ricardo Moura Sampaio (704.551.382-81)
+Interessado não está na lista? Cadastre-o primeiro.
+Tipo
+Escolha...
+Requerimento
+Ofício
+Memorando
+Denúncia
+Outro
+Assunto
+Protocolar Cancelar
+[06/12/2026, 03:13:28] [5] Número gerado: undefined
+[06/12/2026, 03:13:28] [5] Captura: 06_tarefa5_documento_protocolado.png
+[06/12/2026, 03:13:28] [5] Texto da tela do documento:
+Protocolar documento
+
+O número de protocolo é gerado automaticamente e o documento entra no setor de protocolo.
+
+Interessado
+Escolha...
+Antônio Carlos Bezerra (946.318.205-51)
+Associação de Moradores do Bairro Jardim das Flores (23.456.781/0001-29)
+Construtora Rio Serena Ltda. (12.345.678/0001-95)
+Helena Castro Viana (835.270.164-90)
+Interessado Teste - R2 (285.163.947-19)
+Joaquim Pereira Lobo (527.114.830-02)
+Luciana Farias Teles (613.902.447-17)
+Marta Regina Albuquerque (418.236.951-32)
+Papelaria Ponto Certo ME (34.567.892/0001-29)
+Ricardo Moura Sampaio (704.551.382-81)
+Interessado não está na lista? Cadastre-o primeiro.
+Tipo
+Escolha...
+Requerimento
+Ofício
+Memorando
+Denúncia
+Outro
+Assunto
+Protocolar Cancelar
+[06/12/2026, 03:13:28] [5] Campo "Data do protocolo": null
+[06/12/2026, 03:13:28] [5] Campo "Arquivado em": null
+[06/12/2026, 03:13:28] [5] Conferência: "Data do protocolo" com segundos: NÃO
+[06/12/2026, 03:13:28] [5] Conferência: "Arquivado em" com segundos: NÃO
+[06/12/2026, 03:13:28] [5] FALHA: tabela de histórico não encontrada.
+[06/12/2026, 03:13:28] [5] Clique em "Arquivar documento".
+[06/12/2026, 03:13:58] [ERRO] locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Arquivar documento', exact: true })
+
+    at [pasta de trabalho]/execucao.js:210:79
+
+Observação sobre a 1ª execução: a parada foi causada pelo script, não pelo sistema. A leitura das opções da lista "Interessado" (allInnerTexts) não encontrou "Helena Castro Viana"; nenhum interessado foi selecionado e o clique em "Protocolar" manteve a tela no formulário (/documentos/novo), sem mensagem no texto da página e sem criar documento (confirmado às 03:16 pela consulta por interessado; ver seção 5). As capturas 01 a 06 dessa execução foram sobrescritas pela 2ª execução. O script foi corrigido (allTextContents) e rodado de novo desde o início; a tarefa 5A (somente leitura) foi refeita.
+
+======================================================================
+3. SEGUNDA EXECUÇÃO DO SCRIPT (execucao.js) - fluxo completo 5A, 5, 7, 5B
+======================================================================
+[06/12/2026, 03:14:09] [5A] Acesso a https://sistema-protocolo-tramitacao.onrender.com (primeira navegação, timeout 120 s)
+[06/12/2026, 03:14:10] [5A] Tela carregada: https://sistema-protocolo-tramitacao.onrender.com/login
+[06/12/2026, 03:14:10] [5A] Captura: 01_tarefa5A_tela_login.png
+[06/12/2026, 03:14:10] [5A] Preenchidos Usuário "testador" e Senha [senha omitida]; clique em "Entrar".
+[06/12/2026, 03:14:15] [5A] Após login: https://sistema-protocolo-tramitacao.onrender.com/painel. Texto: Protocolo / Prefeitura Municipal de Vila Serena / Painel / Protocolar / Enviados / Consulta / Setores / Interessados / Testador (PROT) / Sair / Bem-vindo(a), Testador. / Documentos em Protocolo Geral (PROT)
+[06/12/2026, 03:14:15] [5A] Captura: 02_tarefa5A_painel.png
+[06/12/2026, 03:14:15] [5A] Nome da conta exibido no menu: Testador
+[06/12/2026, 03:14:19] [5A] Consulta pelo número 2025/00003. Tela: Consulta de documentos / Número de protocolo / Ou interessado (nome, CPF ou CNPJ) / Consultar / 1 documento(s) encontrado(s). / Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação / 2025/00003	Requerimento	Pedido de alvará de construção residencial	Ricardo Moura Sampaio	02/12/2025	SEOB	Arquivado
+[06/12/2026, 03:14:19] [5A] Captura: 03_tarefa5A_consulta_2025_00003.png
+[06/12/2026, 03:14:21] [5A] Documento aberto: https://sistema-protocolo-tramitacao.onrender.com/documentos/3
+[06/12/2026, 03:14:21] [5A] Texto da tela do documento:
+Documento 2025/00003 Arquivado
+Imprimir comprovante
+Tipo
+Requerimento
+Assunto
+Pedido de alvará de construção residencial
+Interessado
+Ricardo Moura Sampaio (704.551.382-81)
+Data do protocolo
+02/12/2025 10:05:00
+Setor atual
+Secretaria de Obras e Urbanismo (SEOB)
+Arquivado em
+07/12/2025 16:05:00, responsável não registrado (arquivado antes de o sistema gravar essa informação)
+Documento arquivado. Não pode mais ser tramitado.
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+02/12/2025 10:05:00	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Clara Monteiro
+03/12/2025 12:05:00	PROT	SEOB	Para análise do projeto.	Clara Monteiro
+04/12/2025 14:05:00	SEOB	PROJUR	Solicito parecer sobre recuo frontal.	Rogério Tavares
+05/12/2025 16:05:00	PROJUR	SEOB	Parecer favorável anexado.	Isabela Soares
+07/12/2025 16:05:00	SEOB	Arquivo	Documento arquivado. Tramitação encerrada.	Não registrado*
+
+* Documento arquivado antes de o sistema passar a gravar o responsável pelo arquivamento.
+
+Voltar ao painel
+[06/12/2026, 03:14:21] [5A] Campo "Data do protocolo": 02/12/2025 10:05:00
+[06/12/2026, 03:14:21] [5A] Campo "Arquivado em": 07/12/2025 16:05:00, responsável não registrado (arquivado antes de o sistema gravar essa informação)
+[06/12/2026, 03:14:21] [5A] Conferência: "Data do protocolo" com segundos: sim
+[06/12/2026, 03:14:21] [5A] Conferência: "Arquivado em" com segundos: sim
+[06/12/2026, 03:14:21] [5A] Cabeçalho do histórico: Data e hora | Origem | Destino | Despacho | Responsável
+[06/12/2026, 03:14:21] [5A] Histórico linha 1: 02/12/2025 10:05:00 | Entrada no protocolo | PROT | Entrada do documento no setor de protocolo. | Clara Monteiro
+[06/12/2026, 03:14:21] [5A] Histórico linha 2: 03/12/2025 12:05:00 | PROT | SEOB | Para análise do projeto. | Clara Monteiro
+[06/12/2026, 03:14:21] [5A] Histórico linha 3: 04/12/2025 14:05:00 | SEOB | PROJUR | Solicito parecer sobre recuo frontal. | Rogério Tavares
+[06/12/2026, 03:14:21] [5A] Histórico linha 4: 05/12/2025 16:05:00 | PROJUR | SEOB | Parecer favorável anexado. | Isabela Soares
+[06/12/2026, 03:14:21] [5A] Histórico linha 5: 07/12/2025 16:05:00 | SEOB | Arquivo | Documento arquivado. Tramitação encerrada. | Não registrado*
+[06/12/2026, 03:14:21] [5A] Conferência: datas em ordem crescente: sim
+[06/12/2026, 03:14:21] [5A] Conferência: todas as linhas com segundos: sim
+[06/12/2026, 03:14:21] [5A] Conferência: destino da linha 1 (PROT) x origem da linha 2 (PROT): coincidem
+[06/12/2026, 03:14:21] [5A] Conferência: destino da linha 2 (SEOB) x origem da linha 3 (SEOB): coincidem
+[06/12/2026, 03:14:21] [5A] Conferência: destino da linha 3 (PROJUR) x origem da linha 4 (PROJUR): coincidem
+[06/12/2026, 03:14:21] [5A] Conferência: destino da linha 4 (SEOB) x origem da linha 5 (SEOB): coincidem
+[06/12/2026, 03:14:21] [5A] Conferência: "Data do protocolo" (02/12/2025 10:05:00) x 1ª linha do histórico (02/12/2025 10:05:00): iguais
+[06/12/2026, 03:14:21] [5A] Conferência: "Arquivado em" (07/12/2025 16:05:00) x última linha do histórico (07/12/2025 16:05:00, destino Arquivo, responsável Não registrado*): iguais
+[06/12/2026, 03:14:21] [5A] Conferência: "Arquivado em" informa que o responsável não foi registrado: sim
+[06/12/2026, 03:14:21] [5A] Captura: 04_tarefa5A_documento_2025_00003.png
+[06/12/2026, 03:14:23] [5] Tela "Protocolar documento". Interessado escolhido na lista: Helena Castro Viana (835.270.164-90)
+[06/12/2026, 03:14:23] [5] Preenchidos: Tipo "Requerimento"; Assunto "Pedido de certidão negativa de débitos - R5 reexecução 2".
+[06/12/2026, 03:14:23] [5] Captura: 05_tarefa5_formulario_preenchido.png
+[06/12/2026, 03:14:26] [5] Após clicar em "Protocolar": https://sistema-protocolo-tramitacao.onrender.com/documentos/45
+Documento protocolado com o número 2026/00041.
+Documento 2026/00041 Em tramitação
+Imprimir comprovante
+Tipo
+Requerimento
+Assunto
+Pedido de certidão negativa de débitos - R5 reexecução 2
+Interessado
+Helena Castro Viana (835.270.164-90)
+Data do protocolo
+06/12/2026 03:14:24
+Setor atual
+Protocolo Geral (PROT)
+Tramitar para outro setor
+
+Tramitar é enviar o documento a outro setor. Escolha o setor que vai recebê-lo e escreva o despacho.
+
+Setor de destino
+Escolha...
+Procuradoria Jurídica (PROJUR)
+Secretaria de Administração (SEMAD)
+Secretaria de Finanças (SEFIN)
+Secretaria de Obras e Urbanismo (SEOB)
+Despacho
+Orientação para o setor de destino. Exemplo: Para análise e parecer.
+Tramitar
+Arquivar
+
+Encerra a tramitação do documento.
+
+Arquivar documento
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+06/12/2026 03:14:24	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+Voltar ao painel
+[06/12/2026, 03:14:26] [5] Número gerado: 2026/00041
+[06/12/2026, 03:14:26] [5] Captura: 06_tarefa5_documento_protocolado.png
+[06/12/2026, 03:14:26] [5] Texto da tela do documento:
+Documento protocolado com o número 2026/00041.
+Documento 2026/00041 Em tramitação
+Imprimir comprovante
+Tipo
+Requerimento
+Assunto
+Pedido de certidão negativa de débitos - R5 reexecução 2
+Interessado
+Helena Castro Viana (835.270.164-90)
+Data do protocolo
+06/12/2026 03:14:24
+Setor atual
+Protocolo Geral (PROT)
+Tramitar para outro setor
+
+Tramitar é enviar o documento a outro setor. Escolha o setor que vai recebê-lo e escreva o despacho.
+
+Setor de destino
+Escolha...
+Procuradoria Jurídica (PROJUR)
+Secretaria de Administração (SEMAD)
+Secretaria de Finanças (SEFIN)
+Secretaria de Obras e Urbanismo (SEOB)
+Despacho
+Orientação para o setor de destino. Exemplo: Para análise e parecer.
+Tramitar
+Arquivar
+
+Encerra a tramitação do documento.
+
+Arquivar documento
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+06/12/2026 03:14:24	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+Voltar ao painel
+[06/12/2026, 03:14:26] [5] Campo "Data do protocolo": 06/12/2026 03:14:24
+[06/12/2026, 03:14:26] [5] Campo "Arquivado em": null
+[06/12/2026, 03:14:26] [5] Conferência: "Data do protocolo" com segundos: sim
+[06/12/2026, 03:14:26] [5] Conferência: "Arquivado em" com segundos: NÃO
+[06/12/2026, 03:14:26] [5] Cabeçalho do histórico: Data e hora | Origem | Destino | Despacho | Responsável
+[06/12/2026, 03:14:26] [5] Histórico linha 1: 06/12/2026 03:14:24 | Entrada no protocolo | PROT | Entrada do documento no setor de protocolo. | Testador
+[06/12/2026, 03:14:26] [5] Conferência: datas em ordem crescente: sim
+[06/12/2026, 03:14:26] [5] Conferência: todas as linhas com segundos: sim
+[06/12/2026, 03:14:26] [5] Conferência: "Data do protocolo" (06/12/2026 03:14:24) x 1ª linha do histórico (06/12/2026 03:14:24): iguais
+[06/12/2026, 03:14:26] [5] Conferência: "Arquivado em" () x última linha do histórico (06/12/2026 03:14:24, destino PROT, responsável Testador): DIFERENTES
+[06/12/2026, 03:14:26] [5] Clique em "Arquivar documento".
+[06/12/2026, 03:14:26] [dialogo] Caixa do navegador (confirm): "Arquivar o documento 2026/00041? Depois de arquivado, ele não poderá ser tramitado." -> aceita
+[06/12/2026, 03:14:30] [5] Após arquivar: https://sistema-protocolo-tramitacao.onrender.com/documentos/45
+[06/12/2026, 03:14:30] [5] Texto da tela do documento:
+Documento arquivado. A tramitação foi encerrada.
+Documento 2026/00041 Arquivado
+Imprimir comprovante
+Tipo
+Requerimento
+Assunto
+Pedido de certidão negativa de débitos - R5 reexecução 2
+Interessado
+Helena Castro Viana (835.270.164-90)
+Data do protocolo
+06/12/2026 03:14:24
+Setor atual
+Protocolo Geral (PROT)
+Arquivado em
+06/12/2026 03:14:27, por Testador
+Documento arquivado. Não pode mais ser tramitado.
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+06/12/2026 03:14:24	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+06/12/2026 03:14:27	PROT	Arquivo	Documento arquivado. Tramitação encerrada.	Testador
+Voltar ao painel
+[06/12/2026, 03:14:30] [5] Campo "Data do protocolo": 06/12/2026 03:14:24
+[06/12/2026, 03:14:30] [5] Campo "Arquivado em": 06/12/2026 03:14:27, por Testador
+[06/12/2026, 03:14:30] [5] Conferência: "Data do protocolo" com segundos: sim
+[06/12/2026, 03:14:30] [5] Conferência: "Arquivado em" com segundos: sim
+[06/12/2026, 03:14:30] [5] Cabeçalho do histórico: Data e hora | Origem | Destino | Despacho | Responsável
+[06/12/2026, 03:14:30] [5] Histórico linha 1: 06/12/2026 03:14:24 | Entrada no protocolo | PROT | Entrada do documento no setor de protocolo. | Testador
+[06/12/2026, 03:14:30] [5] Histórico linha 2: 06/12/2026 03:14:27 | PROT | Arquivo | Documento arquivado. Tramitação encerrada. | Testador
+[06/12/2026, 03:14:30] [5] Conferência: datas em ordem crescente: sim
+[06/12/2026, 03:14:30] [5] Conferência: todas as linhas com segundos: sim
+[06/12/2026, 03:14:30] [5] Conferência: destino da linha 1 (PROT) x origem da linha 2 (PROT): coincidem
+[06/12/2026, 03:14:30] [5] Conferência: "Data do protocolo" (06/12/2026 03:14:24) x 1ª linha do histórico (06/12/2026 03:14:24): iguais
+[06/12/2026, 03:14:30] [5] Conferência: "Arquivado em" (06/12/2026 03:14:27) x última linha do histórico (06/12/2026 03:14:27, destino Arquivo, responsável Testador): iguais
+[06/12/2026, 03:14:30] [5] Conferência: "Arquivado em" contém o nome da conta (Testador): sim
+[06/12/2026, 03:14:30] [5] Conferência: responsável da linha de arquivamento é Testador (igual à conta)
+[06/12/2026, 03:14:30] [5] Captura: 07_tarefa5_documento_arquivado.png
+[06/12/2026, 03:14:34] [7] Comprovante do 2026/00041 (https://sistema-protocolo-tramitacao.onrender.com/documentos/45/comprovante):
+Imprimir
+Voltar ao documento
+
+Prefeitura Municipal de Vila Serena
+
+Comprovante de protocolo 2026/00041
+Número de protocolo
+2026/00041
+Data do protocolo
+06/12/2026 03:14:24
+Tipo
+Requerimento
+Assunto
+Pedido de certidão negativa de débitos - R5 reexecução 2
+Interessado
+Helena Castro Viana (835.270.164-90)
+Situação
+Arquivado em 06/12/2026 03:14:27, por Testador
+Setor atual
+Protocolo Geral (PROT)
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+06/12/2026 03:14:24	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Testador
+06/12/2026 03:14:27	PROT	Arquivo	Documento arquivado. Tramitação encerrada.	Testador
+
+Emitido em 06/12/2026 03:14:32 por Testador (PROT). Consulte a situação pelo número de protocolo.
+[06/12/2026, 03:14:34] [7] Linha(s) "Situação": Situação || Emitido em 06/12/2026 03:14:32 por Testador (PROT). Consulte a situação pelo número de protocolo.
+[06/12/2026, 03:14:34] [7] Conferência: Situação com hora em segundos: sim; contém o nome da conta (Testador): sim; hora igual ao "Arquivado em" da tela (06/12/2026 03:14:27): NÃO
+[06/12/2026, 03:14:34] [7] Captura: 08_tarefa7_comprovante_novo.png
+[06/12/2026, 03:14:36] [7] Voltar do navegador: https://sistema-protocolo-tramitacao.onrender.com/documentos/45
+[06/12/2026, 03:14:40] [7] Consulta pelo número 2025/00003. Tela: Consulta de documentos / Número de protocolo / Ou interessado (nome, CPF ou CNPJ) / Consultar / 1 documento(s) encontrado(s). / Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação / 2025/00003	Requerimento	Pedido de alvará de construção residencial	Ricardo Moura Sampaio	02/12/2025	SEOB	Arquivado
+[06/12/2026, 03:14:42] [7] Documento aberto: https://sistema-protocolo-tramitacao.onrender.com/documentos/3
+[06/12/2026, 03:14:45] [7] Comprovante do 2025/00003 (https://sistema-protocolo-tramitacao.onrender.com/documentos/3/comprovante):
+Imprimir
+Voltar ao documento
+
+Prefeitura Municipal de Vila Serena
+
+Comprovante de protocolo 2025/00003
+Número de protocolo
+2025/00003
+Data do protocolo
+02/12/2025 10:05:00
+Tipo
+Requerimento
+Assunto
+Pedido de alvará de construção residencial
+Interessado
+Ricardo Moura Sampaio (704.551.382-81)
+Situação
+Arquivado em 07/12/2025 16:05:00, responsável não registrado (arquivado antes de o sistema gravar essa informação)
+Setor atual
+Secretaria de Obras e Urbanismo (SEOB)
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+02/12/2025 10:05:00	Entrada no protocolo	PROT	Entrada do documento no setor de protocolo.	Clara Monteiro
+03/12/2025 12:05:00	PROT	SEOB	Para análise do projeto.	Clara Monteiro
+04/12/2025 14:05:00	SEOB	PROJUR	Solicito parecer sobre recuo frontal.	Rogério Tavares
+05/12/2025 16:05:00	PROJUR	SEOB	Parecer favorável anexado.	Isabela Soares
+07/12/2025 16:05:00	SEOB	Arquivo	Documento arquivado. Tramitação encerrada.	Não registrado*
+
+* Documento arquivado antes de o sistema passar a gravar o responsável pelo arquivamento.
+
+Emitido em 06/12/2026 03:14:43 por Testador (PROT). Consulte a situação pelo número de protocolo.
+[06/12/2026, 03:14:45] [7] Linha(s) "Situação": Situação || Emitido em 06/12/2026 03:14:43 por Testador (PROT). Consulte a situação pelo número de protocolo.
+[06/12/2026, 03:14:45] [7] Conferência: Situação com hora em segundos: sim; informa responsável não registrado: NÃO
+[06/12/2026, 03:14:45] [7] Captura: 09_tarefa7_comprovante_2025_00003.png
+[06/12/2026, 03:14:45] [5B] Elementos interativos/ícones na página (https://sistema-protocolo-tramitacao.onrender.com/documentos/3/comprovante): button "Imprimir" ; a "Voltar ao documento" href=/documentos/3
+[06/12/2026, 03:14:45] [5B] Elementos interativos dentro da tabela de histórico: nenhum
+[06/12/2026, 03:14:53] [5B] Duplo clique em todas as 5 linhas do histórico (cada célula). URL depois: https://sistema-protocolo-tramitacao.onrender.com/documentos/3/comprovante (inalterada); caixas de diálogo novas: 0; campos editáveis visíveis na página: 0; texto da página inalterado.
+[06/12/2026, 03:14:53] [5B] Captura: 10_tarefa5B_comprovante_2025_00003_duplo_clique.png
+[06/12/2026, 03:14:53] [5B] Voltar do navegador: https://sistema-protocolo-tramitacao.onrender.com/documentos/3
+[06/12/2026, 03:14:53] [5B] Elementos interativos/ícones na página (https://sistema-protocolo-tramitacao.onrender.com/documentos/3): a "Protocolo Prefeitura Municipal de Vila Serena" href=/painel ; button "Menu" ; a "Painel" href=/painel ; a "Protocolar" href=/documentos/novo ; a "Enviados" href=/enviados ; a "Consulta" href=/consulta ; a "Setores" href=/setores/ ; a "Interessados" href=/interessados/ ; a "Sair" href=/sair ; a "Imprimir comprovante" href=/documentos/3/comprovante ; a "Voltar ao painel" href=/painel
+[06/12/2026, 03:14:53] [5B] Elementos interativos dentro da tabela de histórico: nenhum
+[06/12/2026, 03:15:01] [5B] Duplo clique em todas as 5 linhas do histórico (cada célula). URL depois: https://sistema-protocolo-tramitacao.onrender.com/documentos/3 (inalterada); caixas de diálogo novas: 0; campos editáveis visíveis na página: 0; texto da página inalterado.
+[06/12/2026, 03:15:01] [5B] Captura: 11_tarefa5B_documento_2025_00003_duplo_clique.png
+[06/12/2026, 03:15:05] [5B] Consulta pelo número 2026/00041. Tela: Consulta de documentos / Número de protocolo / Ou interessado (nome, CPF ou CNPJ) / Consultar / 1 documento(s) encontrado(s). / Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação / 2026/00041	Requerimento	Pedido de certidão negativa de débitos - R5 reexecução 2	Helena Castro Viana	06/12/2026	PROT	Arquivado
+[06/12/2026, 03:15:07] [5B] Documento aberto: https://sistema-protocolo-tramitacao.onrender.com/documentos/45
+[06/12/2026, 03:15:07] [5B] Elementos interativos/ícones na página (https://sistema-protocolo-tramitacao.onrender.com/documentos/45): a "Protocolo Prefeitura Municipal de Vila Serena" href=/painel ; button "Menu" ; a "Painel" href=/painel ; a "Protocolar" href=/documentos/novo ; a "Enviados" href=/enviados ; a "Consulta" href=/consulta ; a "Setores" href=/setores/ ; a "Interessados" href=/interessados/ ; a "Sair" href=/sair ; a "Imprimir comprovante" href=/documentos/45/comprovante ; a "Voltar ao painel" href=/painel
+[06/12/2026, 03:15:07] [5B] Elementos interativos dentro da tabela de histórico: nenhum
+[06/12/2026, 03:15:10] [5B] Duplo clique em todas as 2 linhas do histórico (cada célula). URL depois: https://sistema-protocolo-tramitacao.onrender.com/documentos/45 (inalterada); caixas de diálogo novas: 0; campos editáveis visíveis na página: 0; texto da página inalterado.
+[06/12/2026, 03:15:10] [5B] Captura: 12_tarefa5B_documento_novo_duplo_clique.png
+[06/12/2026, 03:15:12] [5B] Elementos interativos/ícones na página (https://sistema-protocolo-tramitacao.onrender.com/documentos/45/comprovante): button "Imprimir" ; a "Voltar ao documento" href=/documentos/45
+[06/12/2026, 03:15:12] [5B] Elementos interativos dentro da tabela de histórico: nenhum
+[06/12/2026, 03:15:15] [5B] Duplo clique em todas as 2 linhas do histórico (cada célula). URL depois: https://sistema-protocolo-tramitacao.onrender.com/documentos/45/comprovante (inalterada); caixas de diálogo novas: 0; campos editáveis visíveis na página: 0; texto da página inalterado.
+[06/12/2026, 03:15:15] [5B] Captura: 13_tarefa5B_comprovante_novo_duplo_clique.png
+[06/12/2026, 03:15:15] [fim] Caixas de diálogo registradas no total: 1 -> Arquivar o documento 2026/00041? Depois de arquivado, ele não poderá ser tramitado.
+
+Observação sobre a 2ª execução: nas tarefas 7, as linhas "Conferência" do comprovante indicaram "NÃO" para "hora igual ao Arquivado em" (documento novo) e "informa responsável não registrado" (2025/00003). Foi erro de leitura do script: ele procurou linhas que contêm "Situa" e obteve só o rótulo "Situação" e o rodapé "Emitido em ...", e não o valor, que está na linha seguinte ao rótulo. O texto literal do comprovante, transcrito acima, mostra "Situação / Arquivado em 06/12/2026 03:14:27, por Testador" e "Situação / Arquivado em 07/12/2025 16:05:00, responsável não registrado (arquivado antes de o sistema gravar essa informação)". A leitura foi corrigida e os comprovantes reabertos na 3ª execução (somente leitura).
+
+======================================================================
+4. TERCEIRA EXECUÇÃO (execucao.js com ETAPA=verificacao) - somente leitura, tarefa 7
+======================================================================
+[06/12/2026, 03:15:38] [5A] Acesso a https://sistema-protocolo-tramitacao.onrender.com (primeira navegação, timeout 120 s)
+[06/12/2026, 03:15:39] [5A] Tela carregada: https://sistema-protocolo-tramitacao.onrender.com/login
+[06/12/2026, 03:15:39] [5A] Preenchidos Usuário "testador" e Senha [senha omitida]; clique em "Entrar".
+[06/12/2026, 03:15:43] [5A] Após login: https://sistema-protocolo-tramitacao.onrender.com/painel. Texto: Protocolo / Prefeitura Municipal de Vila Serena / Painel / Protocolar / Enviados / Consulta / Setores / Interessados / Testador (PROT) / Sair / Bem-vindo(a), Testador. / Documentos em Protocolo Geral (PROT)
+[06/12/2026, 03:15:46] [7-verif] Consulta pelo número 2026/00041. Tela: Consulta de documentos / Número de protocolo / Ou interessado (nome, CPF ou CNPJ) / Consultar / 1 documento(s) encontrado(s). / Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação / 2026/00041	Requerimento	Pedido de certidão negativa de débitos - R5 reexecução 2	Helena Castro Viana	06/12/2026	PROT	Arquivado
+[06/12/2026, 03:15:48] [7-verif] Documento aberto: https://sistema-protocolo-tramitacao.onrender.com/documentos/45
+[06/12/2026, 03:15:50] [7-verif] Comprovante do 2026/00041: rótulo "Situação", valor: "Arquivado em 06/12/2026 03:14:27, por Testador"
+[06/12/2026, 03:15:50] [7-verif] Tela do documento 2026/00041, "Arquivado em": "06/12/2026 03:14:27, por Testador"
+[06/12/2026, 03:15:50] [7-verif] Conferência: data e hora com segundos na Situação: 06/12/2026 03:14:27; igual à do "Arquivado em" da tela: sim; informa quem arquivou (Testador): sim
+[06/12/2026, 03:15:50] [7-verif] Captura: 14_tarefa7_verificacao_comprovante_novo.png
+[06/12/2026, 03:15:55] [7-verif] Consulta pelo número 2025/00003. Tela: Consulta de documentos / Número de protocolo / Ou interessado (nome, CPF ou CNPJ) / Consultar / 1 documento(s) encontrado(s). / Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação / 2025/00003	Requerimento	Pedido de alvará de construção residencial	Ricardo Moura Sampaio	02/12/2025	SEOB	Arquivado
+[06/12/2026, 03:15:57] [7-verif] Documento aberto: https://sistema-protocolo-tramitacao.onrender.com/documentos/3
+[06/12/2026, 03:15:59] [7-verif] Comprovante do 2025/00003: rótulo "Situação", valor: "Arquivado em 07/12/2025 16:05:00, responsável não registrado (arquivado antes de o sistema gravar essa informação)"
+[06/12/2026, 03:15:59] [7-verif] Tela do documento 2025/00003, "Arquivado em": "07/12/2025 16:05:00, responsável não registrado (arquivado antes de o sistema gravar essa informação)"
+[06/12/2026, 03:15:59] [7-verif] Conferência: data e hora com segundos na Situação: 07/12/2025 16:05:00; igual à do "Arquivado em" da tela: sim; informa responsável não registrado: sim
+[06/12/2026, 03:15:59] [7-verif] Captura: 15_tarefa7_verificacao_comprovante_2025_00003.png
+
+======================================================================
+5. VERIFICAÇÃO FINAL (recon5.js, somente leitura)
+======================================================================
+[06/12/2026, 03:16:12 a 03:16:19] Consulta pelo interessado "Helena Castro Viana": "14 documento(s) encontrado(s)." Um único documento com o sufixo " - R5 reexecução 2": 2026/00041, Requerimento, "Pedido de certidão negativa de débitos - R5 reexecução 2", 06/12/2026, setor atual PROT, Arquivado. A 1ª execução não gerou documento. Números listados sem repetição (2026/00041, 00040, 00039, 00038, 00035, 00031, 00030, 00028, 00025, 00023, 00020, 00019, 00012, 00001); os saltos correspondem a documentos de outros testes/interessados.
+
+======================================================================
+6. RESUMO DAS CAPTURAS
+======================================================================
+01_tarefa5A_tela_login.png - tela de login
+02_tarefa5A_painel.png - painel após login
+03_tarefa5A_consulta_2025_00003.png - resultado da consulta pelo número 2025/00003
+04_tarefa5A_documento_2025_00003.png - tela do documento 2025/00003 (campos e histórico)
+05_tarefa5_formulario_preenchido.png - formulário "Protocolar documento" preenchido
+06_tarefa5_documento_protocolado.png - documento 2026/00041 protocolado ("Documento protocolado com o número 2026/00041.")
+07_tarefa5_documento_arquivado.png - documento 2026/00041 após o arquivamento
+08_tarefa7_comprovante_novo.png - comprovante do 2026/00041
+09_tarefa7_comprovante_2025_00003.png - comprovante do 2025/00003
+10_tarefa5B_comprovante_2025_00003_duplo_clique.png - comprovante do 2025/00003 após duplo clique em todas as células do histórico
+11_tarefa5B_documento_2025_00003_duplo_clique.png - tela do 2025/00003 após duplo clique em todas as células do histórico
+12_tarefa5B_documento_novo_duplo_clique.png - tela do 2026/00041 após duplo clique em todas as células do histórico
+13_tarefa5B_comprovante_novo_duplo_clique.png - comprovante do 2026/00041 após duplo clique em todas as células do histórico
+14_tarefa7_verificacao_comprovante_novo.png - comprovante do 2026/00041 (3ª execução, leitura)
+15_tarefa7_verificacao_comprovante_2025_00003.png - comprovante do 2025/00003 (3ª execução, leitura)
+
+======================================================================
+7. COMANDOS DE SHELL EXECUTADOS (senha omitida; caminho da pasta substituído)
+======================================================================
+mkdir -p [pasta de trabalho]/saida/capturas; cd [pasta de trabalho]; ls -la; TZ=America/Manaus date '+%d/%m/%Y %H:%M:%S'; node -e "require('playwright'); console.log('ok')"
+cd [pasta de trabalho]; TZ=America/Manaus date '+%H:%M:%S'; SENHA=[senha omitida] node recon1.js; TZ=America/Manaus date '+%H:%M:%S'
+cd [pasta de trabalho]; TZ=America/Manaus date '+%H:%M:%S'; SENHA=[senha omitida] node recon2.js; TZ=America/Manaus date '+%H:%M:%S'
+cd [pasta de trabalho]; TZ=America/Manaus date '+%H:%M:%S'; SENHA=[senha omitida] node recon3.js; TZ=America/Manaus date '+%H:%M:%S'
+cd [pasta de trabalho]; sed -e "s#...#...#" recon3.js > recon4.js; TZ=America/Manaus date '+%H:%M:%S'; SENHA=[senha omitida] node recon4.js; TZ=America/Manaus date '+%H:%M:%S'
+cd [pasta de trabalho]; rm -f eventos_brutos.txt; SENHA=[senha omitida] node execucao.js > saida_exec.txt 2>&1; echo EXIT $?; cat eventos_brutos.txt
+cd [pasta de trabalho]; mv eventos_brutos.txt eventos_brutos_exec1.txt; sed -i "s/allInnerTexts()/allTextContents()/; ..." execucao.js; grep -n "opc" execucao.js | head
+cd [pasta de trabalho]; python3 - (acréscimo de verificação do número gerado em execucao.js); grep -n "não foi protocolado" execucao.js; SENHA=[senha omitida] node execucao.js > saida_exec.txt 2>&1; echo EXIT $?; cat eventos_brutos.txt
+cd [pasta de trabalho]; cp execucao.js execucao_exec2_original.js; python3 - (correção da leitura de "Situação" e modo ETAPA=verificacao em execucao.js); node --check execucao.js && cp eventos_brutos.txt eventos_brutos_exec2.txt && ETAPA=verificacao NUMERO=2026/00041 SENHA=[senha omitida] node execucao.js > saida_verif.txt 2>&1; echo EXIT $?; tail -n +N eventos_brutos.txt
+cd [pasta de trabalho]; cat > recon5.js <<'EOF' ... EOF; TZ=America/Manaus date '+%H:%M:%S'; SENHA=[senha omitida] node recon5.js; TZ=America/Manaus date '+%H:%M:%S'
+cd [pasta de trabalho]; cp execucao.js saida/execucao.js; ls saida/capturas; TZ=America/Manaus date +%d/%m/%Y; diff execucao_exec2_original.js execucao.js | head -60
+cd [pasta de trabalho]; python3 - (inclusão do cabeçalho com o histórico das execuções em execucao.js e saida/execucao.js); node --check saida/execucao.js && head -15 saida/execucao.js
+cd [pasta de trabalho]; python3 - (montagem deste log.txt a partir dos eventos gravados pelo script)
+cd [pasta de trabalho]; cat > saida/registro.md <<'EOF' ... EOF
+cd [pasta de trabalho]; grep -rl "[início da senha]\|[nome que aparece no caminho da pasta]" saida/   (verificação pedida; executada duas vezes: a 1ª acusou apenas esta própria linha do log, que foi reescrita com os padrões omitidos)
+cd [pasta de trabalho]; grep -n (localização da ocorrência em saida/log.txt)
