@@ -54,6 +54,22 @@ def detalhe(id_documento):
     )
 
 
+@bp.route("/<int:id_documento>/comprovante")
+@login_obrigatorio
+def comprovante(id_documento):
+    """Página para impressão: dados do documento e histórico completo."""
+    db = get_db()
+    documento = documento_model.buscar(db, id_documento)
+    if documento is None:
+        abort(404)
+    return render_template(
+        "comprovante.html",
+        documento=documento,
+        historico=tramitacao_model.historico(db, id_documento),
+        emitido_em=documento_model.agora(),
+    )
+
+
 @bp.route("/<int:id_documento>/tramitar", methods=["POST"])
 @login_obrigatorio
 def tramitar(id_documento):

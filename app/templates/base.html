@@ -12,7 +12,7 @@
 {% if u %}
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
   <div class="container">
-    <a class="navbar-brand" href="{{ url_for('painel.inicio') }}">Protocolo | {{ NOME_ORGAO }}</a>
+    <a class="navbar-brand lh-sm" href="{{ url_for('painel.inicio') }}">Protocolo<small class="d-block orgao">{{ NOME_ORGAO }}</small></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menu">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -20,13 +20,14 @@
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" href="{{ url_for('painel.inicio') }}">Painel</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ url_for('documentos.novo') }}">Protocolar</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('painel.enviados') }}">Enviados</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ url_for('consulta.consultar') }}">Consulta</a></li>
         {% if u.perfil == 'administrador' %}
         <li class="nav-item"><a class="nav-link" href="{{ url_for('setores.lista') }}">Setores</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ url_for('interessados.lista') }}">Interessados</a></li>
         {% endif %}
       </ul>
-      <span class="navbar-text me-3">{{ u.nome }} ({{ u.setor_sigla }})</span>
+      <span class="navbar-text small me-3">{{ u.nome }} ({{ u.setor_sigla }})</span>
       <a class="btn btn-outline-light btn-sm" href="{{ url_for('auth.sair') }}">Sair</a>
     </div>
   </div>

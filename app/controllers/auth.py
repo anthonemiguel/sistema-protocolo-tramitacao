@@ -9,7 +9,9 @@ bp = Blueprint("auth", __name__)
 
 @bp.route("/login", methods=["GET", "POST"])
 def login():
+    login_digitado = ""
     if request.method == "POST":
+        login_digitado = (request.form.get("login") or "").strip()
         usuario = usuario_model.autenticar(get_db(), request.form.get("login"), request.form.get("senha"))
         if usuario:
             session.clear()
@@ -19,7 +21,8 @@ def login():
         flash("Usuário ou senha incorretos.", "danger")
     elif usuario_logado():
         return redirect(url_for("painel.inicio"))
-    return render_template("login.html")
+    # Após erro, o usuário digitado continua no campo; só a senha precisa ser digitada de novo.
+    return render_template("login.html", login_digitado=login_digitado)
 
 
 @bp.route("/sair")

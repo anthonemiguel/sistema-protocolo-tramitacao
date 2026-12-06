@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}Enviados{% endblock %}
+{% block conteudo %}
+<h1 class="h4 mb-1">Documentos enviados por {{ g.usuario.setor_nome }} ({{ g.usuario.setor_sigla }})</h1>
+<p class="text-muted">Documentos que este setor tramitou para outro setor, com a data do último envio e onde estão agora.</p>
+{% if documentos %}
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+  <thead class="table-light">
+    <tr>
+      <th>Protocolo</th>
+      <th>Assunto</th>
+      <th class="d-none d-md-table-cell">Interessado</th>
+      <th class="d-none d-md-table-cell">Enviado em</th>
+      <th class="d-none d-md-table-cell">Setor atual</th>
+      <th>Situação</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for d in documentos %}
+    <tr>
+      <td><a href="{{ url_for('documentos.detalhe', id_documento=d.id_documento) }}">{{ d.numero_protocolo }}</a></td>
+      <td>
+        {{ d.assunto }}
+        <div class="small text-muted d-md-none">{{ d.interessado_nome }}, enviado em {{ d.enviado_em|data_hora }}, em {{ d.setor_sigla }}</div>
+      </td>
+      <td class="d-none d-md-table-cell">{{ d.interessado_nome }}</td>
+      <td class="d-none d-md-table-cell text-nowrap">{{ d.enviado_em|data_hora }}</td>
+      <td class="d-none d-md-table-cell">{{ d.setor_sigla }}</td>
+      <td>{% include "_situacao.html" %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+  <p class="text-muted">Este setor ainda não enviou documentos a outro setor.</p>
+{% endif %}
+{% endblock %}

@@ -13,12 +13,17 @@ TIPOS = ["Requerimento", "Ofício", "Memorando", "Denúncia", "Outro"]
 EM_TRAMITACAO = "Em tramitação"
 ARQUIVADO = "Arquivado"
 
-_SELECT = (
-    "SELECT d.*, i.nome AS interessado_nome, i.cpf_cnpj, s.nome AS setor_nome, s.sigla AS setor_sigla "
+_CAMPOS = (
+    "d.*, i.nome AS interessado_nome, i.cpf_cnpj, s.nome AS setor_nome, s.sigla AS setor_sigla, "
+    "ua.nome AS arquivado_por_nome "
+)
+_JUNCOES = (
     "FROM documento d "
     "JOIN interessado i ON i.id_interessado = d.id_interessado "
     "JOIN setor s ON s.id_setor = d.id_setor_atual "
+    "LEFT JOIN usuario ua ON ua.id_usuario = d.id_usuario_arquivamento "
 )
+_SELECT = "SELECT " + _CAMPOS + _JUNCOES
 
 
 def agora():
@@ -96,9 +101,26 @@ def buscar(db, id_documento):
         return cur.fetchone()
 
 
-def listar_do_setor(db, id_setor):
+def listar_do_setor(db, id_setor, situacao=EM_TRAMITACAO):
+    """Painel: por padrão, só os documentos em tramitação (a fila de trabalho do setor)."""
     with db.cursor() as cur:
-        cur.execute(_SELECT + "WHERE d.id_setor_atual = %s ORDER BY d.situacao DESC, d.data_protocolo DESC", (id_setor,))
+        cur.execute(
+            _SELECT + "WHERE d.id_setor_atual = %s AND d.situacao = %s ORDER BY d.data_protocolo DESC",
+            (id_setor, situacao),
+        )
+        return cur.fetchall()
+
+
+def listar_enviados(db, id_setor):
+    """Documentos que o setor enviou a outro setor, com a data do último envio."""
+    with db.cursor() as cur:
+        cur.execute(
+            "SELECT " + _CAMPOS + ", e.enviado_em " + _JUNCOES
+            + "JOIN (SELECT id_documento, MAX(data_hora) AS enviado_em FROM tramitacao "
+            "WHERE id_setor_origem = %s GROUP BY id_documento) e ON e.id_documento = d.id_documento "
+            "ORDER BY e.enviado_em DESC",
+            (id_setor,),
+        )
         return cur.fetchall()
 
 
@@ -162,7 +184,11 @@ def tramitar(db, id_documento, id_setor_destino, despacho, usuario, data_hora=No
 
 
 def arquivar(db, id_documento, usuario, data_hora=None):
-    """Encerra a tramitação. Só o setor onde o documento está pode arquivá-lo."""
+    """Encerra a tramitação. Só o setor onde o documento está pode arquivá-lo.
+
+    Grava data, hora e responsável; o detalhe do documento mostra o
+    arquivamento como último registro do histórico.
+    """
     documento = buscar(db, id_documento)
     if documento is not None and documento["situacao"] == ARQUIVADO:
         raise RegraNegocioError("Este documento já está arquivado.")
@@ -170,7 +196,8 @@ def arquivar(db, id_documento, usuario, data_hora=None):
     data_hora = data_hora or agora()
     with db.cursor() as cur:
         cur.execute(
-            "UPDATE documento SET situacao = %s, data_arquivamento = %s WHERE id_documento = %s",
-            (ARQUIVADO, data_hora, id_documento),
+            "UPDATE documento SET situacao = %s, data_arquivamento = %s, id_usuario_arquivamento = %s "
+            "WHERE id_documento = %s",
+            (ARQUIVADO, data_hora, usuario["id_usuario"], id_documento),
         )
     db.commit()

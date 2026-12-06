@@ -2,20 +2,20 @@
 {% block titulo %}Documento {{ documento.numero_protocolo }}{% endblock %}
 {% block conteudo %}
 {% set d = documento %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 mb-0">Documento {{ d.numero_protocolo }}</h1>
-  {% include "_situacao.html" %}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Documento {{ d.numero_protocolo }} {% include "_situacao.html" %}</h1>
+  <a class="btn btn-outline-primary btn-sm" href="{{ url_for('documentos.comprovante', id_documento=d.id_documento) }}">Imprimir comprovante</a>
 </div>
 <div class="card shadow-sm mb-4">
   <div class="card-body">
     <dl class="row mb-0">
       <dt class="col-sm-3">Tipo</dt><dd class="col-sm-9">{{ d.tipo }}</dd>
       <dt class="col-sm-3">Assunto</dt><dd class="col-sm-9">{{ d.assunto }}</dd>
-      <dt class="col-sm-3">Interessado</dt><dd class="col-sm-9">{{ d.interessado_nome }} ({{ d.cpf_cnpj|cpf_cnpj }})</dd>
+      <dt class="col-sm-3">Interessado</dt><dd class="col-sm-9">{{ d.interessado_nome }} <span class="text-nowrap">({{ d.cpf_cnpj|cpf_cnpj }})</span></dd>
       <dt class="col-sm-3">Data do protocolo</dt><dd class="col-sm-9">{{ d.data_protocolo|data_hora }}</dd>
       <dt class="col-sm-3">Setor atual</dt><dd class="col-sm-9">{{ d.setor_nome }} ({{ d.setor_sigla }})</dd>
       {% if d.data_arquivamento %}
-      <dt class="col-sm-3">Arquivado em</dt><dd class="col-sm-9">{{ d.data_arquivamento|data_hora }}</dd>
+      <dt class="col-sm-3">Arquivado em</dt><dd class="col-sm-9">{{ d.data_arquivamento|data_hora }}{% if d.arquivado_por_nome %}, por {{ d.arquivado_por_nome }}{% endif %}</dd>
       {% endif %}
     </dl>
   </div>
@@ -25,7 +25,8 @@
 <div class="row g-3 mb-4">
   <div class="col-lg-8">
     <form method="post" action="{{ url_for('documentos.tramitar', id_documento=d.id_documento) }}" class="card card-body shadow-sm">
-      <h2 class="h6">Tramitar para outro setor</h2>
+      <h2 class="h6 mb-1">Tramitar para outro setor</h2>
+      <p class="small text-muted mb-2">Tramitar é enviar o documento a outro setor. Escolha o setor que vai recebê-lo e escreva o despacho.</p>
       <div class="mb-2">
         <label for="id_setor_destino" class="form-label">Setor de destino</label>
         <select class="form-select" id="id_setor_destino" name="id_setor_destino" required>
@@ -35,7 +36,8 @@
       </div>
       <div class="mb-2">
         <label for="despacho" class="form-label">Despacho</label>
-        <textarea class="form-control" id="despacho" name="despacho" rows="2" maxlength="500" required></textarea>
+        <textarea class="form-control" id="despacho" name="despacho" rows="2" maxlength="500" required aria-describedby="ajuda_despacho"></textarea>
+        <div id="ajuda_despacho" class="form-text">Orientação para o setor de destino. Exemplo: Para análise e parecer.</div>
       </div>
       <div><button type="submit" class="btn btn-primary">Tramitar</button></div>
     </form>
@@ -56,21 +58,6 @@
 {% endif %}
 
 <h2 class="h5">Histórico de tramitação</h2>
-<div class="table-responsive">
-<table class="table table-sm table-striped align-middle">
-  <thead class="table-light"><tr><th>Data e hora</th><th>Origem</th><th>Destino</th><th>Despacho</th><th>Responsável</th></tr></thead>
-  <tbody>
-  {% for t in historico %}
-    <tr>
-      <td>{{ t.data_hora|data_hora }}</td>
-      <td>{{ t.origem_sigla or 'Entrada' }}</td>
-      <td>{{ t.destino_sigla }}</td>
-      <td>{{ t.despacho }}</td>
-      <td>{{ t.usuario_nome }}</td>
-    </tr>
-  {% endfor %}
-  </tbody>
-</table>
-</div>
+{% include "_historico.html" %}
 <a href="{{ url_for('painel.inicio') }}">Voltar ao painel</a>
 {% endblock %}

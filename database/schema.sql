@@ -59,6 +59,8 @@ CREATE TABLE documento (
     data_protocolo    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     situacao          VARCHAR(15)  NOT NULL DEFAULT 'Em tramitação',
     data_arquivamento DATETIME     NULL,
+    -- Responsável pelo arquivamento. Nulo nos documentos em tramitação.
+    id_usuario_arquivamento INT    NULL,
     id_interessado    INT          NOT NULL,
     id_setor_atual    INT          NOT NULL,
     CONSTRAINT pk_documento PRIMARY KEY (id_documento),
@@ -71,8 +73,10 @@ CREATE TABLE documento (
         (situacao = 'Arquivado' AND data_arquivamento IS NOT NULL)
         OR (situacao = 'Em tramitação' AND data_arquivamento IS NULL)
     ),
+    CONSTRAINT ck_documento_usuario_arquivamento CHECK (situacao = 'Arquivado' OR id_usuario_arquivamento IS NULL),
     CONSTRAINT fk_documento_interessado FOREIGN KEY (id_interessado) REFERENCES interessado (id_interessado),
-    CONSTRAINT fk_documento_setor FOREIGN KEY (id_setor_atual) REFERENCES setor (id_setor)
+    CONSTRAINT fk_documento_setor FOREIGN KEY (id_setor_atual) REFERENCES setor (id_setor),
+    CONSTRAINT fk_documento_usuario_arquivamento FOREIGN KEY (id_usuario_arquivamento) REFERENCES usuario (id_usuario)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
 
 CREATE TABLE tramitacao (

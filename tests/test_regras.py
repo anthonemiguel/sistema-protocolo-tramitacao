@@ -63,6 +63,12 @@ def test_regra5_documento_arquivado_nao_tramita(db, dados):
     doc = documento.buscar(db, id_doc)
     assert doc["situacao"] == "Arquivado"
     assert doc["id_setor_atual"] == dados["setores"]["SEFIN"]
+    assert doc["id_usuario_arquivamento"] == dados["usuarios"]["SEFIN"]["id_usuario"]
+    assert doc["arquivado_por_nome"] == "Usuário SEFIN"
+    painel_sefin = documento.listar_do_setor(db, dados["setores"]["SEFIN"])
+    assert id_doc not in [d["id_documento"] for d in painel_sefin]
+    enviados_prot = documento.listar_enviados(db, dados["setores"]["PROT"])
+    assert [d["id_documento"] for d in enviados_prot] == [id_doc]
 
 
 def test_regra6_historico_sem_edicao_nem_exclusao(client):
@@ -75,12 +81,17 @@ def test_regra6_historico_sem_edicao_nem_exclusao(client):
 
 
 def test_regra7_cpf_cnpj_validado_e_unico(db, dados):
-    with pytest.raises(RegraNegocioError, match="CPF inválido"):
+    with pytest.raises(RegraNegocioError, match="todos os dígitos iguais"):
         interessado.incluir(db, "Nome", "111.111.111-11")
+    with pytest.raises(RegraNegocioError, match="CPF inválido"):
+        interessado.incluir(db, "Nome", "529.982.247-24")
     with pytest.raises(RegraNegocioError, match="CNPJ inválido"):
         interessado.incluir(db, "Empresa", "12.345.678/0001-00")
     with pytest.raises(RegraNegocioError, match="Já existe"):
         interessado.incluir(db, "Outra Pessoa", "52998224725")
+    # O campo volta à tela formatado corretamente, digitado com ou sem pontuação.
+    assert interessado.formatar_cpf_cnpj("111.111.111-11") == "111.111.111-11"
+    assert interessado.formatar_cpf_cnpj("11111111111") == "111.111.111-11"
 
 
 def test_tela_tramitar_arquivado_mostra_mensagem_de_bloqueio(client, db, dados):
@@ -92,7 +103,11 @@ def test_tela_tramitar_arquivado_mostra_mensagem_de_bloqueio(client, db, dados):
         data={"id_setor_destino": dados["setores"]["SEFIN"], "despacho": "Teste"},
         follow_redirects=True,
     )
-    assert "está arquivado e não pode ser tramitado" in resposta.get_data(as_text=True)
+    pagina = resposta.get_data(as_text=True)
+    assert "está arquivado e não pode ser tramitado" in pagina
+    # O arquivamento aparece como último registro do histórico, com o responsável.
+    assert "Documento arquivado. Tramitação encerrada." in pagina
+    assert "Usuário PROT" in pagina
 
 
 def test_painel_exige_login(client):

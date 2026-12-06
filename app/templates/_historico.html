@@ -1,0 +1,48 @@
+{# Histórico de tramitação. Espera as variáveis documento (d) e historico. #}
+{% set arquivamento_sem_responsavel = d.situacao == 'Arquivado' and not d.arquivado_por_nome %}
+<div class="d-none d-md-block table-responsive historico-tabela">
+<table class="table table-sm table-striped align-middle">
+  <thead class="table-light"><tr><th>Data e hora</th><th>Origem</th><th>Destino</th><th>Despacho</th><th>Responsável</th></tr></thead>
+  <tbody>
+  {% for t in historico %}
+    <tr>
+      <td class="text-nowrap">{{ t.data_hora|data_hora_seg }}</td>
+      <td>{{ t.origem_sigla or 'Entrada no protocolo' }}</td>
+      <td>{{ t.destino_sigla }}</td>
+      <td>{{ t.despacho }}</td>
+      <td>{{ t.usuario_nome }}</td>
+    </tr>
+  {% endfor %}
+  {% if d.situacao == 'Arquivado' %}
+    <tr>
+      <td class="text-nowrap">{{ d.data_arquivamento|data_hora_seg }}</td>
+      <td>{{ d.setor_sigla }}</td>
+      <td>Arquivo</td>
+      <td>Documento arquivado. Tramitação encerrada.</td>
+      <td>{{ d.arquivado_por_nome or 'Não registrado*' }}</td>
+    </tr>
+  {% endif %}
+  </tbody>
+</table>
+</div>
+<ol class="list-unstyled d-md-none historico-lista">
+  {% for t in historico %}
+  <li class="border rounded bg-white p-2 mb-2">
+    <div class="small text-muted">{{ t.data_hora|data_hora_seg }}</div>
+    <div class="fw-semibold">{{ t.origem_sigla or 'Entrada no protocolo' }} para {{ t.destino_sigla }}</div>
+    <div>{{ t.despacho }}</div>
+    <div class="small text-muted">Responsável: {{ t.usuario_nome }}</div>
+  </li>
+  {% endfor %}
+  {% if d.situacao == 'Arquivado' %}
+  <li class="border rounded bg-white p-2 mb-2">
+    <div class="small text-muted">{{ d.data_arquivamento|data_hora_seg }}</div>
+    <div class="fw-semibold">{{ d.setor_sigla }} para Arquivo</div>
+    <div>Documento arquivado. Tramitação encerrada.</div>
+    <div class="small text-muted">Responsável: {{ d.arquivado_por_nome or 'Não registrado*' }}</div>
+  </li>
+  {% endif %}
+</ol>
+{% if arquivamento_sem_responsavel %}
+<p class="small text-muted">* Documento arquivado antes de o sistema passar a gravar o responsável pelo arquivamento.</p>
+{% endif %}

@@ -6,3 +6,29 @@ body {
   font-weight: 600;
   text-decoration: none;
 }
+
+/* Nome do órgão em linha menor sob o título, para caber em qualquer largura de tela. */
+.navbar-brand .orgao {
+  font-size: 0.75rem;
+  white-space: normal;
+}
+
+.navbar .navbar-text {
+  white-space: nowrap;
+}
+
+body.comprovante {
+  background-color: #fff;
+}
+
+@media print {
+  .table-responsive {
+    overflow: visible;
+  }
+  .historico-tabela {
+    display: block !important;
+  }
+  .historico-lista {
+    display: none !important;
+  }
+}

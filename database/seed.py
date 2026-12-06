@@ -3,6 +3,10 @@
 Uso: python database/seed.py            (só carrega se o banco ainda não tiver tabelas)
      python database/seed.py --recriar  (apaga e recria tudo; só com pedido explícito)
 
+Com o banco já carregado, o script apenas acrescenta à estrutura existente o
+que versões novas do schema.sql incluíram (função atualizar_estrutura), sem
+apagar nem alterar registros.
+
 A opção --se-vazio continua aceita e tem o mesmo efeito do uso sem opção.
 
 Lê a conexão do arquivo .env. As senhas dos usuários de demonstração vêm das
@@ -36,6 +40,33 @@ def executar_schema(db):
             if "".join(linhas).strip():
                 cur.execute("\n".join(linhas))
     db.commit()
+
+
+def atualizar_estrutura(db):
+    """Acrescenta a um banco já carregado as colunas incluídas depois da publicação.
+
+    Responsável pelo arquivamento (documento.id_usuario_arquivamento): documentos
+    arquivados antes desta coluna ficam com o valor nulo, mostrado como
+    "Não registrado".
+    """
+    with db.cursor() as cur:
+        cur.execute(
+            "SELECT COUNT(*) AS n FROM information_schema.COLUMNS "
+            "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'documento' "
+            "AND COLUMN_NAME = 'id_usuario_arquivamento'"
+        )
+        if cur.fetchone()["n"]:
+            return False
+        cur.execute(
+            "ALTER TABLE documento "
+            "ADD COLUMN id_usuario_arquivamento INT NULL AFTER data_arquivamento, "
+            "ADD CONSTRAINT ck_documento_usuario_arquivamento "
+            "CHECK (situacao = 'Arquivado' OR id_usuario_arquivamento IS NULL), "
+            "ADD CONSTRAINT fk_documento_usuario_arquivamento "
+            "FOREIGN KEY (id_usuario_arquivamento) REFERENCES usuario (id_usuario)"
+        )
+    db.commit()
+    return True
 
 
 def completar_cpf(base9):
@@ -91,7 +122,10 @@ def main():
         with db.cursor() as cur:
             cur.execute("SHOW TABLES LIKE 'documento'")
             if cur.fetchone():
-                print("Banco já carregado; nada foi alterado.")
+                if atualizar_estrutura(db):
+                    print("Banco já carregado; estrutura atualizada (responsável pelo arquivamento). Registros mantidos.")
+                else:
+                    print("Banco já carregado; nada foi alterado.")
                 db.close()
                 return
     executar_schema(db)

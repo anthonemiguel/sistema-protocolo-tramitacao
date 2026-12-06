@@ -20,6 +20,7 @@ def create_app(config=None):
     app.teardown_appcontext(fechar_db)
     app.jinja_env.filters["cpf_cnpj"] = formatar_cpf_cnpj
     app.jinja_env.filters["data_hora"] = lambda d: d.strftime("%d/%m/%Y %H:%M") if d else ""
+    app.jinja_env.filters["data_hora_seg"] = lambda d: d.strftime("%d/%m/%Y %H:%M:%S") if d else ""
     app.jinja_env.filters["data"] = lambda d: d.strftime("%d/%m/%Y") if d else ""
 
     @app.context_processor
