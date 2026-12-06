@@ -1,0 +1,33 @@
+// Ciclo de vida do documento: caminho principal e bloqueios.
+// Gerar: dot -Tpng -Gdpi=300 ciclo_documento.dot -o ciclo_documento.png
+digraph ciclo {
+  rankdir=TB;
+  nodesep=0.18; ranksep=0.38; pad=0.04;
+  bgcolor="white";
+  node [shape=box, style="rounded,filled", fillcolor="#F2F4F5", color="#182130", penwidth=1.2,
+        fontname="Carlito", fontsize=9, fontcolor="#182130", margin="0.06,0.05", width=1.3];
+  edge [color="#182130", penwidth=1.1, arrowsize=0.6, fontname="Carlito", fontsize=8.5, fontcolor="#173B42"];
+
+  protocolar [label=<<b>1. Protocolar</b><br/>número ano/sequencial<br/>(RN01)<br/>entrada no Protocolo<br/>Geral (RN02)<br/><font color="#173B42">item 4.2</font>>];
+  tramitar [label=<<b>2. Tramitar</b><br/>pelo setor atual (RN03)<br/>para outro setor (RN04)<br/>novo registro<br/>no histórico<br/><font color="#173B42">item 4.3</font>>];
+  arquivar [label=<<b>3. Arquivar</b><br/>pelo setor atual (RN03)<br/>situação Arquivado<br/>responsável<br/>registrado<br/><font color="#173B42">item 4.5</font>>];
+  arquivado [label=<<b>Arquivado</b><br/>histórico disponível<br/>para consulta,<br/>só leitura (RN06)<br/><font color="#173B42">item 4.4</font>>, color="#173B42", fontcolor="#173B42", fillcolor="white"];
+
+  {rank=same; protocolar; tramitar; arquivar; arquivado;}
+  protocolar -> tramitar;
+  tramitar:n -> tramitar:n [label="repetível"];
+  tramitar -> arquivar;
+  arquivar -> arquivado;
+
+  node [style="rounded", fillcolor="white", color="#C0392B", fontcolor="#C0392B", penwidth=1.2];
+  edge [color="#C0392B", style=dashed, arrowhead=tee, arrowsize=0.8];
+  b3 [label=<<b>Bloqueio (RN03)</b><br/>setor que não é o atual<br/>não tramita nem arquiva<br/>item 4.3>];
+  b4 [label=<<b>Bloqueio (RN04)</b><br/>destino igual<br/>à origem<br/>item 4.3>];
+  b5 [label=<<b>Bloqueio (RN05)</b><br/>tramitar documento<br/>arquivado<br/>item 4.6>];
+  {rank=same; b4; b3; b5;}
+  b4 -> b3 -> b5 [style=invis];
+  tramitar -> b4 [dir=back, arrowtail=tee, arrowhead=none];
+  tramitar -> b3 [dir=back, arrowtail=tee, arrowhead=none];
+  arquivar -> b3 [dir=back, arrowtail=tee, arrowhead=none];
+  arquivado -> b5 [dir=back, arrowtail=tee, arrowhead=none];
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Linha do tempo do ciclo de testes. Datas no horário de Manaus, tiradas dos registros
+     (testes/rodadas) e do histórico do Git (convertido de UTC). Números contados no laudo (item 6).
+     Gerar a imagem: node docs/diagramas/linha_tempo_testes.js -->
+<html lang="pt-BR"><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Carlito, Calibri, sans-serif; color: #182130; background: #fff; width: 566px; padding: 6px 4px 8px; }
+  .linha { display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .linha::before { content: ""; position: absolute; left: 10%; right: 10%; top: 25px; height: 2px; background: #182130; }
+  .etapa { text-align: center; padding: 0 4px; position: relative; }
+  .data { font-size: 11px; font-weight: bold; color: #173B42; height: 16px; }
+  .marco { width: 14px; height: 14px; border-radius: 50%; background: #182130; border: 2px solid #fff; outline: 2px solid #182130; margin: 2px auto 7px; position: relative; }
+  .nome { font-size: 12px; font-weight: bold; line-height: 1.2; min-height: 30px; }
+  .res { font-size: 11px; line-height: 1.25; margin-top: 4px; color: #173B42; }
+  .falha { color: #C0392B; font-weight: bold; }
+  .ok { background: #DBF5EC; color: #0B6B50; font-weight: bold; padding: 0 3px; border-radius: 3px; }
+  .total { margin-top: 9px; padding-top: 6px; border-top: 1px solid #182130; font-size: 11.5px; text-align: center; }
+</style></head><body>
+<div class="linha">
+  <div class="etapa"><div class="data">17/11/2026</div><div class="marco"></div>
+    <div class="nome">Testes internos</div>
+    <div class="res"><span class="falha">1 falha</span> (erro 1)<br><span class="ok">1 corrigida</span></div></div>
+  <div class="etapa"><div class="data">05/12/2026</div><div class="marco"></div>
+    <div class="nome">Rodadas 1 a 5 com usuários</div>
+    <div class="res"><span class="falha">4 falhas</span><br>(erros 2 a 5)</div></div>
+  <div class="etapa"><div class="data">05 e 06/12/2026</div><div class="marco"></div>
+    <div class="nome">Correções e publicação</div>
+    <div class="res"><span class="ok">4 corrigidas</span><br>(erros 2 a 5)</div></div>
+  <div class="etapa"><div class="data">06/12/2026</div><div class="marco"></div>
+    <div class="nome">Reexecuções com o mesmo perfil</div>
+    <div class="res">5 rodadas refeitas<br><span class="falha">1 falha</span> (erro 6)</div></div>
+  <div class="etapa"><div class="data">06/12/2026</div><div class="marco"></div>
+    <div class="nome">Segunda reexecução (rodadas 4 e 5)</div>
+    <div class="res">erro 6 conferido:<br><span class="ok">1 corrigida</span></div></div>
+</div>
+<div class="total">Laudo (item 6): <span class="falha">6 falhas registradas</span>, <span class="ok">6 corrigidas</span>.</div>
+</body></html>
