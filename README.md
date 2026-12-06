@@ -14,7 +14,8 @@ app/templates/     View: páginas HTML
 app/static/        CSS e JavaScript
 database/          schema.sql (projeto físico) e seed.py (dados de demonstração)
 tests/             testes automatizados (pytest)
-docs/              diagramas, capturas, kit do testador, guia de publicação
+docs/              diagramas, capturas, guia de publicação
+testes/            perfis, roteiro e rodadas dos testes de usuário
 ```
 
 ## Como rodar no Windows
@@ -41,7 +42,7 @@ copy .env.exemplo .env
 notepad .env
 ```
 
-3. No `.env`, preencha `DB_PASSWORD`, `SECRET_KEY`, `SENHA_AVALIADOR` e `SENHA_TESTADOR`. Depois:
+3. No `.env`, preencha `DB_PASSWORD`, `SECRET_KEY`, `SENHA_AVALIADOR`, `SENHA_TESTADOR` e `SENHA_SERVIDOR`. Depois:
 
 ```powershell
 python database/seed.py

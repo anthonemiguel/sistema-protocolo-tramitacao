@@ -36,7 +36,8 @@ O plano gratuito do PythonAnywhere não oferece mais MySQL e bloqueia conexão c
 | DB_SSL_CA | `/etc/secrets/ca.pem` |
 | SECRET_KEY | clique em **Generate** |
 | SENHA_AVALIADOR | senha que você escolher para o avaliador |
-| SENHA_TESTADOR | senha do usuário testador (usado nos testes de usuário) |
+| SENHA_TESTADOR | senha do usuário testador (administrador, usado nos testes de usuário) |
+| SENHA_SERVIDOR | senha do usuário servidor (sem acesso aos cadastros, usado nos testes de usuário) |
 
 6. Ainda nessa área, em **Secret Files**, clique em **Add Secret File**: em *Filename* digite `ca.pem`; em *Contents* cole todo o texto do `ca.pem` aberto no Bloco de Notas (incluindo as linhas `-----BEGIN CERTIFICATE-----` e `-----END CERTIFICATE-----`).
 7. Clique em **Deploy Web Service**.
@@ -47,11 +48,11 @@ Se a publicação falhar, copie as últimas 20 linhas do log e envie.
 
 ## Item 3. Atualizar depois de uma correção
 
-Cada envio ao GitHub na branch `main` dispara uma nova publicação automática. A carga de dados não se repete: o comando `seed.py --se-vazio` só carrega quando o banco está vazio, então os registros feitos pelos testadores são mantidos.
+Cada envio ao GitHub na branch `main` dispara uma nova publicação automática. A carga de dados não se repete: o comando `seed.py --se-vazio` só carrega quando o banco está vazio, então os registros feitos depois da publicação são mantidos.
 
 Para recriar os dados de demonstração do zero (apaga tudo), troque temporariamente o Build Command para `pip install -r requirements.txt && python database/seed.py` e clique em **Manual Deploy**. Depois volte o comando ao original.
 
 ## Item 4. Limitações do plano gratuito
 
-- O Render desliga a aplicação após 15 minutos sem acesso. O próximo acesso leva cerca de um minuto para carregar; depois disso fica normal. Esse aviso consta no kit do testador.
+- O Render desliga a aplicação após 15 minutos sem acesso. O próximo acesso leva cerca de um minuto para carregar; depois disso fica normal.
 - O Aiven pode desligar serviços gratuitos parados por muito tempo, e avisa por e-mail antes. Antes da data da correção, abra o sistema uma vez e confira, no painel do Aiven, se o serviço está **Running**. Se estiver desligado, clique em **Power on**.

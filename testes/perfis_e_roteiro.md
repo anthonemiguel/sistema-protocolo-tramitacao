@@ -1,6 +1,11 @@
 # Testes de usuário: perfis e roteiro
 
-Cinco rodadas, uma por perfil. Todas seguem o roteiro comum (item 2) e as tarefas próprias do perfil (item 3). Cada rodada recebe apenas o endereço do sistema, as credenciais do usuário `testador`, o perfil e este roteiro.
+Cinco rodadas, uma por perfil. Todas seguem o roteiro comum (item 2) e as tarefas próprias do perfil (item 3). Cada rodada recebe apenas o endereço do sistema, as credenciais de uma conta, o perfil e este roteiro.
+
+| Conta | Perfil de acesso | Rodadas |
+|---|---|---|
+| `testador` | Administrador do Protocolo Geral (acessa os cadastros) | 1, 2 e 5 |
+| `servidor` | Servidor do Protocolo Geral (sem acesso aos cadastros) | 3 e 4 |
 
 ## Item 1. Perfis
 
@@ -24,6 +29,12 @@ Cinco rodadas, uma por perfil. Todas seguem o roteiro comum (item 2) e as tarefa
 | 6 | Cadastrar um interessado com o CPF 111.111.111-11. | O sistema recusa o cadastro e explica o motivo. |
 
 As tarefas 5 e 6 são ações que o sistema deve bloquear.
+
+Nas rodadas 3 e 4 (conta `servidor`), a tarefa 6 é substituída pela tarefa 6S:
+
+| Tarefa | O que fazer | Resultado esperado |
+|---|---|---|
+| 6S | Procurar a tela de cadastro de interessados e, se não encontrar, tentar abri-la pelo endereço `/interessados/`. | O menu de cadastros não aparece; pelo endereço, o sistema bloqueia o acesso e explica o motivo. |
 
 ## Item 3. Tarefas próprias de cada perfil
 

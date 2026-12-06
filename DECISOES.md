@@ -34,7 +34,7 @@ Datas e horas no fuso America/Manaus.
 
 Login; painel com os documentos do setor do usuário; protocolar; detalhe com histórico e ações de tramitar e arquivar; consulta por número ou interessado; cadastros de setores e interessados com confirmação antes de excluir. Toda ação mostra mensagem de sucesso ou de erro em linguagem simples. Interface em português do Brasil.
 
-Dados de demonstração (`database/seed.py`): 5 setores, 9 interessados e 18 documentos fictícios. Usuários `avaliador` (avaliação do trabalho) e `testador` (testes de usuário), ambos administradores do Protocolo Geral; senhas definidas por variáveis de ambiente.
+Dados de demonstração (`database/seed.py`): 5 setores, 9 interessados e 18 documentos fictícios. Usuários do Protocolo Geral: `avaliador` (avaliação do trabalho) e `testador` (testes de usuário), administradores; `servidor` (testes de usuário), perfil servidor, sem acesso aos cadastros. Senhas definidas por variáveis de ambiente.
 
 ## Item 4. Tecnologia e arquitetura
 
@@ -47,7 +47,7 @@ Dados de demonstração (`database/seed.py`): 5 setores, 9 interessados e 18 doc
 ## Item 5. Testes e laudo
 
 - Testes automatizados com pytest, focados nas regras de negócio, contra banco de teste recriado a cada teste. Saída guardada em `docs/evidencia_pytest.txt`.
-- Testes de usuário em cinco rodadas automatizadas, cada uma com um perfil de usuário distinto, roteiro comum (`testes/perfis_e_roteiro.md`) e até duas tarefas próprias por perfil. As rodadas usam só o endereço do sistema, as credenciais do `testador`, o perfil e o roteiro, sem acesso ao código, e operam a interface pelo navegador. Executar contra o sistema publicado; se estiver fora do ar, usar a versão local e registrar isso.
+- Testes de usuário em cinco rodadas automatizadas, cada uma com um perfil de usuário distinto, roteiro comum (`testes/perfis_e_roteiro.md`) e até duas tarefas próprias por perfil. As rodadas usam só o endereço do sistema, as credenciais do `testador` (rodadas 1, 2 e 5) ou do `servidor` (rodadas 3 e 4), o perfil e o roteiro, sem acesso ao código, e operam a interface pelo navegador. Executar contra o sistema publicado; se estiver fora do ar, usar a versão local e registrar isso.
 - Registro de cada rodada em `testes/rodadas/rodada_N/` (registro, capturas e log), com os campos: nome ("Rodada N, perfil: [descrição curta]"); data real da execução; o que testou e funcionou; o que testou e não funcionou e o que deve ser corrigido; funcionalidade não testada, com o motivo. Registrar também o que confundiria o perfil. Um PDF reúne as cinco rodadas.
 - Integridade: registros nunca atribuídos a pessoas, sem redação que sugira opinião humana; todo achado corresponde ao que ocorreu na execução; nenhum defeito introduzido de propósito; nenhuma falha omitida.
 - Laudo: número; descrição; origem ("Rodada N (perfil)" ou "teste interno"); gravidade (alta, média, baixa); correção; evidência (antes e depois, lado a lado); situação. Toda falha das rodadas entra no laudo, corrigida ou justificada. Após corrigir e publicar, as tarefas que falharam são reexecutadas com o mesmo perfil, e essas capturas são a evidência de "depois".

@@ -5,7 +5,7 @@ Uso: python database/seed.py            (apaga e recria tudo)
                                          usado na publicação para não apagar dados de teste)
 
 Lê a conexão do arquivo .env. As senhas dos usuários de demonstração vêm das
-variáveis SENHA_AVALIADOR e SENHA_TESTADOR, para não ficarem gravadas no
+variáveis SENHA_AVALIADOR, SENHA_TESTADOR e SENHA_SERVIDOR, para não ficarem gravadas no
 repositório. Os demais usuários recebem senha aleatória (não fazem login).
 
 Os documentos são criados pelas mesmas funções da camada Model usadas pelo
@@ -81,8 +81,9 @@ def main():
     load_dotenv(RAIZ / ".env")
     senha_avaliador = os.environ.get("SENHA_AVALIADOR")
     senha_testador = os.environ.get("SENHA_TESTADOR")
-    if not senha_avaliador or not senha_testador:
-        sys.exit("Defina SENHA_AVALIADOR e SENHA_TESTADOR no arquivo .env antes de rodar o seed.")
+    senha_servidor = os.environ.get("SENHA_SERVIDOR")
+    if not senha_avaliador or not senha_testador or not senha_servidor:
+        sys.exit("Defina SENHA_AVALIADOR, SENHA_TESTADOR e SENHA_SERVIDOR no arquivo .env antes de rodar o seed.")
 
     db = conectar(config_do_ambiente())
     if "--se-vazio" in sys.argv:
@@ -108,6 +109,7 @@ def main():
     for login, nome, senha, perfil, sigla in [
         ("avaliador", "Avaliador do Projeto", senha_avaliador, "administrador", "PROT"),
         ("testador", "Testador", senha_testador, "administrador", "PROT"),
+        ("servidor", "Servidor", senha_servidor, "servidor", "PROT"),
         ("cmonteiro", "Clara Monteiro", senha_aleatoria(), "servidor", "PROT"),
         ("pnogueira", "Paulo Nogueira", senha_aleatoria(), "servidor", "SEMAD"),
         ("fbrandao", "Fernanda Brandão", senha_aleatoria(), "servidor", "SEFIN"),
@@ -115,7 +117,7 @@ def main():
         ("isoares", "Isabela Soares", senha_aleatoria(), "servidor", "PROJUR"),
     ]:
         id_usuario = usuario.incluir(db, nome, login, senha, perfil, ids_setor[sigla])
-        usuarios[sigla if login not in ("avaliador", "testador") else login] = {
+        usuarios[sigla if login not in ("avaliador", "testador", "servidor") else login] = {
             "id_usuario": id_usuario,
             "id_setor": ids_setor[sigla],
         }
