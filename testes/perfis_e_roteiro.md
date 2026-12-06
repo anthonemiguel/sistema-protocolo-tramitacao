@@ -20,7 +20,7 @@ Cinco rodadas, uma por perfil. Todas seguem o roteiro comum (item 2) e as tarefa
 | 2 | Registrar um requerimento de um interessado já cadastrado, com um assunto qualquer. | Aparece o número no formato ano/sequencial (ex.: 2026/00015) e o histórico mostra a entrada no setor de protocolo. |
 | 3 | Enviar esse documento para a Secretaria de Finanças, com um despacho. | O histórico ganha uma linha (de PROT para SEFIN), o setor atual muda e o documento sai do painel do Protocolo Geral. |
 | 4 | Localizar o documento pelo número e, depois, pelo nome do interessado. | O documento aparece nas duas buscas e abre com o histórico completo. |
-| 5 | Registrar outro documento, arquivá-lo e tentar enviá-lo a outro setor. | O sistema pede confirmação para arquivar, a situação muda para Arquivado e o envio a outro setor não é permitido. |
+| 5 | Registrar outro documento, arquivá-lo e verificar se ainda é possível enviá-lo a outro setor. | O sistema pede confirmação para arquivar, a situação muda para Arquivado e o envio a outro setor não é permitido. |
 | 6 | Cadastrar um interessado com o CPF 111.111.111-11. | O sistema recusa o cadastro e explica o motivo. |
 
 As tarefas 5 e 6 são ações que o sistema deve bloquear.
