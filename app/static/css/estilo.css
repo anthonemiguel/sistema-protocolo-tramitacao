@@ -17,6 +17,25 @@ body {
   white-space: nowrap;
 }
 
+/* Barra do topo em azul mais escuro e itens em branco opaco: contraste acima de 4,5:1. */
+.barra-topo {
+  background-color: #0a58ca;
+  --bs-navbar-color: #fff;
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.7);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23fff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.barra-topo .nav-link:hover,
+.barra-topo .nav-link:focus {
+  text-decoration: underline;
+}
+
+.barra-topo .navbar-text {
+  color: #fff;
+}
+
 body.comprovante {
   background-color: #fff;
 }

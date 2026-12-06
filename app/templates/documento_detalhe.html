@@ -12,10 +12,10 @@
       <dt class="col-sm-3">Tipo</dt><dd class="col-sm-9">{{ d.tipo }}</dd>
       <dt class="col-sm-3">Assunto</dt><dd class="col-sm-9">{{ d.assunto }}</dd>
       <dt class="col-sm-3">Interessado</dt><dd class="col-sm-9">{{ d.interessado_nome }} <span class="text-nowrap">({{ d.cpf_cnpj|cpf_cnpj }})</span></dd>
-      <dt class="col-sm-3">Data do protocolo</dt><dd class="col-sm-9">{{ d.data_protocolo|data_hora }}</dd>
+      <dt class="col-sm-3">Data do protocolo</dt><dd class="col-sm-9">{{ d.data_protocolo|data_hora_seg }}</dd>
       <dt class="col-sm-3">Setor atual</dt><dd class="col-sm-9">{{ d.setor_nome }} ({{ d.setor_sigla }})</dd>
       {% if d.data_arquivamento %}
-      <dt class="col-sm-3">Arquivado em</dt><dd class="col-sm-9">{{ d.data_arquivamento|data_hora }}{% if d.arquivado_por_nome %}, por {{ d.arquivado_por_nome }}{% endif %}</dd>
+      <dt class="col-sm-3">Arquivado em</dt><dd class="col-sm-9">{{ d.data_arquivamento|data_hora_seg }}, {% if d.arquivado_por_nome %}por {{ d.arquivado_por_nome }}{% else %}responsável não registrado (arquivado antes de o sistema gravar essa informação){% endif %}</dd>
       {% endif %}
     </dl>
   </div>
