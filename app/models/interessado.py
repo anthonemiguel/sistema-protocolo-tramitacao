@@ -35,16 +35,21 @@ def cnpj_valido(cnpj):
 
 
 def formatar_cpf_cnpj(valor):
-    if len(valor) == 11:
-        return f"{valor[:3]}.{valor[3:6]}.{valor[6:9]}-{valor[9:]}"
-    if len(valor) == 14:
-        return f"{valor[:2]}.{valor[2:5]}.{valor[5:8]}/{valor[8:12]}-{valor[12:]}"
-    return valor
+    """Formata CPF ou CNPJ. Aceita o número com ou sem pontuação."""
+    digitos = somente_digitos(valor)
+    if len(digitos) == 11:
+        return f"{digitos[:3]}.{digitos[3:6]}.{digitos[6:9]}-{digitos[9:]}"
+    if len(digitos) == 14:
+        return f"{digitos[:2]}.{digitos[2:5]}.{digitos[5:8]}/{digitos[8:12]}-{digitos[12:]}"
+    return valor or ""
 
 
 def validar_cpf_cnpj(valor):
     """Regra 7: CPF ou CNPJ válido. Devolve apenas os dígitos."""
     digitos = somente_digitos(valor)
+    if len(digitos) in (11, 14) and digitos == digitos[0] * len(digitos):
+        tipo = "CPF" if len(digitos) == 11 else "CNPJ"
+        raise RegraNegocioError(f"{tipo} inválido: números com todos os dígitos iguais não são aceitos.")
     if len(digitos) == 11:
         if not cpf_valido(digitos):
             raise RegraNegocioError("CPF inválido. Confira os números digitados.")

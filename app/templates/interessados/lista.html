@@ -12,7 +12,7 @@
   {% for i in interessados %}
     <tr>
       <td>{{ i.nome }}</td>
-      <td>{{ i.cpf_cnpj|cpf_cnpj }}</td>
+      <td class="text-nowrap">{{ i.cpf_cnpj|cpf_cnpj }}</td>
       <td>{{ i.telefone or '' }}</td>
       <td>{{ i.email or '' }}</td>
       <td class="text-end text-nowrap">
