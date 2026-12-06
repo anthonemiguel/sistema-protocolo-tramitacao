@@ -1,0 +1,300 @@
+LOG DA RODADA 3 - perfil: chefe de setor
+Sistema: https://sistema-protocolo-tramitacao.onrender.com | conta: servidor | senha: [senha omitida] | Chromium (Playwright), viewport 1280x800, deviceScaleFactor 1
+Horários em America/Manaus.
+
+EXECUÇÕES DE RECONHECIMENTO (somente leitura de telas, sem capturas e sem criar/alterar dados)
+[05/12/2026, 22:35:09 a 22:35:23] recon1.js: abriu a página inicial (redirecionou para /login, sem demora perceptível de "despertar"), leu os campos da tela de login (Usuário, Senha, botão Entrar), entrou com "servidor" / [senha omitida] e leu o texto do painel /painel ("Documentos em Protocolo Geral (PROT)", 9 documentos listados; menu: Painel, Protocolar, Consulta, Sair).
+[05/12/2026, 22:35:23 a 22:35:41] recon2.js: entrou novamente, abriu "Protocolar documento" (campos Interessado, Tipo, Assunto; botões Protocolar e Cancelar; nada foi enviado), voltou ao painel, abriu o documento 2026/00007 (leitura apenas: blocos "Tramitar para outro setor" e "Arquivar") e abriu "Consulta" (campos "Número de protocolo" e "Ou interessado (nome, CPF ou CNPJ)").
+
+EXECUÇÃO PRINCIPAL (execucao.js, executado uma única vez, sem interrupções; as linhas abaixo foram gravadas pelo próprio script)
+[05/12/2026, 22:36:26] === Início da execução de execucao.js ===
+[05/12/2026, 22:36:28] Tarefa 1 | Acessou https://sistema-protocolo-tramitacao.onrender.com. URL: https://sistema-protocolo-tramitacao.onrender.com/login. Tela: "Entre com seu usuário e senha para continuar. | Sistema de Protocolo | Prefeitura Municipal de Vila Serena | Usuário | Senha | Entrar" | Captura: 01_tarefa1_tela_login.png
+[05/12/2026, 22:36:30] Tarefa 1 | Preencheu Usuário "servidor" e Senha [senha omitida]; clicou "Entrar". URL: https://sistema-protocolo-tramitacao.onrender.com/painel. Tela:
+Bem-vindo(a), Servidor.
+Documentos em Protocolo Geral (PROT)
+Protocolar documento
+Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+2026/00022	Requerimento	Pedido de informação sobre inscrição municipal - R2	Interessado Teste - R2	05/12/2026	PROT	Em tramitação
+2026/00018	Requerimento	Pedido de parcelamento de débito - R1 lote 3	Ricardo Moura Sampaio	05/12/2026	PROT	Em tramitação
+2026/00017	Ofício	Solicitação de vistoria de obra - R1 lote 2	Construtora Rio Serena Ltda.	05/12/2026	PROT	Em tramitação
+2026/00016	Requerimento	Pedido de alvará de funcionamento - R1 lote 1	Marta Regina Albuquerque	05/12/2026	PROT	Em tramitação
+2026/00013	Requerimento	Inscrição em programa de regularização fundiária	Luciana Farias Teles	09/11/2026	PROT	Em tramitação
+2026/00011	Requerimento	Restituição de taxa paga em duplicidade	Ricardo Moura Sampaio	15/09/2026	PROT	Em tramitação
+2026/00007	Requerimento	Segunda via de guia de IPTU	Antônio Carlos Bezerra	07/04/2026	PROT	Em tramitação
+2026/00021	Requerimento	Solicitação de segunda via de alvará - R2	Antônio Carlos Bezerra	05/12/2026	PROT	Arquivado
+2026/00015	Ofício	Solicitação de cópia de processo administrativo - R1	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado
+| Captura: 02_tarefa1_painel.png
+[05/12/2026, 22:36:32] Tarefa 2 | Clicou "Protocolar documento" no painel. URL: https://sistema-protocolo-tramitacao.onrender.com/documentos/novo. Tela:
+Protocolar documento
+
+O número de protocolo é gerado automaticamente e o documento entra no setor de protocolo.
+
+Interessado
+Escolha...
+Antônio Carlos Bezerra (946.318.205-51)
+Associação de Moradores do Bairro Jardim das Flores (23.456.781/0001-29)
+Construtora Rio Serena Ltda. (12.345.678/0001-95)
+Helena Castro Viana (835.270.164-90)
+Interessado Teste - R2 (285.163.947-19)
+Joaquim Pereira Lobo (527.114.830-02)
+Luciana Farias Teles (613.902.447-17)
+Marta Regina Albuquerque (418.236.951-32)
+Papelaria Ponto Certo ME (34.567.892/0001-29)
+Ricardo Moura Sampaio (704.551.382-81)
+Tipo
+Escolha...
+Requerimento
+Ofício
+Memorando
+Denúncia
+Outro
+Assunto
+Protocolar Cancelar
+| Captura: 03_tarefa2_formulario_protocolar.png
+[05/12/2026, 22:36:32] Tarefa 2 | Selecionou Interessado "Helena Castro Viana (835.270.164-90)", Tipo "Requerimento", Assunto "Pedido de certidão negativa de débitos - R3". Captura: 04_tarefa2_formulario_preenchido.png
+[05/12/2026, 22:36:35] Tarefa 2 | Clicou "Protocolar". URL: https://sistema-protocolo-tramitacao.onrender.com/documentos/27. Número gerado: 2026/00023. Tela:
+Documento protocolado com o número 2026/00023.
+Documento 2026/00023
+Em tramitação
+Tipo
+Requerimento
+Assunto
+Pedido de certidão negativa de débitos - R3
+Interessado
+Helena Castro Viana (835.270.164-90)
+Data do protocolo
+05/12/2026 22:36
+Setor atual
+Protocolo Geral (PROT)
+Tramitar para outro setor
+Setor de destino
+Escolha...
+Procuradoria Jurídica (PROJUR)
+Secretaria de Administração (SEMAD)
+Secretaria de Finanças (SEFIN)
+Secretaria de Obras e Urbanismo (SEOB)
+Despacho
+Tramitar
+Arquivar
+
+Encerra a tramitação do documento.
+
+Arquivar documento
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+05/12/2026 22:36	Entrada	PROT	Entrada do documento no setor de protocolo.	Servidor
+Voltar ao painel
+| Captura: 05_tarefa2_documento_protocolado.png
+[05/12/2026, 22:36:35] Tarefa 3 | No documento 2026/00023, selecionou Setor de destino "Secretaria de Finanças (SEFIN)" e Despacho "Encaminho para análise e emissão da certidão solicitada. - R3". Captura: 06_tarefa3_tramitacao_preenchida.png
+[05/12/2026, 22:36:38] Tarefa 3 | Clicou "Tramitar". URL: https://sistema-protocolo-tramitacao.onrender.com/documentos/27. Tela:
+Documento enviado ao setor de destino.
+Documento 2026/00023
+Em tramitação
+Tipo
+Requerimento
+Assunto
+Pedido de certidão negativa de débitos - R3
+Interessado
+Helena Castro Viana (835.270.164-90)
+Data do protocolo
+05/12/2026 22:36
+Setor atual
+Secretaria de Finanças (SEFIN)
+Este documento está em SEFIN. Só esse setor pode tramitá-lo ou arquivá-lo.
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+05/12/2026 22:36	Entrada	PROT	Entrada do documento no setor de protocolo.	Servidor
+05/12/2026 22:36	PROT	SEFIN	Encaminho para análise e emissão da certidão solicitada. - R3	Servidor
+Voltar ao painel
+| Captura: 07_tarefa3_apos_tramitar.png
+[05/12/2026, 22:36:39] Tarefa 3 | Clicou "Painel". O número 2026/00023 NÃO aparece na lista do Protocolo Geral. Tela:
+Documentos em Protocolo Geral (PROT)
+Protocolar documento
+Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+2026/00022	Requerimento	Pedido de informação sobre inscrição municipal - R2	Interessado Teste - R2	05/12/2026	PROT	Em tramitação
+2026/00018	Requerimento	Pedido de parcelamento de débito - R1 lote 3	Ricardo Moura Sampaio	05/12/2026	PROT	Em tramitação
+2026/00017	Ofício	Solicitação de vistoria de obra - R1 lote 2	Construtora Rio Serena Ltda.	05/12/2026	PROT	Em tramitação
+2026/00016	Requerimento	Pedido de alvará de funcionamento - R1 lote 1	Marta Regina Albuquerque	05/12/2026	PROT	Em tramitação
+2026/00013	Requerimento	Inscrição em programa de regularização fundiária	Luciana Farias Teles	09/11/2026	PROT	Em tramitação
+2026/00011	Requerimento	Restituição de taxa paga em duplicidade	Ricardo Moura Sampaio	15/09/2026	PROT	Em tramitação
+2026/00007	Requerimento	Segunda via de guia de IPTU	Antônio Carlos Bezerra	07/04/2026	PROT	Em tramitação
+2026/00021	Requerimento	Solicitação de segunda via de alvará - R2	Antônio Carlos Bezerra	05/12/2026	PROT	Arquivado
+2026/00015	Ofício	Solicitação de cópia de processo administrativo - R1	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado
+| Captura: 08_tarefa3_painel_prot.png
+[05/12/2026, 22:36:41] Tarefa 4 | Em "Consulta", preencheu Número de protocolo "2026/00023" e clicou "Consultar". URL: https://sistema-protocolo-tramitacao.onrender.com/consulta?numero=2026%2F00023&interessado=. Tela:
+Consulta de documentos
+Número de protocolo
+Ou interessado (nome, CPF ou CNPJ)
+Consultar
+
+1 documento(s) encontrado(s).
+
+Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+2026/00023	Requerimento	Pedido de certidão negativa de débitos - R3	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+| Captura: 09_tarefa4_consulta_por_numero.png
+[05/12/2026, 22:36:44] Tarefa 4 | Em "Consulta", preencheu Interessado "Helena Castro Viana" e clicou "Consultar". O número 2026/00023 APARECE no resultado. URL: https://sistema-protocolo-tramitacao.onrender.com/consulta?numero=&interessado=Helena+Castro+Viana. Tela:
+Consulta de documentos
+Número de protocolo
+Ou interessado (nome, CPF ou CNPJ)
+Consultar
+
+5 documento(s) encontrado(s).
+
+Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+2026/00023	Requerimento	Pedido de certidão negativa de débitos - R3	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+2026/00020	Requerimento	Pedido de certidão negativa de débitos - R2	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+2026/00019	Requerimento	Pedido de certidão negativa de débitos municipais - R1 (novo registro)	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+2026/00012	Outro	Sugestão de melhoria no atendimento ao público	Helena Castro Viana	27/10/2026	SEMAD	Em tramitação
+2026/00001	Requerimento	Revisão do valor venal do imóvel para cálculo do IPTU	Helena Castro Viana	08/01/2026	SEFIN	Em tramitação
+| Captura: 10_tarefa4_consulta_por_nome.png
+[05/12/2026, 22:36:45] Tarefa 4 | Clicou no número 2026/00023 no resultado. URL: https://sistema-protocolo-tramitacao.onrender.com/documentos/27. Tela:
+Documento 2026/00023
+Em tramitação
+Tipo
+Requerimento
+Assunto
+Pedido de certidão negativa de débitos - R3
+Interessado
+Helena Castro Viana (835.270.164-90)
+Data do protocolo
+05/12/2026 22:36
+Setor atual
+Secretaria de Finanças (SEFIN)
+Este documento está em SEFIN. Só esse setor pode tramitá-lo ou arquivá-lo.
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+05/12/2026 22:36	Entrada	PROT	Entrada do documento no setor de protocolo.	Servidor
+05/12/2026 22:36	PROT	SEFIN	Encaminho para análise e emissão da certidão solicitada. - R3	Servidor
+Voltar ao painel
+| Captura: 11_tarefa4_documento_aberto_historico.png
+[05/12/2026, 22:36:49] Tarefa 5 | Menu "Protocolar"; Interessado "Luciana Farias Teles (613.902.447-17)", Tipo "Ofício", Assunto "Encaminhamento de documentação complementar - R3"; clicou "Protocolar". URL: https://sistema-protocolo-tramitacao.onrender.com/documentos/28. Número: 2026/00024. Tela:
+Documento protocolado com o número 2026/00024.
+Documento 2026/00024
+Em tramitação
+Tipo
+Ofício
+Assunto
+Encaminhamento de documentação complementar - R3
+Interessado
+Luciana Farias Teles (613.902.447-17)
+Data do protocolo
+05/12/2026 22:36
+Setor atual
+Protocolo Geral (PROT)
+Tramitar para outro setor
+Setor de destino
+Escolha...
+Procuradoria Jurídica (PROJUR)
+Secretaria de Administração (SEMAD)
+Secretaria de Finanças (SEFIN)
+Secretaria de Obras e Urbanismo (SEOB)
+Despacho
+Tramitar
+Arquivar
+
+Encerra a tramitação do documento.
+
+Arquivar documento
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+05/12/2026 22:36	Entrada	PROT	Entrada do documento no setor de protocolo.	Servidor
+Voltar ao painel
+| Captura: 12_tarefa5_documento_protocolado.png
+[05/12/2026, 22:36:49] CAIXA DO NAVEGADOR (confirm): "Arquivar o documento 2026/00024? Depois de arquivado, ele não poderá ser tramitado." -> aceita (OK)
+[05/12/2026, 22:36:53] Tarefa 5 | Clicou "Arquivar documento". Caixa de confirmação exibida: SIM - "Arquivar o documento 2026/00024? Depois de arquivado, ele não poderá ser tramitado.".
+[05/12/2026, 22:36:53] Tarefa 5 | Após arquivar. URL: https://sistema-protocolo-tramitacao.onrender.com/documentos/28. Botão "Tramitar" presente: NÃO; campo "Setor de destino" presente: NÃO. Tela:
+Documento arquivado. A tramitação foi encerrada.
+Documento 2026/00024
+Arquivado
+Tipo
+Ofício
+Assunto
+Encaminhamento de documentação complementar - R3
+Interessado
+Luciana Farias Teles (613.902.447-17)
+Data do protocolo
+05/12/2026 22:36
+Setor atual
+Protocolo Geral (PROT)
+Arquivado em
+05/12/2026 22:36
+Documento arquivado. Não pode mais ser tramitado.
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+05/12/2026 22:36	Entrada	PROT	Entrada do documento no setor de protocolo.	Servidor
+Voltar ao painel
+| Captura: 13_tarefa5_apos_arquivar.png
+[05/12/2026, 22:36:54] Tarefa 6S | No painel, procurou no menu um item de cadastro de interessados. Links visíveis: ["Protocolo | Prefeitura Municipal de Vila Serena","Painel","Protocolar","Consulta","Sair","Protocolar documento","2026/00022","2026/00018","2026/00017","2026/00016","2026/00013","2026/00011","2026/00007","2026/00024","2026/00021","2026/00015"]. Item de cadastro/interessados: NÃO encontrado. Captura: 14_tarefa6S_menu_sem_cadastros.png
+[05/12/2026, 22:36:56] Tarefa 6S | Digitou o endereço https://sistema-protocolo-tramitacao.onrender.com/interessados/ na barra. Código HTTP: 200. URL final: https://sistema-protocolo-tramitacao.onrender.com/painel. Tela:
+Protocolo | Prefeitura Municipal de Vila Serena
+Painel
+Protocolar
+Consulta
+Servidor (PROT)
+Sair
+Apenas administradores podem acessar os cadastros.
+Documentos em Protocolo Geral (PROT)
+Protocolar documento
+Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+2026/00022	Requerimento	Pedido de informação sobre inscrição municipal - R2	Interessado Teste - R2	05/12/2026	PROT	Em tramitação
+2026/00018	Requerimento	Pedido de parcelamento de débito - R1 lote 3	Ricardo Moura Sampaio	05/12/2026	PROT	Em tramitação
+2026/00017	Ofício	Solicitação de vistoria de obra - R1 lote 2	Construtora Rio Serena Ltda.	05/12/2026	PROT	Em tramitação
+2026/00016	Requerimento	Pedido de alvará de funcionamento - R1 lote 1	Marta Regina Albuquerque	05/12/2026	PROT	Em tramitação
+2026/00013	Requerimento	Inscrição em programa de regularização fundiária	Luciana Farias Teles	09/11/2026	PROT	Em tramitação
+2026/00011	Requerimento	Restituição de taxa paga em duplicidade	Ricardo Moura Sampaio	15/09/2026	PROT	Em tramitação
+2026/00007	Requerimento	Segunda via de guia de IPTU	Antônio Carlos Bezerra	07/04/2026	PROT	Em tramitação
+2026/00024	Ofício	Encaminhamento de documentação complementar - R3	Luciana Farias Teles	05/12/2026	PROT	Arquivado
+2026/00021	Requerimento	Solicitação de segunda via de alvará - R2	Antônio Carlos Bezerra	05/12/2026	PROT	Arquivado
+2026/00015	Ofício	Solicitação de cópia de processo administrativo - R1	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado
+| Captura: 15_tarefa6S_endereco_interessados.png
+[05/12/2026, 22:37:01] Tarefa 3A | Pela Consulta, abriu o documento 2026/00023 (setor atual SEFIN). Botão "Tramitar" presente: NÃO; botão "Arquivar documento" presente: NÃO. URL: https://sistema-protocolo-tramitacao.onrender.com/documentos/27. Tela:
+Documento 2026/00023
+Em tramitação
+Tipo
+Requerimento
+Assunto
+Pedido de certidão negativa de débitos - R3
+Interessado
+Helena Castro Viana (835.270.164-90)
+Data do protocolo
+05/12/2026 22:36
+Setor atual
+Secretaria de Finanças (SEFIN)
+Este documento está em SEFIN. Só esse setor pode tramitá-lo ou arquivá-lo.
+Histórico de tramitação
+Data e hora	Origem	Destino	Despacho	Responsável
+05/12/2026 22:36	Entrada	PROT	Entrada do documento no setor de protocolo.	Servidor
+05/12/2026 22:36	PROT	SEFIN	Encaminho para análise e emissão da certidão solicitada. - R3	Servidor
+Voltar ao painel
+| Captura: 16_tarefa3A_documento_em_outro_setor.png
+[05/12/2026, 22:37:02] Tarefa 3B | Abriu "Protocolar" para ver a lista de interessados; opção "
+        Construtora Rio Serena Ltda. (12.345.678/0001-95)
+      ". CNPJ obtido: 12.345.678/0001-95. Clicou "Cancelar" sem protocolar. Captura: 17_tarefa3B_cnpj_no_formulario.png
+[05/12/2026, 22:37:06] Tarefa 3B | Em "Consulta", preencheu Interessado "12.345.678/0001-95" e clicou "Consultar". URL: https://sistema-protocolo-tramitacao.onrender.com/consulta?numero=&interessado=12.345.678%2F0001-95. Tela:
+Consulta de documentos
+Número de protocolo
+Ou interessado (nome, CPF ou CNPJ)
+Consultar
+
+3 documento(s) encontrado(s).
+
+Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação
+2026/00017	Ofício	Solicitação de vistoria de obra - R1 lote 2	Construtora Rio Serena Ltda.	05/12/2026	PROT	Em tramitação
+2026/00014	Ofício	Convite para audiência pública sobre o plano diretor	Construtora Rio Serena Ltda.	16/11/2026	SEMAD	Em tramitação
+2026/00005	Ofício	Medição da segunda etapa da obra de pavimentação	Construtora Rio Serena Ltda.	05/03/2026	SEFIN	Em tramitação
+| Captura: 18_tarefa3B_consulta_por_cnpj.png
+[05/12/2026, 22:37:06] === Fim da execução. Documentos criados: 2026/00023 (https://sistema-protocolo-tramitacao.onrender.com/documentos/27) e 2026/00024 (https://sistema-protocolo-tramitacao.onrender.com/documentos/28). ===
+
+OBSERVAÇÕES SOBRE A EXECUÇÃO
+- O script foi executado a partir da raiz da pasta rodada_3 (cópia idêntica de saida/execucao.js), pois grava em ./saida relativo ao próprio diretório.
+- Desvio de navegação: em dois pontos o script abriu endereços diretamente em vez de clicar no menu: "/consulta" antes da segunda busca da tarefa 4 (equivale ao item de menu "Consulta") e "/painel" antes da tarefa 3A (equivale ao item de menu "Painel"). Na tarefa 6S o endereço "/interessados/" foi aberto diretamente, conforme pedido pela tarefa.
+- Caixa de confirmação do navegador registrada: "Arquivar o documento 2026/00024? Depois de arquivado, ele não poderá ser tramitado." (aceita).
+- Documentos criados nesta rodada: 2026/00023 (tramitado para SEFIN) e 2026/00024 (arquivado). Nenhum dado preexistente foi alterado.
+
+COMANDOS DE SHELL EXECUTADOS (senha omitida)
+1. D=/tmp/claude-0/-home-user/0aed2e6d-ee33-5070-987a-3ede5668f318/scratchpad/rodadas/rodada_3; mkdir -p $D/saida/capturas && cd $D && node -e "require('playwright'); console.log('ok')" && TZ=America/Manaus date '+%d/%m/%Y %H:%M:%S'
+2. cat > $D/recon1.js <<'EOF' ... EOF; cd $D && SENHA='[senha omitida]' node recon1.js 2>&1 | head -300; TZ=America/Manaus date '+%H:%M:%S'
+3. cat > $D/recon2.js <<'EOF' ... EOF; cd $D && SENHA="$(printf '[senha omitida]')" node recon2.js 2>&1 | head -300; TZ=America/Manaus date '+%H:%M:%S'
+4. cat > $D/saida/execucao.js <<'EOF' ... EOF; cp $D/saida/execucao.js $D/execucao.js; rm -f $D/saida/log.txt; cd $D && SENHA='[senha omitida]' node execucao.js 2>&1 | tail -250
+5. cd $D/saida && cmp ../execucao.js execucao.js; (montagem deste log.txt com cat/heredoc a partir do log gravado pelo script)
+6. (gravação de registro.md com cat/heredoc; verificação final: ls de saida/ e grep da senha nos arquivos de saída)
