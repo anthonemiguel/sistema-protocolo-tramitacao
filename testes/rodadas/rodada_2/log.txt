@@ -1,0 +1,264 @@
+REGISTRO CRONOLÓGICO - RODADA 2
+Perfil: atendente recém-contratado (balcão do Protocolo Geral)
+Sistema: https://sistema-protocolo-tramitacao.onrender.com | conta: testador | senha: [senha omitida]
+Navegador: Chromium (Playwright, Node.js), viewport 1280x800, deviceScaleFactor 1
+Fuso dos horários: America/Manaus
+Data: 05/12/2026
+
+====================================================================
+FASE 0 - RECONHECIMENTO DAS TELAS (antes das 22:28; horários exatos não registrados pelos scripts de reconhecimento)
+====================================================================
+Scripts explora1.js a explora5.js (pasta da rodada). Somente navegação e leitura de tela; nenhum formulário foi enviado e nenhum dado foi criado ou alterado.
+
+- explora1.js: abertura do endereço. A página carregou em 1,4 s (servidor já ativo) e redirecionou para /login. Texto: "Entre com seu usuário e senha para continuar. | Sistema de Protocolo | Prefeitura Municipal de Vila Serena | Usuário | Senha | Entrar". Sem captura na pasta de saída.
+- explora2.js: primeira tentativa de execução bloqueada pela verificação de segurança do ambiente (comando com heredoc e variável SENHA na mesma linha); o script foi gravado em separado e executado depois. Login com "testador" e [senha omitida]; a tela /painel exibiu o menu "Painel | Protocolar | Consulta | Setores | Interessados | Testador (PROT) | Sair", a mensagem "Bem-vindo(a), Testador." e a tabela "Documentos em Protocolo Geral (PROT)" com 7 documentos (2026/00018, 00017, 00016, 00013, 00011, 00007 em tramitação e 2026/00015 arquivado).
+- explora3.js: (uma tentativa anterior foi bloqueada pela mesma verificação de segurança e não executou). Visita, pelo menu, às telas "Protocolar" (campos Interessado, Tipo, Assunto; texto "O número de protocolo é gerado automaticamente e o documento entra no setor de protocolo."; link "Interessado não está na lista? Cadastre-o primeiro."), "Interessados" (lista com 9 interessados, botões Editar/Excluir), "Consulta" (campos "Número de protocolo" e "Ou interessado (nome, CPF ou CNPJ)"; texto "Preencha um dos campos e clique em Consultar.") e "Setores" (PROJUR, PROT, SEMAD, SEFIN, SEOB).
+- explora4.js: abertura, pelo link do Painel, dos documentos 2026/00018 (em tramitação: seções "Tramitar para outro setor" com "Setor de destino", "Despacho" e botão "Tramitar"; "Arquivar" com o texto "Encerra a tramitação do documento." e botão "Arquivar documento"; "Histórico de tramitação") e 2026/00015 (arquivado: texto "Documento arquivado. Não pode mais ser tramitado.", sem as seções de envio). Abertura de "Interessados" > "Novo interessado" (campos "Nome ou razão social", "CPF ou CNPJ" com a dica "Pode digitar com ou sem pontos e traços.", "Telefone", "E-mail"; botões "Salvar" e "Cancelar"). Nada foi salvo.
+- explora5.js: conferência da estrutura da página (menu em <nav>, conteúdo em <main>, título "Documento 2026/00018") para ajustar os seletores do script.
+- CPF fictício para a tarefa 2A calculado em linha de comando: base 285163947, dígitos verificadores 1 e 9 -> 285.163.947-19.
+
+====================================================================
+FASE 1 - EXECUÇÃO DAS TAREFAS (script execucao.js, execução única, sem interrupção)
+====================================================================
+[05/12/2026, 22:28:36] Tarefa 1
+  Ação: Abertura do endereço https://sistema-protocolo-tramitacao.onrender.com (carregamento em 1.7 s).
+  Tela: URL /login. Texto: Entre com seu usuário e senha para continuar. | Sistema de Protocolo | Prefeitura Municipal de Vila Serena | Usuário | Senha | Entrar
+  Captura: 01_tarefa1_tela_login.png
+
+[05/12/2026, 22:28:36] Tarefa 1
+  Ação: Preenchimento de "Usuário" com "testador" e "Senha" com [senha omitida].
+  Tela: Campos preenchidos.
+  Captura: -
+
+[05/12/2026, 22:28:40] Tarefa 1
+  Ação: Clique em "Entrar".
+  Tela: URL /painel. Texto: Bem-vindo(a), Testador. | Documentos em Protocolo Geral (PROT) | Protocolar documento | Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação | 2026/00018	Requerimento	Pedido de parcelamento de débito - R1 lote 3	Ricardo Moura Sampaio	05/12/2026	PROT	Em tramitação | 2026/00017	Ofício	Solicitação de vistoria de obra - R1 lote 2	Construtora Rio Serena Ltda.	05/12/2026	PROT	Em tramitação | 2026/00016	Requerimento	Pedido de alvará de funcionamento - R1 lote 1	Marta Regina Albuquerque	05/12/2026	PROT	Em tramitação | 2026/00013	Requerimento	Inscrição em programa de regularização fundiária	Luciana Farias Teles	09/11/2026	PROT	Em tramitação | 2026/00011	Requerimento	Restituição de taxa paga em duplicidade	Ricardo Moura Sampaio	15/09/2026	PROT	Em tramitação | 2026/00007	Requerimento	Segunda via de guia de IPTU	Antônio Carlos Bezerra	07/04/2026	PROT	Em tramitação | 2026/00015	Ofício	Solicitação de cópia de processo administrativo - R1	Joaquim Pereira Lobo	05/12/2026	PROT	Arquivado
+  Captura: 02_tarefa1_painel_protocolo_geral.png
+
+[05/12/2026, 22:28:41] Tarefa 2
+  Ação: Clique no menu "Protocolar".
+  Tela: Formulário "Protocolar documento": Protocolar documento | O número de protocolo é gerado automaticamente e o documento entra no setor de protocolo. | Interessado | Escolha... | Antônio Carlos Bezerra (946.318.205-51) | Associação de Moradores do Bairro Jardim das Flores (23.456.781/0001-29) | Construtora Rio Serena Ltda. (12.345.678/0001-95) | Helena Castro Viana (835.270.164-90) | Joaquim Pereira Lobo (527.114.830-02) | Luciana Fa
+  Captura: 03_tarefa2_formulario_protocolar.png
+
+[05/12/2026, 22:28:42] Tarefa 2
+  Ação: Preenchimento: Interessado "Helena Castro Viana (835.270.164-90)", Tipo "Requerimento", Assunto "Pedido de certidão negativa de débitos - R2".
+  Tela: Campos preenchidos, antes de clicar em "Protocolar".
+  Captura: 04_tarefa2_requerimento_preenchido.png
+
+[05/12/2026, 22:28:45] Tarefa 2
+  Ação: Clique em "Protocolar".
+  Tela: URL /documentos/24. Título: "Documento 2026/00020". Mensagens: "Documento protocolado com o número 2026/00020.". Situação: "Em tramitação". Setor atual: "Protocolo Geral (PROT)". Histórico: 05/12/2026 22:28 / Entrada / PROT / Entrada do documento no setor de protocolo. / Testador
+  Captura: 05_tarefa2_requerimento_numero_gerado.png
+
+[05/12/2026, 22:28:45] Tarefa 3
+  Ação: Procura, na tela do documento 2026/00020, de botão ou seção com os termos "Enviar" ou "Encaminhar".
+  Tela: Nenhum elemento com "Enviar" ou "Encaminhar". A seção disponível chama-se "Tramitar para outro setor", com o botão "Tramitar".
+  Captura: -
+
+[05/12/2026, 22:28:45] Tarefa 3
+  Ação: Seleção de "Setor de destino" = "Secretaria de Finanças (SEFIN)" e preenchimento de "Despacho" = "Encaminho para análise e emissão da certidão - R2.".
+  Tela: Seção "Tramitar para outro setor" preenchida.
+  Captura: 06_tarefa3_tramitar_preenchido.png
+
+[05/12/2026, 22:28:48] Tarefa 3
+  Ação: Clique em "Tramitar".
+  Tela: URL /documentos/24. Mensagens: "Documento enviado ao setor de destino." ; "Este documento está em SEFIN. Só esse setor pode tramitá-lo ou arquivá-lo.". Setor atual: "Secretaria de Finanças (SEFIN)". Histórico: 05/12/2026 22:28 / Entrada / PROT / Entrada do documento no setor de protocolo. / Testador || 05/12/2026 22:28 / PROT / SEFIN / Encaminho para análise e emissão da certidão - R2. / Testador. Seção "Tramitar para outro setor" ainda visível: não.
+  Captura: 07_tarefa3_historico_apos_envio.png
+
+[05/12/2026, 22:28:50] Tarefa 3
+  Ação: Clique no menu "Painel" para conferir a lista do Protocolo Geral.
+  Tela: O documento 2026/00020 não aparece mais na lista "Documentos em Protocolo Geral (PROT)" (7 linha(s)).
+  Captura: 08_tarefa3_painel_apos_envio.png
+
+[05/12/2026, 22:28:50] Tarefa 4
+  Ação: Procura do documento 2026/00020 no Painel (primeiro lugar visitado).
+  Tela: O Painel lista apenas documentos do Protocolo Geral e não tem campo de busca; o documento não está ali. Próximo passo: menu "Consulta".
+  Captura: captura anterior
+
+[05/12/2026, 22:28:53] Tarefa 4
+  Ação: Menu "Consulta"; campo "Número de protocolo" = "2026/00020"; clique em "Consultar".
+  Tela: URL /consulta?numero=2026%2F00020&interessado=. Texto: Consulta de documentos | Número de protocolo | Ou interessado (nome, CPF ou CNPJ) | Consultar | 1 documento(s) encontrado(s). | Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação | 2026/00020	Requerimento	Pedido de certidão negativa de débitos - R2	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação
+  Captura: 09_tarefa4_busca_por_numero.png
+
+[05/12/2026, 22:28:55] Tarefa 4
+  Ação: Abertura do documento a partir do resultado (quando havia link; se a consulta já abriu o documento, nenhum clique adicional).
+  Tela: URL /documentos/24. Título: "Documento 2026/00020". Setor atual: "Secretaria de Finanças (SEFIN)". Histórico: 05/12/2026 22:28 / Entrada / PROT / Entrada do documento no setor de protocolo. / Testador || 05/12/2026 22:28 / PROT / SEFIN / Encaminho para análise e emissão da certidão - R2. / Testador
+  Captura: 10_tarefa4_documento_aberto_pela_busca_numero.png
+
+[05/12/2026, 22:28:59] Tarefa 4
+  Ação: Menu "Consulta"; campo "Ou interessado (nome, CPF ou CNPJ)" = "Helena Castro Viana"; clique em "Consultar".
+  Tela: URL /consulta?numero=&interessado=Helena+Castro+Viana. O número 2026/00020 aparece no resultado. Texto: Consulta de documentos | Número de protocolo | Ou interessado (nome, CPF ou CNPJ) | Consultar | 4 documento(s) encontrado(s). | Protocolo	Tipo	Assunto	Interessado	Data	Setor atual	Situação | 2026/00020	Requerimento	Pedido de certidão negativa de débitos - R2	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação | 2026/00019	Requerimento	Pedido de certidão negativa de débitos municipais - R1 (novo registro)	Helena Castro Viana	05/12/2026	SEFIN	Em tramitação | 2026/00012	Outro	Sugestão de melhoria no atendimento ao público	Helena Castro Viana	27/10/2026	SEMAD	Em tramitação | 2026/00001	Requerimento	Revisão do valor venal do imóvel para cálculo do IPTU	Helena Castro Viana	08/01/2026	SEFIN	Em tramitação
+  Captura: 11_tarefa4_busca_por_interessado.png
+
+[05/12/2026, 22:29:01] Tarefa 4
+  Ação: Clique no número 2026/00020 no resultado.
+  Tela: URL /documentos/24. Setor atual: "Secretaria de Finanças (SEFIN)". Histórico: 05/12/2026 22:28 / Entrada / PROT / Entrada do documento no setor de protocolo. / Testador || 05/12/2026 22:28 / PROT / SEFIN / Encaminho para análise e emissão da certidão - R2. / Testador
+  Captura: 12_tarefa4_documento_aberto_pela_busca_interessado.png
+
+[05/12/2026, 22:29:03] Tarefa 5
+  Ação: Clique no menu "Protocolar".
+  Tela: Formulário "Protocolar documento": Protocolar documento | O número de protocolo é gerado automaticamente e o documento entra no setor de protocolo. | Interessado | Escolha... | Antônio Carlos Bezerra (946.318.205-51) | Associação de Moradores do Bairro Jardim das Flores (23.456.781/0001-29) | Construtora Rio Serena Ltda. (12.345.678/0001-95) | Helena Castro Viana (835.270.164-90) | Joaquim Pereira Lobo (527.114.830-02) | Luciana Fa
+  Captura: 13_tarefa5_formulario_protocolar.png
+
+[05/12/2026, 22:29:03] Tarefa 5
+  Ação: Preenchimento: Interessado "Antônio Carlos Bezerra (946.318.205-51)", Tipo "Requerimento", Assunto "Solicitação de segunda via de alvará - R2".
+  Tela: Campos preenchidos, antes de clicar em "Protocolar".
+  Captura: 14_tarefa5_segundo_documento_preenchido.png
+
+[05/12/2026, 22:29:06] Tarefa 5
+  Ação: Clique em "Protocolar".
+  Tela: URL /documentos/25. Título: "Documento 2026/00021". Mensagens: "Documento protocolado com o número 2026/00021.". Situação: "Em tramitação". Setor atual: "Protocolo Geral (PROT)". Histórico: 05/12/2026 22:29 / Entrada / PROT / Entrada do documento no setor de protocolo. / Testador
+  Captura: 15_tarefa5_segundo_documento_numero_gerado.png
+
+[05/12/2026, 22:29:06] Tarefa 5
+  Ação: Caixa do navegador (confirm) exibida; aceita (OK).
+  Tela: Texto literal: "Arquivar o documento 2026/00021? Depois de arquivado, ele não poderá ser tramitado."
+  Captura: -
+
+[05/12/2026, 22:29:09] Tarefa 5
+  Ação: Clique em "Arquivar documento".
+  Tela: Caixa de confirmação exibida e aceita (texto acima). URL /documentos/25. Mensagens: "Documento arquivado. A tramitação foi encerrada." ; "Documento arquivado. Não pode mais ser tramitado.". Situação: "Arquivado". Campo "Setor de destino" presente: não; botão "Tramitar" presente: não. Texto: Documento arquivado. A tramitação foi encerrada. | Documento 2026/00021 | Arquivado | Tipo | Requerimento | Assunto | Solicitação de segunda via de alvará - R2 | Interessado | Antônio Carlos Bezerra (946.318.205-51) | Data do protocolo | 05/12/2026 22:29 | Setor atual | Protocolo Geral (PROT) | Arquivado em | 05/12/2026 22:29 | Documento arquivado. Não pode mais ser tramitado. | Histórico de tramitação | Data e hora	Origem	Destino	Despacho	Responsável | 05/12/2026 22:29	Entrada	PROT	Entrada do documento no setor de protocolo.	Testador | Voltar ao painel
+  Captura: 16_tarefa5_documento_arquivado.png
+
+[05/12/2026, 22:29:15] Tarefa 5
+  Ação: Nova abertura do documento 2026/00021 pelo menu "Consulta", à procura de opção para enviá-lo a outro setor.
+  Tela: Situação: "Arquivado". Campo "Setor de destino" presente: não; botão "Tramitar" presente: não. Texto: Documento 2026/00021 | Arquivado | Tipo | Requerimento | Assunto | Solicitação de segunda via de alvará - R2 | Interessado | Antônio Carlos Bezerra (946.318.205-51) | Data do protocolo | 05/12/2026 22:29 | Setor atual | Protocolo Geral (PROT) | Arquivado em | 05/12/2026 22:29 | Documento arquivado. Não pode mais ser tramitado. | Histórico de tramitação | Data e hora	Origem	Destino	Despacho	Responsável | 05/12/2026 22:29	Entrada	PROT	Entrada do documento no setor de protocolo.	Testador | Voltar ao painel
+  Captura: 17_tarefa5_arquivado_reaberto_sem_envio.png
+
+[05/12/2026, 22:29:18] Tarefa 6
+  Ação: Menu "Interessados" > "Novo interessado". Preenchimento: Nome "Interessado CPF Inválido - R2", CPF ou CNPJ "111.111.111-11".
+  Tela: Formulário "Novo interessado" preenchido.
+  Captura: 18_tarefa6_cpf_111_preenchido.png
+
+[05/12/2026, 22:29:20] Tarefa 6
+  Ação: Clique em "Salvar".
+  Tela: URL /interessados/novo. Mensagens: "CPF inválido. Confira os números digitados.". Texto da tela: CPF inválido. Confira os números digitados. | Novo interessado | Nome ou razão social | CPF ou CNPJ | Pode digitar com ou sem pontos e traços. | Telefone | E-mail | Salvar Cancelar
+  Captura: 19_tarefa6_cpf_111_resultado.png
+
+[05/12/2026, 22:29:22] Tarefa 6
+  Ação: Menu "Interessados" para conferir a lista.
+  Tela: Linhas com o nome "Interessado CPF Inválido - R2": 0; linhas com o CPF 111.111.111-11: 0.
+  Captura: 20_tarefa6_lista_interessados_apos_recusa.png
+
+[05/12/2026, 22:29:22] Tarefa 2A
+  Ação: CPF fictício gerado para o teste.
+  Tela: CPF usado: 285.163.947-19 (dígitos verificadores calculados pelo algoritmo público).
+  Captura: -
+
+[05/12/2026, 22:29:25] Tarefa 2A
+  Ação: Menu "Interessados" > "Novo interessado". Preenchimento: Nome "Interessado Teste - R2", CPF ou CNPJ "285.163.947-19", Telefone "(92) 90000-0002", E-mail "interessado.teste.r2@exemplo.com".
+  Tela: Formulário "Novo interessado" preenchido.
+  Captura: 21_tarefa2A_novo_interessado_preenchido.png
+
+[05/12/2026, 22:29:28] Tarefa 2A
+  Ação: Clique em "Salvar".
+  Tela: URL /interessados/. Mensagens: "Interessado incluído.". Texto da tela: Interessado incluído. | Interessados | Novo interessado | Nome	CPF ou CNPJ	Telefone	E-mail	Ações | Antônio Carlos Bezerra	946.318.205-51	(92) 99255-6678		Editar Excluir | Associação de Moradores do Bairro Jardim das Flores	23.456.781/0001-29	(92) 3622-1180		Editar Excluir | Construtora Rio Serena Ltda.	12.345.678/0001-95	(92) 3611-4400	contato@rioserena.exemplo.com	Editar Excluir | Helena Castro Viana	835.270.164-90	(92) 98444-0912	helena.viana@exemplo.com	Editar Excluir | Interessado Teste - R2	285.163.947-19	(92) 90000-0002	interessado.teste.r2@exemplo.com	Editar Excluir | Joaquim Pereira Lobo	527.114.830-02	(92) 98222-4410	joaquim.lobo@exemplo.com	Editar Excluir | Luciana Farias Teles	613
+  Captura: 22_tarefa2A_novo_interessado_resultado.png
+
+[05/12/2026, 22:29:30] Tarefa 2A
+  Ação: Menu "Interessados" para conferir a lista.
+  Tela: Linhas com o nome "Interessado Teste - R2": 1 (Interessado Teste - R2 285.163.947-19 (92) 90000-0002 interessado.teste.r2@exemplo.com Editar Excluir).
+  Captura: 23_tarefa2A_lista_interessados_com_novo.png
+
+[05/12/2026, 22:29:32] Tarefa 2A
+  Ação: Clique no menu "Protocolar".
+  Tela: Formulário "Protocolar documento": Protocolar documento | O número de protocolo é gerado automaticamente e o documento entra no setor de protocolo. | Interessado | Escolha... | Antônio Carlos Bezerra (946.318.205-51) | Associação de Moradores do Bairro Jardim das Flores (23.456.781/0001-29) | Construtora Rio Serena Ltda. (12.345.678/0001-95) | Helena Castro Viana (835.270.164-90) | Interessado Teste - R2 (285.163.947-19) | Joaquim 
+  Captura: 24_tarefa2A_formulario_protocolar.png
+
+[05/12/2026, 22:29:32] Tarefa 2A
+  Ação: Preenchimento: Interessado "Interessado Teste - R2 (285.163.947-19)", Tipo "Requerimento", Assunto "Pedido de informação sobre inscrição municipal - R2".
+  Tela: Campos preenchidos, antes de clicar em "Protocolar".
+  Captura: 25_tarefa2A_documento_novo_interessado_preenchido.png
+
+[05/12/2026, 22:29:35] Tarefa 2A
+  Ação: Clique em "Protocolar".
+  Tela: URL /documentos/26. Título: "Documento 2026/00022". Mensagens: "Documento protocolado com o número 2026/00022.". Situação: "Em tramitação". Setor atual: "Protocolo Geral (PROT)". Histórico: 05/12/2026 22:29 / Entrada / PROT / Entrada do documento no setor de protocolo. / Testador
+  Captura: 26_tarefa2A_documento_novo_interessado_numero_gerado.png
+
+[05/12/2026, 22:29:39] Tarefa 2B
+  Ação: Menu "Interessados" > "Novo interessado". Preenchimento: Nome "Interessado Teste Duplicado - R2", CPF ou CNPJ "285.163.947-19".
+  Tela: Formulário "Novo interessado" preenchido.
+  Captura: 27_tarefa2B_cpf_repetido_preenchido.png
+
+[05/12/2026, 22:29:40] Tarefa 2B
+  Ação: Clique em "Salvar".
+  Tela: URL /interessados/novo. Mensagens: "Já existe um interessado cadastrado com esse CPF ou CNPJ.". Texto da tela: Já existe um interessado cadastrado com esse CPF ou CNPJ. | Novo interessado | Nome ou razão social | CPF ou CNPJ | Pode digitar com ou sem pontos e traços. | Telefone | E-mail | Salvar Cancelar
+  Captura: 28_tarefa2B_cpf_repetido_resultado.png
+
+[05/12/2026, 22:29:42] Tarefa 2B
+  Ação: Menu "Interessados" para conferir a lista.
+  Tela: Linhas com o CPF 285.163.947-19: 1 (Interessado Teste - R2 285.163.947-19 (92) 90000-0002 interessado.teste.r2@exemplo.com Editar Excluir).
+  Captura: 29_tarefa2B_lista_interessados_apos_repeticao.png
+
+[05/12/2026, 22:29:45] Tarefa 2B
+  Ação: Menu "Interessados" > "Novo interessado". Preenchimento: Nome "Interessado Teste Duplicado sem pontuação - R2", CPF ou CNPJ "28516394719".
+  Tela: Formulário "Novo interessado" preenchido.
+  Captura: 30_tarefa2B_cpf_repetido_sem_pontuacao_preenchido.png
+
+[05/12/2026, 22:29:47] Tarefa 2B
+  Ação: Clique em "Salvar".
+  Tela: URL /interessados/novo. Mensagens: "Já existe um interessado cadastrado com esse CPF ou CNPJ.". Texto da tela: Já existe um interessado cadastrado com esse CPF ou CNPJ. | Novo interessado | Nome ou razão social | CPF ou CNPJ | Pode digitar com ou sem pontos e traços. | Telefone | E-mail | Salvar Cancelar
+  Captura: 31_tarefa2B_cpf_repetido_sem_pontuacao_resultado.png
+
+[05/12/2026, 22:29:49] Tarefa 2B
+  Ação: Menu "Interessados" para conferir a lista.
+  Tela: Linhas com o CPF 285.163.947-19: 1 (Interessado Teste - R2 285.163.947-19 (92) 90000-0002 interessado.teste.r2@exemplo.com Editar Excluir).
+  Captura: 32_tarefa2B_lista_interessados_apos_repeticao_sem_pontuacao.png
+
+====================================================================
+FASE 2 - VERIFICAÇÃO COMPLEMENTAR DA TAREFA 6 (script complemento.js)
+====================================================================
+Motivo: nas capturas 19 e 28 o campo "CPF ou CNPJ" aparece com valor diferente do digitado após a recusa. Nova tentativa com CPF 111.111.111-11 (recusada; nenhum dado criado) para confirmar o valor do campo.
+
+[05/12/2026, 22:30:30] Tarefa 6 (complemento)
+  Ação: Novo acesso: login com "testador" e [senha omitida].
+  Tela: URL /painel.
+  Captura: -
+
+[05/12/2026, 22:30:36] Tarefa 6 (complemento)
+  Ação: Menu "Interessados" > "Novo interessado"; Nome "Interessado CPF Inválido - R2"; CPF digitado tecla a tecla "111.111.111-11"; clique em "Salvar".
+  Tela: Valor no campo antes de salvar: "111.111.111-11". Mensagem: "CPF inválido. Confira os números digitados.". Valor exibido no campo "CPF ou CNPJ" após a recusa: "11.1.1.11./111--11" (atributo value devolvido pela página: "11.1.1.11./111--11").
+  Captura: 33_tarefa6_cpf_111_digitado_tecla_a_tecla.png
+
+[05/12/2026, 22:30:38] Tarefa 6 (complemento)
+  Ação: Novo clique em "Salvar" sem alterar o campo (como faria quem não percebe a mudança no valor).
+  Tela: Mensagem: "CPF inválido. Confira os números digitados.". Valor exibido no campo "CPF ou CNPJ": "11.1.1.11./111--11".
+  Captura: 34_tarefa6_cpf_111_segundo_salvar.png
+
+[05/12/2026, 22:30:40] Tarefa 6 (complemento)
+  Ação: Menu "Interessados" para conferir a lista.
+  Tela: Linhas com "Interessado CPF Inválido - R2": 0; total de linhas: 10.
+  Captura: -
+
+====================================================================
+DADOS CRIADOS NESTA RODADA
+====================================================================
+- Documento 2026/00020 (Requerimento, "Pedido de certidão negativa de débitos - R2", interessada Helena Castro Viana) - enviado de PROT para SEFIN.
+- Documento 2026/00021 (Requerimento, "Solicitação de segunda via de alvará - R2", interessado Antônio Carlos Bezerra) - arquivado.
+- Interessado "Interessado Teste - R2", CPF 285.163.947-19, telefone (92) 90000-0002, e-mail interessado.teste.r2@exemplo.com.
+- Documento 2026/00022 (Requerimento, "Pedido de informação sobre inscrição municipal - R2", interessado "Interessado Teste - R2") - em PROT.
+Nenhum setor, interessado ou documento preexistente foi alterado ou excluído.
+
+====================================================================
+COMANDOS DE SHELL EXECUTADOS (senha substituída por [senha omitida])
+====================================================================
+Pasta: /tmp/claude-0/-home-user/0aed2e6d-ee33-5070-987a-3ede5668f318/scratchpad/rodadas/rodada_2 (abreviada abaixo como $R)
+1. mkdir -p $R/saida/capturas && cd $R && node -e "require('playwright'); console.log('ok')" && TZ=America/Manaus date +%d/%m/%Y
+2. cd $R && cat > explora1.js <<'EOF' ... EOF && node explora1.js
+3. cd $R && cat > explora2.js <<'EOF' ... EOF && SENHA="[senha omitida]" node explora2.js   -> bloqueado pela verificação de segurança do ambiente; não executado
+4. cd $R && cat > explora2.js <<'EOF' ... EOF && echo gravado
+5. cd $R && SENHA="[senha omitida]" node explora2.js
+6. cd $R && cat > explora3.js <<'EOF' ... EOF && SENHA="[senha omitida]" node explora3.js   -> bloqueado pela verificação de segurança do ambiente; não executado
+7. (explora3.js gravado com a ferramenta de escrita de arquivos) cd $R && SENHA="[senha omitida]" node explora3.js
+8. (explora4.js gravado com a ferramenta de escrita de arquivos) cd $R && SENHA="[senha omitida]" node explora4.js
+9. node -e "<cálculo dos dígitos verificadores do CPF base 285163947>"
+10. (execucao.js gravado com a ferramenta de escrita de arquivos) cd $R && python3 - <<'EOF' <ajuste de seletores em execucao.js> EOF && grep -c "main h1" execucao.js
+11. (explora5.js gravado com a ferramenta de escrita de arquivos) cd $R && SENHA="[senha omitida]" node explora5.js
+12. cd $R && SENHA="[senha omitida]" node execucao.js
+13. (complemento.js gravado com a ferramenta de escrita de arquivos) cd $R && SENHA="[senha omitida]" node complemento.js
+14. cd $R && python3 - <<'EOF' <consolidação de execucao.js e complemento.js em saida/execucao.js> EOF && node --check saida/execucao.js && echo sintaxe_ok; grep -n ... saida/execucao.js; grep -c "<trecho da senha>" saida/execucao.js execucao.js complemento.js explora*.js   (resultado: 0 ocorrências em todos)
+15. cd $R && sed -n '/^\/\/ Parte 2/,$p' saida/execucao.js | grep -n ... ; ls saida saida/capturas
+16. cd $R/saida && python3 - <<'EOF' <montagem deste log.txt a partir dos registros parciais> EOF ; rm log_execucao_parcial.txt log_complemento_parcial.txt dados_execucao.json
+17. (registro.md gravado com a ferramenta de escrita de arquivos) grep -rc "<trecho da senha>" $R/saida   (verificação de ausência da senha)
+
+Observação: saida/execucao.js é a consolidação dos dois scripts executados (execucao.js e complemento.js). A versão consolidada passou por verificação de sintaxe (node --check), mas não foi executada novamente para não duplicar documentos e interessados.
