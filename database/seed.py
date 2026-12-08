@@ -4,8 +4,9 @@ Uso: python database/seed.py            (só carrega se o banco ainda não tiver
      python database/seed.py --recriar  (apaga e recria tudo; só com pedido explícito)
 
 Com o banco já carregado, o script apenas acrescenta à estrutura existente o
-que versões novas do schema.sql incluíram (função atualizar_estrutura), sem
-apagar nem alterar registros.
+que versões novas do schema.sql incluíram (função atualizar_estrutura) e
+alinha as senhas das contas avaliador, testador e servidor às variáveis de
+ambiente (função sincronizar_senhas), sem apagar nem alterar outros registros.
 
 A opção --se-vazio continua aceita e tem o mesmo efeito do uso sem opção.
 
@@ -29,6 +30,7 @@ from dotenv import load_dotenv  # noqa: E402
 
 from app.db import conectar, config_do_ambiente  # noqa: E402
 from app.models import documento, interessado, usuario  # noqa: E402
+from werkzeug.security import check_password_hash, generate_password_hash  # noqa: E402
 
 
 def executar_schema(db):
@@ -67,6 +69,27 @@ def atualizar_estrutura(db):
         )
     db.commit()
     return True
+
+
+def sincronizar_senhas(db, senhas):
+    """Regrava o hash das contas cuja senha não confere com a variável de ambiente.
+
+    Permite trocar a senha no serviço de hospedagem e publicar de novo, sem
+    recriar o banco. Devolve os logins atualizados (nunca as senhas).
+    """
+    atualizados = []
+    with db.cursor() as cur:
+        for login, senha in senhas.items():
+            cur.execute("SELECT id_usuario, senha_hash FROM usuario WHERE login = %s", (login,))
+            linha = cur.fetchone()
+            if linha and not check_password_hash(linha["senha_hash"], senha):
+                cur.execute(
+                    "UPDATE usuario SET senha_hash = %s WHERE id_usuario = %s",
+                    (generate_password_hash(senha), linha["id_usuario"]),
+                )
+                atualizados.append(login)
+    db.commit()
+    return atualizados
 
 
 def completar_cpf(base9):
@@ -124,8 +147,13 @@ def main():
             if cur.fetchone():
                 if atualizar_estrutura(db):
                     print("Banco já carregado; estrutura atualizada (responsável pelo arquivamento). Registros mantidos.")
+                atualizados = sincronizar_senhas(
+                    db, {"avaliador": senha_avaliador, "testador": senha_testador, "servidor": senha_servidor}
+                )
+                if atualizados:
+                    print("Banco já carregado; senha atualizada para: " + ", ".join(atualizados) + ".")
                 else:
-                    print("Banco já carregado; nada foi alterado.")
+                    print("Banco já carregado; senhas já conferem com as variáveis de ambiente.")
                 db.close()
                 return
     executar_schema(db)

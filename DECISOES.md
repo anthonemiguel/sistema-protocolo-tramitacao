@@ -34,7 +34,7 @@ Datas e horas no fuso America/Manaus.
 
 Login; painel com os documentos do setor do usuário (abas "Em tramitação" e "Arquivados no setor"); protocolar; detalhe com histórico (arquivamento como último registro, hora com segundos) e ações de tramitar e arquivar; comprovante de protocolo para impressão; documentos enviados pelo setor; consulta por número ou interessado; cadastros de setores e interessados com confirmação antes de excluir. No celular, tabelas mostram as colunas principais e o histórico aparece em blocos. Toda ação mostra mensagem de sucesso ou de erro em linguagem simples. Interface em português do Brasil.
 
-Dados de demonstração (`database/seed.py`): 5 setores, 9 interessados e 18 documentos fictícios. Usuários do Protocolo Geral: `avaliador` (avaliação do trabalho) e `testador` (testes de usuário), administradores; `servidor` (testes de usuário), perfil servidor, sem acesso aos cadastros. Senhas definidas por variáveis de ambiente.
+Dados de demonstração (`database/seed.py`): 5 setores, 9 interessados e 18 documentos fictícios. Usuários do Protocolo Geral: `avaliador` (avaliação do trabalho) e `testador` (testes de usuário), administradores; `servidor` (testes de usuário), perfil servidor, sem acesso aos cadastros. Senhas definidas por variáveis de ambiente; a cada publicação, o seed regrava o hash das três contas quando a variável mudou, sem recriar o banco.
 
 ## Item 4. Tecnologia e arquitetura
 

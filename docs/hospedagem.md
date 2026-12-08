@@ -52,6 +52,8 @@ Cada envio ao GitHub na branch `main` dispara uma nova publicação automática.
 
 Para recriar os dados de demonstração do zero (apaga tudo), troque temporariamente o Build Command para `pip install -r requirements.txt && python database/seed.py --recriar` e clique em **Manual Deploy**. Depois volte o comando ao original. Sem a opção `--recriar`, o script nunca apaga dados.
 
+Para trocar a senha do `avaliador`, do `testador` ou do `servidor`, altere a variável correspondente em **Environment** e publique de novo (**Manual Deploy**, se a troca não disparar a publicação). Na construção, o script regrava a senha das contas cuja variável mudou e mostra no log `senha atualizada para:` com os logins, sem as senhas. Os demais registros não mudam.
+
 ## Item 4. Limitações do plano gratuito
 
 - O Render desliga a aplicação após 15 minutos sem acesso. O próximo acesso leva cerca de um minuto para carregar; depois disso fica normal.
